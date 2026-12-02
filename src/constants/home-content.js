@@ -447,7 +447,7 @@ export const HOME_STORES = [
         ],
         name: {zh: '圣何塞店', en: 'San Jose · Massage Zen'},
         address: '5353 Almaden Expy, A-120, San Jose, CA 95118',
-        phone: '(408) 444-9183',
+        phone: '(669) 272-3272',
         hours: {zh: '周一至周日 10:00 – 22:00', en: 'Mon – Sun, 10:00 AM – 10:00 PM'},
         notes: {zh: '每周二会员日：按摩类服务立减 30%', en: 'Member Day every Tuesday: 30% off body massage services'},
         about: {
@@ -465,13 +465,13 @@ export const HOME_STORES = [
                     zh: '店里经验丰富的理疗师提供热石精油按摩、深层按摩、颈肩按摩、踩背按摩、指压按摩和磨砂按摩。我们还提供头疗，'
                         + '每位客人都免费做头皮检测；美容项目包括水氧深层清洁、LED 光疗、纳米胶原导入、24K 黄金焕颜和干细胞焕肤等。'
                         + '我们每天 10:00–22:00 营业，地址：5353 Almaden Expy, A-120, San Jose, CA 95118。'
-                        + '节假日营业时间不固定，请致电 (408) 444-9183 确认。会员办理请咨询前台。',
+                        + '节假日营业时间不固定，请致电 (669) 272-3272 确认。会员办理请咨询前台。',
                     en: 'Our experienced therapists offer hot stone and essential oil massage, deep tissue, neck and shoulder, '
                         + 'walk-on-back, shiatsu and sugar scrub body treatments. We also offer a relaxing head spa with a free '
                         + 'scalp analysis for every guest, and professional facials including hydrafacial deep cleansing, LED '
                         + 'light therapy, nano collagen infusion, 24K gold and stem cell regeneration. We are open every day '
                         + 'from 10 AM to 10 PM at 5353 Almaden Expy, A-120, San Jose, CA 95118. Holiday hours vary, so please '
-                        + 'call (408) 444-9183 to confirm. Ask our front desk about our membership program.',
+                        + 'call (669) 272-3272 to confirm. Ask our front desk about our membership program.',
                 },
             ],
         },
