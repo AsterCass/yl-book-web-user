@@ -141,7 +141,7 @@
                 <q-icon :name="group.icon" size="1rem" class="q-mr-sm"/>
                 <div>{{ lv(group.title) }}</div>
               </div>
-              <div v-for="item in group.items" :key="item.name.en" class="promo-price-row">
+              <div v-for="item in group.items" :key="item.key" class="promo-price-row">
                 <div>{{ lv(item.name) }}</div>
                 <div v-if="item.desc" class="promo-muted q-mt-xs" style="font-size: .8rem">{{ lv(item.desc) }}</div>
               </div>
@@ -243,7 +243,7 @@ import {i18n} from "@/i18n/index.js";
 import {useRoute} from "vue-router";
 import WebPromoBooking from "@/ui/views/booking/WebPromoBooking.vue";
 import PromoStoreGallery from "@/ui/components/PromoStoreGallery.vue";
-import {HOME_SERVICE_GROUPS, HOME_STORES, HOME_TESTIMONIALS} from "@/constants/home-content.js";
+import {homeServiceGroups, homeStoreFromQuery, HOME_STORES, HOME_TESTIMONIALS} from "@/constants/home-content.js";
 
 const props = defineProps({
   /**
@@ -290,13 +290,9 @@ onBeforeUnmount(() => {
 
 const route = useRoute()
 
-// 门店专属内容（?store=<门店 id>，首页与 /google 都认，不分大小写）：只换最上方底图、About Us 的图和正文，加「门店实景」模块；
+// 门店专属内容（?store=<门店 id>，首页与 /google 都认，不分大小写）：按门店展示服务、底图、About Us 和门店实景；
 // 不带 / 不认识 / 该店没配 = 默认内容。不影响预约区：不自动选门店（两家店离得近，替顾客选容易约错）
-const pageStore = computed(() => {
-  const raw = Array.isArray(route.query.store) ? route.query.store[0] : route.query.store
-  const id = String(raw || '').trim().toLowerCase()
-  return id ? HOME_STORES.find(s => s.id === id) || null : null
-})
+const pageStore = computed(() => homeStoreFromQuery(route.query.store))
 const storeHero = computed(() => pageStore.value && pageStore.value.hero ? pageStore.value.hero : null)
 // 大图上的标题与小字（按当前语言取；没配返回空串，模板里回落默认文案）
 const storeHeroTitle = computed(() => pageStore.value && pageStore.value.heroTitle ? lv(pageStore.value.heroTitle) : '')
@@ -306,7 +302,7 @@ const storeGallery = computed(() => pageStore.value && pageStore.value.gallery ?
 
 const storeList = HOME_STORES
 const storeCardCol = storeList.length >= 3 ? 'col-sm-6 col-md-4' : 'col-md-6'
-const serviceGroups = HOME_SERVICE_GROUPS
+const serviceGroups = computed(() => homeServiceGroups(pageStore.value))
 const testimonialList = HOME_TESTIMONIALS
 const noteKeys = ['promo.notes.n3']
 const curYear = new Date().getFullYear()

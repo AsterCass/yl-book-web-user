@@ -74,7 +74,7 @@
             <div class="cask-general-little-title">{{ lv(group.title) }}</div>
           </div>
           <div class="row">
-            <div v-for="item in group.items" :key="item.name.en" class="col-12 col-sm-6 col-md-4 q-pa-sm">
+            <div v-for="item in group.items" :key="item.key" class="col-12 col-sm-6 col-md-4 q-pa-sm">
               <div class="home-card full-height home-service-card">
                 <div style="font-size: .9rem">{{ lv(item.name) }}</div>
                 <div v-if="item.desc" class="q-mt-xs" style="opacity: .55; font-size: .78rem">{{ lv(item.desc) }}</div>
@@ -156,20 +156,23 @@
 
 <script setup>
 
-import {useRouter} from "vue-router";
+import {computed} from "vue";
+import {useRoute, useRouter} from "vue-router";
 import ZyyFooter from "@/ui/views/ZyyFooter.vue";
 import {switchLanguage, switchTheme} from "@/utils/global-tools.js";
 import {toSpecifyPage, toSpecifyPageWithQuery} from "@/router/index.js";
 import {currentLandingQuery} from "@/utils/landing-params.js";
 import {useGlobalStateStore} from "@/utils/global-state.js";
 import {i18n} from "@/i18n/index.js";
-import {BRAND_NAME, HOME_SERVICE_GROUPS, HOME_STORES} from "@/constants/home-content.js";
+import {BRAND_NAME, homeServiceGroups, homeStoreFromQuery, HOME_STORES} from "@/constants/home-content.js";
 
 const globalState = useGlobalStateStore()
 const thisRouter = useRouter()
 
+const route = useRoute()
+const pageStore = computed(() => homeStoreFromQuery(route.query.store))
 const storeList = HOME_STORES
-const serviceGroups = HOME_SERVICE_GROUPS
+const serviceGroups = computed(() => homeServiceGroups(pageStore.value))
 
 const featureList = [
   {icon: 'fa-solid fa-store', titleKey: 'home.feature.f1_title', descKey: 'home.feature.f1_desc'},
