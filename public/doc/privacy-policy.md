@@ -3,7 +3,7 @@
 **BOH TECHNOLOGY CONSULTING & TRADING INC**
 
 **Effective Date:** July 21, 2026
-**Last Updated:** November 19, 2026
+**Last Updated:** December 8, 2026
 
 ---
 
@@ -48,13 +48,15 @@ We do not receive your password for your third-party account, and we cannot acce
 
 **Booking information.** When you submit a booking request, we record the location and Service you selected, any staff preference you expressed, your requested date and time, the telephone number and (if given) email address you provided, any note you added, the status of the booking, and any subsequent changes or cancellations. We also record whether you checked the optional marketing opt-in checkbox, together with a timestamp and the exact consent wording displayed to you at that time (see Section 5).
 
+**Prepaid appointments.** When you choose a website offer, we use your verified phone number and booking history across participating locations of the same company to check first-booking eligibility. If you proceed to payment, we record the offer, regular price, amount to be paid, booking and transaction references, payment status, and the time and version of the prepaid terms you accepted. If you cancel, we record when and how the booking was canceled, the applicable fee, and the refund amount and status.
+
 **Communications.** If you contact us by email or through the Site, we retain the contents of that correspondence and any information you choose to include in it.
 
 ### 3.2 Information We Do Not Collect Through the Site
 
 We want to be clear about what the Site does **not** collect:
 
-- **We do not collect payment information through the Site.** All bookings are made without payment. Payment for services is made in person at our physical location at the time of service. We do not process, transmit, or store credit card numbers, bank account details, or other payment instruments through the Site.
+- **Full card numbers and card security codes.** If you prepay, you enter these details directly on Stripe's hosted checkout page. BOH's booking system does not receive or store them.
 - **We do not collect government identification numbers**, dates of birth, or physical mailing addresses.
 - **We do not collect health, medical, or treatment information through the Site.** The booking process asks only for the account and scheduling details described in Section 3.1. It does not ask about your health conditions, symptoms, medications, injuries, or medical history, and there is no free-text field intended for such information.
 
@@ -127,6 +129,8 @@ We use the information we collect for the following purposes:
 | Creating, authenticating, and maintaining your account | Telephone number (verified by one-time passcode), display name; for older accounts, email address or third-party account identifier |
 | Pre-filling the booking form on your next visit | Telephone number, email address where provided, display name |
 | Scheduling, confirming, modifying, and canceling appointments | Display name, phone number, email address where provided, booking details |
+| Checking offer eligibility and reserving an offer during checkout | Verified phone number, booking history, selected service and time, offer and checkout status |
+| Confirming payment, issuing refunds, reconciling transactions and resolving billing questions | Booking and transaction references, amounts, payment and refund status, cancellation details and record of acceptance of the prepaid terms |
 | Verifying that you control the phone number you provide (one-time passcode) | Phone number |
 | Sending appointment confirmations, reminders, and change notifications | Email, phone number |
 | Sending verification passcodes and security notices | Phone number |
@@ -136,6 +140,7 @@ We use the information we collect for the following purposes:
 | Maintaining the security and proper functioning of the Site | Server logs |
 | Complying with legal obligations and enforcing our Terms of Service | As necessary |
 | Understanding aggregate demand and improving our scheduling | Aggregated, de-identified booking data |
+| Identifying quieter times for Happy Time offers | Historical demand by location, weekday and time, together with current appointment availability |
 | Measuring whether our advertising, listings and links lead to bookings | Page views, how you reached the Site, and booking-step events (including the services chosen and their listed price), IP address and browser user agent (see Section 3.3) |
 
 We do **not** use your information to build advertising profiles, and we do not engage in automated decision-making that produces legal or similarly significant effects concerning you.
@@ -172,6 +177,8 @@ We disclose personal information only in the following limited circumstances:
 
 **Service providers.** We use a small number of vendors to operate the Site — for example, web hosting and infrastructure providers, and the telecommunications provider that delivers our text messages. These vendors process your information only on our instructions, only to the extent necessary to provide their service to us, and are contractually prohibited from using it for their own purposes.
 
+**Payment processing.** When you prepay, we send Stripe the transaction amount, currency, a general appointment description, and booking and checkout references. Stripe collects your payment details on its checkout page and reports the payment status and transaction references to us. For a refund, we send the transaction reference and refund amount to Stripe and receive the refund reference and status. Stripe describes its handling of payment data, including fraud prevention and compliance with its legal obligations, in the [Stripe Privacy Policy](https://stripe.com/privacy).
+
 **Authentication providers.** If you sign in using a third-party account such as Google, that provider will necessarily learn that you have signed in to our Site, and will process your information under its own privacy policy. We do not send the provider any additional information about you, your bookings, or your activity on the Site beyond what is inherent in the sign-in process itself. Bookings no longer require a third-party sign-in; a verified telephone number is sufficient.
 
 **Advertising measurement.** As described in Section 3.3, the Meta Pixel reports page views and booking-step events to Meta Platforms, Inc., together with the technical data your browser sends automatically. We do not send Meta your name, telephone number, or email address, and we do not upload customer lists. Some U.S. state privacy laws treat this as "sharing" for cross-context behavioral advertising; see Section 9.2.
@@ -194,7 +201,7 @@ We disclose personal information only in the following limited circumstances:
 
 We maintain administrative, technical, and physical safeguards designed to protect your information against unauthorized access, disclosure, alteration, and destruction. These measures include encryption of data in transit using TLS, verification of your telephone number by one-time passcode before any booking is made, access controls limiting staff access to what is necessary for their role, and periodic review of our security practices.
 
-Because we deliberately collect very little information through the Site — no payment data, no government identifiers, no health information — the potential impact of a security incident is correspondingly limited.
+Our booking system holds the transaction records described in Section 3.1. Full card numbers and card security codes are entered directly with Stripe.
 
 No method of transmission over the Internet or method of electronic storage is completely secure, however, and we cannot guarantee absolute security. Because your session is kept on your device, anyone with access to your unlocked device may be able to book under your number; and anyone holding the cancellation link from your confirmation email can cancel that booking. Please keep your device and that email secure. Please notify us promptly at legal@zyyboh.com if you believe your account has been accessed without your authorization.
 
@@ -212,6 +219,7 @@ We retain your information for as long as your account remains active and for so
 | Approximate location used to pre-select a location | Not retained — used only in your browser, never transmitted to us |
 | Profile picture | Deleted promptly when you replace or remove it, or when you close your account |
 | Booking records | Up to 3 years from the appointment date, for business records and dispute resolution |
+| Prepayment and refund records | As long as needed to complete and reconcile payments and refunds, resolve billing disputes, and satisfy applicable accounting and legal obligations |
 | Email correspondence | Up to 3 years from the date of the communication |
 | Server logs | Up to 12 months |
 | Records of your acceptance of these policies | Duration of the account, plus 6 years, for evidentiary purposes |
@@ -250,11 +258,11 @@ If you are a California resident, the California Consumer Privacy Act, as amende
 
 - **Identifiers** — telephone number, display name, email address where provided, account identifiers (including identifiers supplied by a third-party sign-in provider for older accounts), IP address
 - **Customer records information (Cal. Civ. Code § 1798.80)** — name and contact details associated with your account
-- **Commercial information** — records of Services booked, attended, and canceled
+- **Commercial information** — records of Services booked, attended, and canceled, including offer, payment and refund records when online prepayment is used
 - **Internet or network activity information** — server log data relating to your access of the Site, and the page-view, traffic-source and booking-step events reported to Meta and Google as described in Section 3.3
 - **Visual information** — a profile picture, only where one was previously uploaded or supplied by a third-party sign-in provider; the Site no longer accepts uploads
 
-We have not collected any other statutory category through the Site. Sources of this information are: you directly, your third-party sign-in provider if you use one, and automatic collection through your interaction with the Site. We disclose these categories only to the recipients described in Section 6, and only for the business purposes described in Section 4.
+Sources of this information include you, your third-party sign-in provider if you use one, your interactions with the Site, and Stripe when you use online prepayment. We disclose these categories to the recipients described in Section 6 for the purposes described in Section 4.
 
 **Categories shared for cross-context behavioral advertising in the preceding 12 months:** identifiers (a hash of your telephone number and, where provided, your email address, disclosed to Meta only; your IP address; Meta's and Google's own cookie identifiers, including the identifier of a Google ad you clicked) and internet or network activity information (page views, how you reached the Site, and booking-step events), disclosed to Meta Platforms, Inc. and Google LLC for measurement of our own advertising. We share no other category for this purpose, and we sell no category at all. See Sections 3.3 and 6, and the opt-out above.
 

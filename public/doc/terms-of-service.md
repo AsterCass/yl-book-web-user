@@ -3,7 +3,7 @@
 **BOH TECHNOLOGY CONSULTING & TRADING INC**
 
 **Effective Date:** July 21, 2026
-**Last Updated:** October 29, 2026
+**Last Updated:** December 8, 2026
 
 ---
 
@@ -57,9 +57,11 @@ BOH offers wellness services at our physical location, which may include foot ba
 
 **Availability.** Service availability is subject to change. We may add, modify, suspend, or discontinue any Service at any time without notice. Practitioner availability may change due to illness, scheduling conflicts, or other circumstances.
 
-**Pricing.** Prices displayed on the Site are provided for informational purposes and are subject to change. The price you pay is the price in effect at our location at the time of service. If a price displayed on the Site differs from the price at our location, the price at our location controls. We will make reasonable efforts to keep Site pricing current.
+**Paying at the location.** You can make a regular appointment online and pay the regular price in effect at the location at the time of service. Online prepayment discounts apply only when you choose and pay for an eligible offer on the Site.
 
-**No payment through the Site.** Bookings made through the Site do not require payment and do not process any payment. All payment is made in person at our location at the time of service. We accept the payment methods posted at our location.
+**Prepaid website offers.** When a participating location offers Happy Time, the entire service must fit within the discounted window. Available times, discounts and places may change. A designated link displaying the first-booking 50% offer can qualify you for half price on your first eligible website booking for a Monday, Tuesday or Thursday. Eligibility is checked using your verified phone number across participating locations operated by the same company. If both offers apply, you receive the lower price. Each prepaid offer covers one person and one service, with no add-ons.
+
+Before you pay, the Site shows the offer, the full tax-inclusive price and the cancellation terms. You pay in full by card through Stripe Checkout. The price is held for that checkout while payment is pending. Once you have paid, later offer changes do not affect your price.
 
 **Licensing.** Acupuncture and massage therapy are licensed professions in the State of New York. Where a Service requires a professional license under New York law, that Service is performed only by a practitioner holding a current and valid New York State license for that practice. You may request to see the credentials of any practitioner at any time.
 
@@ -75,25 +77,29 @@ BOH offers wellness services at our physical location, which may include foot ba
 
 **Do not submit health information through the Site.** The booking process asks only for your account details and your choice of Service, date, and time. Please do not submit information about your health conditions, symptoms, injuries, medications, or medical history through the Site or by email. If you have a health condition, allergy, pregnancy, recent injury, or medication that may be relevant to your Service, raise it with your practitioner in person at the start of your session, or telephone us in advance.
 
-**Confirmation.** A booking is not final until we confirm it. The Site shows a confirmation screen immediately, and, if you provided an email address, we also email you a confirmation containing a link you can use to cancel. If you did not receive the on-screen confirmation, please assume your appointment is not secured and contact us.
+**Confirmation.** A booking is final when we confirm it. For a prepaid offer, we confirm the appointment after receiving payment. If checkout still shows a pending status, check the status or contact the location before booking again. Your confirmation email, if you provided an email address, includes a link to your appointment details. You can also find the link in your appointment text if you opted in to those messages.
 
 **Right to decline.** We reserve the right to decline or cancel any booking request, in our sole discretion, including where the requested time is no longer available, where a practitioner is unavailable, where we suspect fraudulent or abusive booking activity, or where we determine the Service is not appropriate for you. If we decline a booking, we will notify you promptly and, where possible, offer alternatives.
 
 **Errors.** The Site may occasionally display inaccurate availability, pricing, or Service descriptions due to technical error. We reserve the right to correct such errors and to cancel bookings made on the basis of them, with notice to you.
 
-**Arrival.** Please arrive at the time of your appointment. If you arrive late, we will make reasonable efforts to accommodate you, but your appointment may be shortened to avoid delaying subsequent clients, and the full price may still apply. If you arrive more than fifteen (15) minutes late, we may treat the appointment as a no-show.
+**Arrival.** Please arrive at the time of your appointment. If you arrive late, we will make reasonable efforts to accommodate you, but your appointment may be shortened to avoid delaying subsequent clients, and the full price may still apply. If you have not arrived or canceled by fifteen (15) minutes after the scheduled start, the location may record a no-show.
 
 ---
 
 ## 6. Cancellations, Changes, and No-Shows
 
-**Cancellation and rescheduling.** If you provided an email address when booking, your confirmation email contains a cancellation link, valid until your appointment; opening it and confirming cancels the booking. Anyone with that link can cancel that booking, so treat it as you would any other private link. If you did not provide an email address, telephone the location to cancel. To reschedule, cancel and book again, or telephone us. We ask that you provide at least **[24] hours'** notice so that we can offer the time to another client.
+**How to cancel.** Before the appointment starts, open the details link in your appointment text or confirmation email, select the appointment and confirm cancellation. For a prepaid appointment, the page shows the exact refund and fee before you confirm. Anyone holding the link can use it, so keep it private. You may also ask a staff member at the location to cancel for you. To change a prepaid appointment, cancel it and book an available time at the price then offered. For help changing a regular appointment, contact the location.
 
-**No cancellation fee.** Because no payment is collected at the time of booking, we do not charge a cancellation fee. However, repeated late cancellations or no-shows may result in restrictions on your ability to book, as described below.
+**What you get back.** Regular pay-at-location bookings carry no cancellation fee. For a prepaid appointment, checkout shows the free-cancellation deadline in the location's time zone before you pay.
+
+- **At least 24 hours before the scheduled start, including exactly 24 hours:** If you cancel, we refund the full amount you paid to your original payment method.
+- **Less than 24 hours before the start, or if you do not show up:** We retain 30% of the amount you paid, rounded to the nearest cent, and refund the balance to your original payment method, subject to applicable law. If you book inside the 24-hour window, this rule applies as soon as you pay.
+- **If the location cancels or cannot provide your service:** We refund the full amount you paid to your original payment method, including when fewer than 24 hours remain. Your bank determines when the credit appears on your statement.
 
 **No-shows.** A "no-show" occurs when you do not arrive for a confirmed appointment and do not cancel in advance. We understand that circumstances arise, and an occasional missed appointment is not a problem. However, we reserve the right to suspend or terminate booking privileges for accounts with a pattern of repeated no-shows or last-minute cancellations, in our reasonable discretion, and to require confirmation by telephone before accepting future bookings from such accounts.
 
-**Cancellation by us.** We may cancel or reschedule an appointment due to practitioner illness, facility issues, weather, emergencies, or other circumstances. We will notify you as far in advance as possible and will offer to reschedule. Because no payment has been collected, our sole obligation in such cases is to offer you an alternative appointment. We are not liable for any incidental costs you may incur, such as travel or time away from work.
+**Cancellation by us.** We may need to cancel an appointment due to practitioner illness, facility issues, weather, emergencies, or other circumstances. We will notify you as far in advance as possible. For a prepaid appointment we issue the full refund described above. You can make a new booking if another time suits you. We are not liable for incidental costs such as travel or time away from work, subject to applicable law.
 
 ---
 
