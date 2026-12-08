@@ -113,12 +113,16 @@
             {{ $t('cancelLink.third_party') }}
           </div>
           <!-- 能取消：点了先弹确认框 -->
-          <button v-else-if="item.cancellable" class="cancel-ghost-btn q-mt-md" :disabled="submitting"
+          <div v-if="item.canceled && item.refundAmount != null" class="q-mt-sm">
+            {{ $t('booking.prepaid.return_amount', {refund: money(item.refundAmount), fee: money(item.retainedAmount)}) }}
+            {{ $t('booking.prepaid.' + item.paymentStatus) }}
+          </div>
+          <button v-if="item.cancellable" class="cancel-ghost-btn q-mt-md" :disabled="submitting"
                   @click="askCancel(item)">
             {{ $t('cancelLink.cancel_btn') }}
           </button>
           <!-- 有效但不能在这里取消（兜底，正常走不到）：请顾客打这张单所属门店的电话 -->
-          <div v-else-if="!item.canceled" class="cancel-item-hint q-mt-sm">
+          <div v-else-if="!item.canceled && !item.inProgress && !item.thirdParty" class="cancel-item-hint q-mt-sm">
             {{ $t('cancelLink.call_hint') }}
             <a v-if="item.storePhone" class="cancel-link" :href="'tel:' + item.storePhone">{{ item.storePhone }}</a>
           </div>
@@ -142,6 +146,10 @@
           <div v-if="pending.projects" class="q-mt-xs">{{ pending.projects }}</div>
           <div v-if="pending.storeName" class="cancel-store-name q-mt-xs">{{ pending.storeName }}</div>
           <div v-if="pending.storeAddress">{{ pending.storeAddress }}</div>
+        </div>
+        <div v-if="pending && pending.refundAmount != null" class="q-mt-md">
+          <div>{{ $t('booking.prepaid.return_amount', {refund: money(pending.refundAmount), fee: money(pending.retainedAmount)}) }}</div>
+          <div>{{ $t('booking.prepaid.deadline', {time: pending.freeUntil}) }}</div>
         </div>
         <div class="cancel-muted q-mt-md">{{ $t('cancelLink.confirm_desc') }}</div>
         <button class="cancel-submit-btn q-mt-lg" :disabled="submitting" @click="doCancel">
@@ -310,12 +318,14 @@ function askCancel(item) {
   confirmVisible.value = true
 }
 
+const money = amount => Number(amount).toFixed(2)
+
 function doCancel() {
   if (!pending.value) {
     return
   }
   submitting.value = true
-  portalBookingCancelByLink(props.token, pending.value.bookingId).then(res => {
+  portalBookingCancelByLink(props.token, pending.value.bookingId, pending.value.refundAmount).then(res => {
     if (res && res.data) {
       notifyTopPositive(t('cancelLink.cancel_done'))
     }

@@ -342,6 +342,7 @@
                            :class="{'pbook-slot-active': selectedSlot === slot}" @click="selectSlot(slot)">
                         <!-- 只格式化显示：slot 本身仍是 'yyyy-MM-dd HH:mm'，下单原样提交 -->
                         {{ formatClock(slot.slice(11)) }}
+                        <small v-if="happyPrices[slot] != null" class="block">Happy Time · ${{ money(happyPrices[slot]) }}</small>
                       </div>
                     </div>
                   </template>
@@ -361,7 +362,12 @@
                    放在本 section 内部而不是它前面：.pbook-sec + .pbook-sec 的间距选择器靠相邻关系，
                    插成兄弟节点会把汇总区的上间距吃掉（单页模式下尤其明显）。
                    Google 落地页不参与本站活动，不展示（showOffer = false） -->
-              <div v-if="showOffer" class="pbook-offer">
+              <fieldset v-if="availableForPrepay" class="q-mb-md">
+                <legend>{{ $t('booking.prepaid.method') }}</legend>
+                <q-radio v-model="payOnline" :val="false" :label="$t('booking.prepaid.regular')"/>
+                <q-radio v-model="payOnline" :val="true" :label="$t('booking.prepaid.online')"/>
+              </fieldset>
+              <div v-if="showOffer && onlinePayment" class="pbook-offer">
                 <div class="pbook-offer-title">{{ $t('booking.offer.title') }}</div>
                 <ul class="pbook-offer-list">
                   <li>{{ $t('booking.offer.days') }}</li>
@@ -512,7 +518,7 @@
           </button>
           <button v-else class="promo-book-btn pbook-btn-sm" :disabled="submitting" @click="doBook">
             <q-spinner v-if="submitting" size="1rem" class="q-mr-sm"/>
-            {{ $t('booking.book_now') }}
+            {{ availableForPrepay && payOnline ? $t('booking.prepaid.review') : $t('booking.book_now') }}
           </button>
         </div>
 
@@ -524,6 +530,26 @@
          不勾也必须能预约（A2P 10DLC 30923 forced consent），这里只是把不勾的后果说清楚。
          「同意」= 把上面的勾选框勾上再提交，与手动勾选完全等价（记的文案版本一样），
          所以框里原样展示勾选框的文案与资费 / 退订说明，顾客是对着同一段话点的同意。点框外或按 Esc = 不预约 -->
+    <q-dialog v-model="reviewOpen" :persistent="submitting">
+      <div v-if="review" class="pbook-dialog column">
+        <div class="pbook-dialog-title">{{ $t('booking.prepaid.' + review.quote.price.offer) }}</div>
+        <p>{{ review.body.bookTimeStr }} · {{ review.store }} · {{ review.service }}</p>
+        <strong>{{ $t('booking.prepaid.total', {amount: money(review.quote.price.payableAmount)}) }}</strong>
+        <p>{{ $t(review.quote.freeCancellationOpen ? 'booking.prepaid.deadline' : 'booking.prepaid.deadline_passed', {time: review.quote.freeUntil}) }}</p>
+        <p>{{ $t('booking.prepaid.terms', {refund: money(review.quote.lateRefund)}) }}</p>
+        <a href="/terms" target="_blank" rel="noopener">{{ $t('policy.terms') }}</a>
+        <q-checkbox v-model="consent" :label="$t('booking.prepaid.consent')"/>
+        <button class="promo-book-btn" :disabled="!consent || submitting" @click="startCheckout">{{ $t('booking.prepaid.pay') }}</button>
+        <q-btn flat :disable="submitting" @click="reviewOpen=false" :label="$t('booking.dialog_cancel')"/>
+      </div>
+    </q-dialog>
+    <q-dialog v-model="receiptOpen">
+      <div class="pbook-dialog column">
+        <p>{{ $t('booking.prepaid.' + receiptState) }}</p>
+        <q-btn v-if="receiptState==='waiting'" flat :label="$t('booking.prepaid.refresh')" @click="refreshReceipt(false)"/>
+        <q-btn flat v-close-popup label="OK"/>
+      </div>
+    </q-dialog>
     <q-dialog v-model="smsPromptVisible">
       <div class="pbook-dialog column">
         <div class="pbook-dialog-title">{{ $t('booking.sms_prompt.title') }}</div>
@@ -560,6 +586,7 @@ import {currentPosition, nearestStore} from "@/utils/store-geo.js";
 import {formatClock, formatDateTime} from "@/utils/time-format.js";
 import {TimezoneOptEnum} from "@/constants/enums/common.js";
 import {
+  prepaidQuote, prepaidCheckout, prepaidStatus,
   portalBookingCreate,
   portalBookingCreateParty,
   portalBookingSkills,
@@ -629,6 +656,65 @@ const props = defineProps({
 
 const step = ref(1)
 const submitting = ref(false)
+const money = value => Number(value).toFixed(2)
+const onlinePayment = ref(false)
+const happyPrices = ref({})
+const payOnline = ref(false)
+const review = ref(null)
+const reviewOpen = ref(false)
+const consent = ref(false)
+const receiptState = ref('waiting')
+const receiptOpen = ref(false)
+const availableForPrepay = computed(() => onlinePayment.value && !isParty.value
+    && selectedSkillIds.value.length === 1 && (happyPrices.value[selectedSlot.value] != null || props.showOffer))
+
+async function startCheckout() {
+  if (!review.value || !consent.value || submitting.value) return
+  submitting.value = true
+  try {
+    const {body, quote, requestKey} = review.value
+    const result = await prepaidCheckout({...body, requestKey, policyVersion: quote.policyVersion,
+      expectedOffer: quote.price.offer, expectedAmount: quote.price.payableAmount})
+    if (!result?.data?.data) return
+    const {url, ref, state} = result.data.data
+    if (url && new URL(url).origin === 'https://checkout.stripe.com') window.location.assign(url)
+    else {
+      receiptRef = ref
+      reviewOpen.value = false
+      showReceipt(state)
+    }
+  } finally {
+    submitting.value = false
+  }
+}
+
+let receiptRef
+let receiptTimer
+let receiptAttempts = 0
+function showReceipt(state) {
+  receiptState.value = state === 'PAID' ? 'paid' : state === 'EXPIRED' ? 'expired' :
+      state?.startsWith('REFUND') ? 'cancelled' : 'waiting'
+  receiptOpen.value = true
+}
+async function refreshReceipt(abandon) {
+  if (!receiptRef) return
+  clearTimeout(receiptTimer)
+  const res = await prepaidStatus(receiptRef, abandon)
+  if (!res?.data?.data) return
+  showReceipt(res.data.data)
+  if (receiptState.value === 'waiting' && receiptAttempts++ < 8)
+    receiptTimer = setTimeout(() => { if (receiptOpen.value) refreshReceipt(false) }, 2500)
+}
+onMounted(() => {
+  const query = thisRouter.currentRoute.value.query
+  if (typeof query.payment === 'string') {
+    receiptRef = query.payment
+    receiptOpen.value = true
+    refreshReceipt(query.abandon === '1')
+  }
+})
+onBeforeUnmount(() => clearTimeout(receiptTimer))
+
 const created = ref(false)
 const createdInfo = ref({storeName: '', skillNames: '', slot: '', people: 1})
 
@@ -995,6 +1081,8 @@ function loadSkills() {
  * （多选项目时连点会触发多次，合并成一次，省着点用后端 30 次/时的额度）。
  */
 function scheduleSlotReload() {
+  onlinePayment.value = false
+  happyPrices.value = {}
   slotsByDate.value = {}
   slotIssues.value = []
   selectedSlot.value = ""
@@ -1035,6 +1123,8 @@ function loadSlotsBatch() {
     }
     const days = party ? (res.data.data.dayList || []) : res.data.data
     slotIssues.value = party ? (res.data.data.memberIssueList || []) : []
+    onlinePayment.value = !party && days.some(day => day.onlinePayment)
+    happyPrices.value = Object.assign({}, ...days.map(day => day.happyTimePrices || {}))
     const map = {}
     for (const day of days) {
       map[day.dateStr] = day.slotList || []
@@ -1409,6 +1499,26 @@ async function submitBooking() {
       ...bookingAttributionParams(props.channel),
     }
     // 单人照旧走 /create；两位及以上走 /create/party（同一时间开始、每人一张单、全成或全不成；备注抄到每一张）
+    if (availableForPrepay.value && payOnline.value) {
+      const params = {...body, skillIdList: memberSkillLists.value[0], landingPath: thisRouter.currentRoute.value.path,
+        platform: globalState.platform || ''}
+      const response = await prepaidQuote(params)
+      if (!response) return
+      const quote = response.data?.data
+      if (!quote?.price) {
+        notifyTopWarning(t('booking.prepaid.unavailable'))
+        payOnline.value = false
+        return
+      }
+      // Retrying a quote for the same appointment after a network error reuses its checkout.
+      const signature = JSON.stringify([body.storeId, body.bookTimeStr, body.phone, params.skillIdList,
+        quote.price.offer, quote.price.payableAmount])
+      const requestKey = review.value?.signature === signature ? review.value.requestKey : crypto.randomUUID()
+      review.value = {body: params, quote, requestKey, signature, store: selectedStoreName.value, service: selectedSkillNames.value}
+      consent.value = false
+      reviewOpen.value = true
+      return
+    }
     const createRes = party
         ? await portalBookingCreateParty({...body, memberList: memberSkillLists.value.map(ids => ({skillIdList: ids}))})
         : await portalBookingCreate({...body, skillIdList: memberSkillLists.value[0]})
@@ -1451,7 +1561,11 @@ async function submitBooking() {
   }
 }
 
+watch(availableForPrepay, enabled => { if (!enabled) payOnline.value = false })
+
 function resetAll() {
+  payOnline.value = false
+  review.value = null
   created.value = false
   step.value = 1
   selectedStoreId.value = ""

@@ -241,6 +241,7 @@ import {useGlobalStateStore} from "@/utils/global-state.js";
 import {homeChannel} from "@/utils/landing-params.js";
 import {i18n} from "@/i18n/index.js";
 import {useRoute} from "vue-router";
+import {prepaidAvailable} from '@/api/portal-booking.js';
 import WebPromoBooking from "@/ui/views/booking/WebPromoBooking.vue";
 import PromoStoreGallery from "@/ui/components/PromoStoreGallery.vue";
 import {homeServiceGroups, homeStoreFromQuery, HOME_STORES, HOME_TESTIMONIALS} from "@/constants/home-content.js";
@@ -261,7 +262,11 @@ const props = defineProps({
 const channel = computed(() => props.variant === 'google' ? 'google' : homeChannel())
 
 // 是否展示本站活动（半价）：Google 渠道不展示
-const showOffer = computed(() => channel.value !== 'google')
+const checkoutEnabled = ref(false)
+const showOffer = computed(() => channel.value !== 'google' && checkoutEnabled.value)
+onMounted(async () => {
+  if (channel.value !== 'google') checkoutEnabled.value = (await prepaidAvailable())?.data?.data === true
+})
 
 const globalState = useGlobalStateStore()
 

@@ -65,6 +65,23 @@ export function portalBookingCreateParty(body) {
 
 // body: {storeId, bookTimeStr: 'yyyy-MM-dd HH:mm', skillIdList: [], preferredStaffId?, couponCode?,
 // nickName?(本单客户姓名，≤50；后端可空=沿用账户昵称，填了同步为账户昵称)}
+export function prepaidAvailable() {
+    return serviceShiro({url: '/portal/booking/prepaid/available', method: 'get'})
+}
+
+export function prepaidQuote(data) {
+    return serviceShiro({url: '/portal/booking/prepaid/quote', method: 'post', data})
+}
+
+export function prepaidCheckout(data) {
+    return serviceShiro({url: '/portal/booking/prepaid/checkout', method: 'post', data})
+}
+
+export function prepaidStatus(ref, abandon = false) {
+    return serviceShiro({url: '/portal/booking/prepaid/' + (abandon ? 'abandon/' : 'status/') + encodeURIComponent(ref),
+        method: abandon ? 'post' : 'get'})
+}
+
 export function portalBookingCreate(body) {
     return serviceShiro({
         url: `/portal/booking/create`,
@@ -90,10 +107,10 @@ export function portalBookingCancelLinkInfo(token) {
 
 // 取消列表里的某一张（可以是别的门店的单）：bookingId 不传 = 取消链接签发时对应的那张单。
 // 已开始的、或第三方平台的单会被后端拒绝（开始前都能取消，不再有截止分钟数）
-export function portalBookingCancelByLink(token, bookingId) {
+export function portalBookingCancelByLink(token, bookingId, expectedRefund) {
     return serviceShiro({
         url: `/portal/booking/cancel/link/${token}`,
         method: 'post',
-        data: {bookingId},
+        data: {bookingId, expectedRefund},
     })
 }
