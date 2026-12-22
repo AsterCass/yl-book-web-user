@@ -28,13 +28,13 @@ export function gaEvent(name, params) {
 
 /**
  * 报一次 Google Ads「网站预约」转化：只在预约提交成功那一刻调（不是成功页一打开就报），刷新页面不会重复计数，
- * 所以不带 transaction_id（下单接口也不返回单号）。value 为本次预约原价合计（美元）
+ * transaction_id 取后端返回的预约单号，用于去重。value 为本次预约原价合计（美元）
  */
-export function adsBookConversion(value) {
-    if (!ADS_BOOK_SEND_TO || !gtagReady()) {
+export function adsBookConversion(value, transactionId) {
+    if (!transactionId || !ADS_BOOK_SEND_TO || !gtagReady()) {
         return
     }
-    window.gtag('event', 'conversion', {send_to: ADS_BOOK_SEND_TO, value, currency: 'USD'})
+    window.gtag('event', 'conversion', {send_to: ADS_BOOK_SEND_TO, value, currency: 'USD', transaction_id: transactionId})
 }
 
 /**

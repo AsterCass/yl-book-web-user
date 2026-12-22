@@ -1554,7 +1554,7 @@ async function submitBooking() {
       currency: 'USD',
     })
     // Google Ads「网站预约」转化（2026-11-19）：同一时机、同一金额；团体预约也只报一次（金额为整组合计）
-    adsBookConversion(Number(groupTotalAmount.value) || 0)
+    adsBookConversion(Number(groupTotalAmount.value) || 0, createRes.data?.data)
     jumpToSelf()
   } finally {
     submitting.value = false
