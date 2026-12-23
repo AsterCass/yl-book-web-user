@@ -1547,14 +1547,17 @@ async function submitBooking() {
     // GA4 转化（2026-11-11）：store = 网址的 ?store=（落地页按门店区分，不是实际约的那家店），没带就不传；
     // service = 本次所有人选的项目名（去重）；value 口径同上面的 Meta Schedule（原价合计、不扣半价）。不带任何个人信息
     const gaStoreParam = gaStore()
+    // 单人返回预约单号，团体返回第一张单号。
+    const bookingId = createRes.data?.data
     gaEvent('generate_lead', {
+      ...(bookingId ? {booking_id: bookingId} : {}),
       ...(gaStoreParam ? {store: gaStoreParam} : {}),
       service: [...new Set(memberSkillLists.value.flatMap(ids => skillsOf(ids)).map(sk => sk.name))].join(', '),
       value: Number(groupTotalAmount.value) || 0,
       currency: 'USD',
     })
     // Google Ads「网站预约」转化（2026-11-19）：同一时机、同一金额；团体预约也只报一次（金额为整组合计）
-    adsBookConversion(Number(groupTotalAmount.value) || 0, createRes.data?.data)
+    adsBookConversion(Number(groupTotalAmount.value) || 0, bookingId)
     jumpToSelf()
   } finally {
     submitting.value = false
