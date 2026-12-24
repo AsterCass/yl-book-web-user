@@ -32,7 +32,6 @@
   "main_login_success_logout": "Logout successful",
   "main_login_failed": "Login failed, please try again",
   "main_in_login_auth": "Logging in... Please do not leave this page...",
-  "main_login_google_client_fail": "Get user info from Google fail",
   "main_login_success_copy": "Copied",
   "main_login_fail_copy": "Copy failed",
   "main_register_show_passwd": "Show Password",
@@ -90,16 +89,6 @@
       "f2_desc": "Pick a store, services, preferred therapist and visit time — done in a few steps.",
       "f3_title": "Manage your bookings",
       "f3_desc": "Check your booking history and status anytime, and cancel online when plans change."
-    },
-    "google": {
-      "title": "About This App & Google Data Use",
-      "purpose": "Purpose of this app: it lets customers register an account, book in-store services (foot care, massage, acupuncture and more) at Zhengyuanyuan Foot Spa stores online, and view or cancel their bookings at any time.",
-      "intro": "You can sign in with your Google Account. When you choose Google sign-in, we request only your basic profile information (name) and email address, and we use them as follows:",
-      "use_mail": "Email address — used as your account identifier to create and sign in to your booking account, and to send booking-related emails such as confirmations.",
-      "use_name": "Name — used as your display name inside the app.",
-      "no_share": "We do not sell your Google user data, and we do not share it with third parties except as necessary to provide the booking service.",
-      "more_pre": "For details, see our ",
-      "more_post": "."
     },
     "services_title": "Services",
     "services_note": "Services vary by location. Check the store’s price and duration when booking. For prepaid offers, the checkout total includes tax.",

@@ -1,7 +1,7 @@
 import {serviceShiro} from "@/utils/request.js";
 
 // 客户预约入口鉴权（面向 C 端客户，对应后端 /portal/auth）
-// bookingLogin/googleLogin/phone/sendCode 公开；me/logout 需登录。
+// bookingLogin/phone/sendCode 公开；me/logout 需登录。
 // ⚠️ 邮箱口令那一套（sendCode/register/login/resetPasswd*）与 phone/verify 后端已下线：
 //    客户身份是手机号、邮箱不验证；换号码 = 用新号码走一次 bookingLogin（会话切到该号码的账户）
 
@@ -17,15 +17,6 @@ export function portalBookingLogin(body) {
         method: 'post',
     })
 }
-
-export function portalGoogleLogin(body) {
-    return serviceShiro({
-        url: `/portal/auth/googleLogin`,
-        data: body,
-        method: 'post',
-    })
-}
-
 
 export function portalGithubLogin(body) {
     return serviceShiro({

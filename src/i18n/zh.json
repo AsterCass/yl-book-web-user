@@ -32,7 +32,6 @@
   "main_login_success_logout": "登出成功",
   "main_login_failed": "登录失败，请重试",
   "main_in_login_auth": "正在登录中... 请勿离开当前页面 ...",
-  "main_login_google_client_fail": "获取用户信息失败",
   "main_login_success_copy": "复制成功",
   "main_login_fail_copy": "复制失败",
   "main_register_show_passwd": "显示密码",
@@ -90,16 +89,6 @@
       "f2_desc": "选择门店、项目、偏好技师与到店时间，几步完成预约。",
       "f3_title": "管理我的预约",
       "f3_desc": "随时查看历史预约与状态，行程有变可在线取消。"
-    },
-    "google": {
-      "title": "关于本应用与 Google 数据使用",
-      "purpose": "本应用用途：为顾客提供郑远元门店服务的在线预约。注册账号后，您可以在线预约修脚、按摩、针灸等到店服务，并随时查看或取消自己的预约。",
-      "intro": "您可以使用 Google 账号登录本应用。选择 Google 登录时，我们仅请求您的基础资料（姓名）与邮箱地址，用途如下：",
-      "use_mail": "邮箱地址——作为账号标识，用于创建并登录您的预约账户，以及接收预约相关邮件（如预约确认）。",
-      "use_name": "姓名——用作应用内的显示昵称。",
-      "no_share": "我们不会出售您的 Google 用户数据；除提供预约服务所必需外，也不会与任何第三方共享。",
-      "more_pre": "详情请见",
-      "more_post": "。"
     },
     "services_title": "服务项目",
     "services_note": "各店可约项目有所不同，请在预约时查看对应门店的价格和时长。到店付以门店价格为准，优惠预付以结账时的含税金额为准。",

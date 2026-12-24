@@ -29,7 +29,7 @@
 import {defineProps, onMounted, ref} from "vue";
 import {backToHome} from "@/router";
 import {notifyTopPositive, notifyTopWarning} from "@/utils/notification-tools";
-import {portalGithubLogin, portalGoogleLogin} from "@/api/portal-auth.js";
+import {portalGithubLogin} from "@/api/portal-auth.js";
 import {useI18n} from "vue-i18n";
 import {useGlobalStateStore} from "@/utils/global-state";
 import {useRouter} from "vue-router";
@@ -45,11 +45,6 @@ const props = defineProps({
     type: String,
     required: false,
     default: ""
-  },
-  brand: {
-    type: String,
-    required: false,
-    default: "google"
   }
 })
 
@@ -61,31 +56,7 @@ const loginSuccess = t('main_login_success')
 const loginText = ref(inLoginText)
 
 
-function googleLoginCallback(code) {
-  // 首次 OAuth 即注册：带上站外投放归因（落地参数持久化在 globalState，故整页跳转后仍在）
-  portalGoogleLogin({code: code, ...buildAttributionParams()}).then(res => {
-    if (!res || !res.data || !res.data.data) {
-      loginText.value = loginFail
-      disableHomeBtn.value = false
-      return
-    }
-    const token = res.headers.get("Yl-Token")
-    if (!token) {
-      loginText.value = loginFail
-      disableHomeBtn.value = false
-      notifyTopWarning(t('login.token_missing'))
-      return
-    }
-    globalState.updateLoginToken(token)
-    globalState.updateUserData(res.data.data)
-    loginText.value = loginSuccess
-    disableHomeBtn.value = false
-    notifyTopPositive(t('main_login_success'))
-    backToHome(thisRouter)
-  })
-}
-
-function googleGithubCallback(code) {
+function githubLoginCallback(code) {
   portalGithubLogin({code: code, ...buildAttributionParams()}).then(res => {
     if (!res || !res.data || !res.data.data) {
       loginText.value = loginFail
@@ -113,14 +84,10 @@ onMounted(() => {
   if (!props.code) {
     loginText.value = loginFail
     disableHomeBtn.value = false
-    notifyTopWarning(t('main_login_google_client_fail'));
+    notifyTopWarning(loginFail);
     return;
   }
-  if ('google' === props.brand) {
-    googleLoginCallback(props.code);
-  } else if ('github' === props.brand) {
-    googleGithubCallback(props.code);
-  }
+  githubLoginCallback(props.code);
 })
 
 

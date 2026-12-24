@@ -239,6 +239,7 @@ import {switchLanguage} from "@/utils/global-tools.js";
 import {openLink} from "@/utils/base-tools.js";
 import {useGlobalStateStore} from "@/utils/global-state.js";
 import {homeChannel} from "@/utils/landing-params.js";
+import {displayStore} from "@/utils/zyy-paths.js";
 import {i18n} from "@/i18n/index.js";
 import {useRoute} from "vue-router";
 import {prepaidAvailable} from '@/api/portal-booking.js';
@@ -297,7 +298,9 @@ const route = useRoute()
 
 // 门店专属内容（?store=<门店 id>，首页与 /google 都认，不分大小写）：按门店展示服务、底图、About Us 和门店实景；
 // 不带 / 不认识 / 该店没配 = 默认内容。不影响预约区：不自动选门店（两家店离得近，替顾客选容易约错）
-const pageStore = computed(() => homeStoreFromQuery(route.query.store))
+const pageStore = computed(() => homeStoreFromQuery(import.meta.env.MODE === 'aws'
+    ? displayStore(route.path, route.query.store)
+    : route.query.store))
 const storeHero = computed(() => pageStore.value && pageStore.value.hero ? pageStore.value.hero : null)
 // 大图上的标题与小字（按当前语言取；没配返回空串，模板里回落默认文案）
 const storeHeroTitle = computed(() => pageStore.value && pageStore.value.heroTitle ? lv(pageStore.value.heroTitle) : '')

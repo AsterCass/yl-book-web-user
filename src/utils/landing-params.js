@@ -1,5 +1,6 @@
 import {useGlobalStateStore} from "@/utils/global-state.js";
 import {isNoAdsVisit} from "@/utils/pixel.js";
+import {displayStore, zyyAliases} from "./zyy-paths.js";
 
 // 站外投放落地参数：?platform=xx&ref=xx
 // platform -> 注册来源 sourceCode，ref -> 推荐码 referralCode，注册/下单时上报。
@@ -8,7 +9,6 @@ import {isNoAdsVisit} from "@/utils/pixel.js";
 //   - 在这两类页面整页加载时，以当前 URL 为准覆盖（未携带即置空，不保留旧值）；
 //   - 其他页面（如 /dashboard、/auth/*/callback、/terms 等）不接受该参数，
 //     也不会因 URL 未携带而重置 localStorage 中已存的值——
-//     因此谷歌 OAuth 整页跳转回来后，跳转前捕获的落地归因得以保留。
 // 首页跳转登录页时会把当前落地参数带入 /login 的 query（见 currentLandingQuery），
 // 这样刷新/分享登录页链接也不丢归因。
 
@@ -39,7 +39,8 @@ const STORE_KEY = 'zyy_store'
  * 记住是为了刷新、站内跳转后网址里没了参数也照样算（规则与 index.html 里 GA 那段一致）
  */
 export function currentStoreParam() {
-    const fromUrl = (new URLSearchParams(window.location.search).get('store') || '').trim()
+    const queryStore = (new URLSearchParams(window.location.search).get('store') || '').trim()
+    const fromUrl = import.meta.env.MODE === 'aws' ? displayStore(window.location.pathname, queryStore) : queryStore
     try {
         if (fromUrl) {
             sessionStorage.setItem(STORE_KEY, fromUrl)
@@ -80,6 +81,9 @@ export function platformToSourceCode(platform) {
 
 // 接受落地参数的路径（整页加载时按 window.location.pathname 判定）
 const LANDING_CAPTURE_PATHS = new Set(['/', '/index', '/promo', '/login'])
+if (import.meta.env.MODE === 'aws') {
+    zyyAliases.forEach(path => LANDING_CAPTURE_PATHS.add(path))
+}
 
 /**
  * 从当前 URL 抓取落地参数写入 globalState。
@@ -90,7 +94,7 @@ const LANDING_CAPTURE_PATHS = new Set(['/', '/index', '/promo', '/login'])
 export function captureLandingParams() {
     // 去掉末尾斜杠归一化（/login/ 与 /login 等价），根路径保留 "/"
     const path = window.location.pathname.replace(/\/+$/, '') || '/'
-    if (!LANDING_CAPTURE_PATHS.has(path)) {
+    if (!LANDING_CAPTURE_PATHS.has(import.meta.env.MODE === 'aws' ? path.toLowerCase() : path)) {
         return
     }
     const query = new URLSearchParams(window.location.search)
@@ -118,7 +122,7 @@ export function currentLandingQuery() {
 }
 
 /**
- * 注册 / 首次 OAuth 登录时上报的归因参数。
+ * 注册时上报的归因参数。
  * 平台未知或为空、推荐码为空时，均不下发对应字段（后端按缺省处理）。
  */
 export function buildAttributionParams() {

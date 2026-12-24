@@ -29,6 +29,10 @@
         */
 
         var zyyStore = (new URLSearchParams(location.search).get('store') || '').trim();
+        if ('%MODE%' === 'aws') {
+          var branch = location.pathname.match(/^\/zyy\/(manhattan|brooklyn|zen)\/?$/i);
+          if (branch) zyyStore = branch[1].toLowerCase();
+        }
         try {
           if (zyyStore) sessionStorage.setItem('zyy_store', zyyStore);
           else zyyStore = sessionStorage.getItem('zyy_store') || '';

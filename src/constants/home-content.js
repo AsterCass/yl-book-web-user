@@ -12,7 +12,7 @@
 //     不配 = 默认的 /img/promo/promo-hero.webp。宽度尽量不低于 1600，压成 webp。
 //   - heroTitle / heroTagline：大图上的标题与标题下那行小字（{zh, en}，2026-11-12）。不配 = 默认文案（promo.hero_title /
 //     promo.tagline）。页脚的品牌名、品牌下的小字与版权行里的名字也跟着换成这两项；不带参数的首页仍是全称
-//     （main_login_title，Google 登录品牌审核核对的是这个页面）。浏览器标签页标题不变。
+//     （main_login_title）。浏览器标签页标题不变。
 //   - about：About Us 左边的图 + 正文（subtitle 可选，paragraphs 每段 {zh, en}）。桌面端图片与右侧文字等高
 //     （比例对不上时居中裁掉两侧），手机上按原始比例。标题「About Us」不随门店变。不配 = 沿用默认的图和三段默认文案。
 //   - gallery：「门店实景」模块的图片列表，放 About Us 正下方、单独深色底，一行排开，超出内容区宽度就在内容区里
@@ -20,8 +20,7 @@
 //   图片放 public/img/promo/stores/<门店 id>/，上传前压缩（About 图宽 1200、实景图宽 960 足够）。
 //   这个参数只影响展示：预约区不会因此自动选中该店（两家店离得近，替顾客选容易约错）。
 
-// 对外品牌名（须与 Google OAuth 同意屏幕配置的应用名称完全一致，勿加后缀；
-// 各语言页面均原样展示该拉丁名，品牌审核按此核对）
+// 对外品牌名，各语言页面均保留原文。
 export const BRAND_NAME = 'Zhengyuanyuan Foot Spa'
 
 // 展示分类共用标题和图标，每家门店在 serviceGroups 中选择项目。
