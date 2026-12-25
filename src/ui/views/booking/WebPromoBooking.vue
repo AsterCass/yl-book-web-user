@@ -215,7 +215,7 @@
                 <div class="column items-end q-mt-sm pbook-option-sub">
                   <div>{{ $t('booking.total_minutes', {minutes: totalMinutes}) }}</div>
                   <div v-if="totalAmount != null">{{ $t('booking.total_amount', {amount: '$' + totalAmount}) }}</div>
-                  <div>{{ $t('booking.price_note') }}</div>
+                  <div>{{ $t(priceNoteKey) }}</div>
                 </div>
 
                 <!-- 多人：逐个人选项目，全部选完才能选时间。导航条两头是「前一个人 / 后一个人」，中间每位一个圆点
@@ -297,7 +297,7 @@
                   <div class="pbook-option-sub q-mt-xs">
                     <!-- 团体时每位的时长分开列了，「时长与总价合并计算」这句不适用 -->
                     <div v-if="!isParty">{{ chosenSkills.length > 1 ? $t('booking.recap_hint_multi') : $t('booking.recap_hint') }}</div>
-                    <div v-if="groupTotalAmount != null">{{ $t('booking.price_note') }}</div>
+                    <div v-if="groupTotalAmount != null">{{ $t(priceNoteKey) }}</div>
                   </div>
                 </div>
                 <div class="pbook-option-sub q-mb-sm">
@@ -357,23 +357,19 @@
 
             <!-- 预约信息汇总 -->
             <div class="pbook-sec">
-              <!-- 半价优惠须知：放确认步骤最顶上，红框整块提示。系统不参与折扣计算（预计金额是原价），
-                   条件只能靠这里说清楚，免得客户按「全单半价、任意一天」的预期下单、到店才发现对不上。
-                   放在本 section 内部而不是它前面：.pbook-sec + .pbook-sec 的间距选择器靠相邻关系，
-                   插成兄弟节点会把汇总区的上间距吃掉（单页模式下尤其明显）。
-                   Google 落地页不参与本站活动，不展示（showOffer = false） -->
               <fieldset v-if="availableForPrepay" class="q-mb-md">
                 <legend>{{ $t('booking.prepaid.method') }}</legend>
                 <q-radio v-model="payOnline" :val="false" :label="$t('booking.prepaid.regular')"/>
                 <q-radio v-model="payOnline" :val="true" :label="$t('booking.prepaid.online')"/>
               </fieldset>
-              <div v-if="showOffer && onlinePayment" class="pbook-offer">
+              <!-- 到店活动沿用原价汇总，门店核验首单后只折一个项目。 -->
+              <div v-if="showOffer && (!prepaidBookingEnabled || onlinePayment)" class="pbook-offer">
                 <div class="pbook-offer-title">{{ $t('booking.offer.title') }}</div>
                 <ul class="pbook-offer-list">
                   <li>{{ $t('booking.offer.days') }}</li>
                   <li>{{ $t('booking.offer.first') }}</li>
-                  <li>{{ $t('booking.offer.single') }}</li>
-                  <li>{{ $t('booking.offer.amount') }}</li>
+                  <li>{{ $t(prepaidBookingEnabled ? 'booking.offer.single' : 'booking.offer.in_store_single') }}</li>
+                  <li>{{ $t(prepaidBookingEnabled ? 'booking.offer.amount' : 'booking.offer.in_store_amount') }}</li>
                 </ul>
               </div>
 
@@ -582,6 +578,7 @@ import {useGlobalStateStore} from "@/utils/global-state.js";
 import {notifyTopPositive, notifyTopWarning} from "@/utils/notification-tools.js";
 import {checkIsMail, checkIsPhone} from "@/utils/format-check.js";
 import {bookingAttributionParams} from "@/utils/landing-params.js";
+import {prepaidBookingEnabled} from "@/constants/booking.js";
 import {currentPosition, nearestStore} from "@/utils/store-geo.js";
 import {formatClock, formatDateTime} from "@/utils/time-format.js";
 import {TimezoneOptEnum} from "@/constants/enums/common.js";
@@ -667,6 +664,10 @@ const receiptState = ref('waiting')
 const receiptOpen = ref(false)
 const availableForPrepay = computed(() => onlinePayment.value && !isParty.value
     && selectedSkillIds.value.length === 1 && (happyPrices.value[selectedSlot.value] != null || props.showOffer))
+const priceNoteKey = computed(() => {
+  if (!prepaidBookingEnabled && props.showOffer) return 'booking.offer.in_store_amount'
+  return availableForPrepay.value ? 'booking.price_note' : 'booking.in_store_price_note'
+})
 
 async function startCheckout() {
   if (!review.value || !consent.value || submitting.value) return
@@ -1123,8 +1124,8 @@ function loadSlotsBatch() {
     }
     const days = party ? (res.data.data.dayList || []) : res.data.data
     slotIssues.value = party ? (res.data.data.memberIssueList || []) : []
-    onlinePayment.value = !party && days.some(day => day.onlinePayment)
-    happyPrices.value = Object.assign({}, ...days.map(day => day.happyTimePrices || {}))
+    onlinePayment.value = prepaidBookingEnabled && !party && days.some(day => day.onlinePayment)
+    happyPrices.value = onlinePayment.value ? Object.assign({}, ...days.map(day => day.happyTimePrices || {})) : {}
     const map = {}
     for (const day of days) {
       map[day.dateStr] = day.slotList || []

@@ -91,7 +91,7 @@
       "f3_desc": "Check your booking history and status anytime, and cancel online when plans change."
     },
     "services_title": "Services",
-    "services_note": "Services vary by location. Check the store’s price and duration when booking. For prepaid offers, the checkout total includes tax.",
+    "services_note": "Services vary by location. Check prices and durations for your chosen location when booking.",
     "info_title": "Our Stores",
     "info": {
       "address_label": "Address: ",
@@ -121,7 +121,8 @@
     "booking_sub": "Pick a store, a service and a time. Browsing needs no account.",
     "book_btn": "Book Appointment",
     "vip_offer_pre": "Book Now & Save",
-    "vip_offer_off": "50% !",
+    "vip_offer_off": "50%!",
+    "in_store_offer_note": "Get 50% off one service on your first booking through this site. Choose a Monday, Tuesday or Thursday appointment and pay in store.",
     "vip_offer_note": "First website booking on Mon, Tue or Thu via this offer link. Prepay one service for one person. The lower eligible offer applies.",
     "testimonials_title": "Testimonials",
     "testimonials_sub": "What our customers say about us:",
@@ -259,6 +260,7 @@
     "total_minutes": "Estimated duration: {minutes} min",
     "total_amount": "Estimated total: {amount}",
     "price_note": "Pay the regular price in store or review an eligible prepaid offer at checkout.",
+    "in_store_price_note": "We’ll confirm the final price when you pay in store.",
     "recap_title": "Selected services ({count})",
     "recap_edit": "Edit",
     "recap_hint": "Your appointment length is based on the service above. Please confirm it before picking a time.",
@@ -359,8 +361,10 @@
     },
     "offer": {
       "title": "Half-price offer terms",
-      "days": "Valid on Mondays, Tuesdays and Thursdays only. Wednesday, Friday, Saturday and Sunday bookings are charged at the regular price.",
-      "first": "Applies to your first online booking only.",
+      "days": "Valid only for appointments on Mondays, Tuesdays and Thursdays.",
+      "first": "Only your first booking through this site qualifies.",
+      "in_store_single": "Only one service is 50% off, even if you book multiple services or bring a group.",
+      "in_store_amount": "Estimates show regular prices. Staff will check eligibility and apply the discount when you pay in store.",
       "single": "Book one service for one person and pay online to use the offer.",
       "amount": "If Happy Time also applies, you pay the lower price."
     },

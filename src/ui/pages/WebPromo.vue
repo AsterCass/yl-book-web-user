@@ -33,7 +33,9 @@
         </div>
         <!-- 半价的适用条件（限周一、周二、周四 / 限首单 / 一单只折一个项目）合成一段写在横幅正下方，
              免得客户按「全单半价、任意一天」的预期下单，到店才发现对不上 -->
-        <div class="promo-vip-note q-mt-sm">{{ $t('promo.vip_offer_note') }}</div>
+        <div class="promo-vip-note q-mt-sm">
+          {{ $t(prepaidBookingEnabled ? 'promo.vip_offer_note' : 'promo.in_store_offer_note') }}
+        </div>
       </template>
       <button class="promo-book-btn promo-book-btn-hero q-mt-lg" @click="goBook">
         {{ $t('promo.book_btn') }}
@@ -243,6 +245,7 @@ import {displayStore} from "@/utils/zyy-paths.js";
 import {i18n} from "@/i18n/index.js";
 import {useRoute} from "vue-router";
 import {prepaidAvailable} from '@/api/portal-booking.js';
+import {prepaidBookingEnabled} from '@/constants/booking.js';
 import WebPromoBooking from "@/ui/views/booking/WebPromoBooking.vue";
 import PromoStoreGallery from "@/ui/components/PromoStoreGallery.vue";
 import {homeServiceGroups, homeStoreFromQuery, HOME_STORES, HOME_TESTIMONIALS} from "@/constants/home-content.js";
@@ -262,11 +265,13 @@ const props = defineProps({
 // 本页渠道（2026-11-23）：/google 固定 Google；首页没带 ?platform= / ?ref= 时也按 Google（见 landing-params 的 homeChannel）
 const channel = computed(() => props.variant === 'google' ? 'google' : homeChannel())
 
-// 是否展示本站活动（半价）：Google 渠道不展示
+// 到店活动只看来源。预付模式还要等后端确认，不因接口失败切换为到店优惠。
 const checkoutEnabled = ref(false)
-const showOffer = computed(() => channel.value !== 'google' && checkoutEnabled.value)
+const showOffer = computed(() => channel.value !== 'google' && (!prepaidBookingEnabled || checkoutEnabled.value))
 onMounted(async () => {
-  if (channel.value !== 'google') checkoutEnabled.value = (await prepaidAvailable())?.data?.data === true
+  if (prepaidBookingEnabled && channel.value !== 'google') {
+    checkoutEnabled.value = (await prepaidAvailable())?.data?.data === true
+  }
 })
 
 const globalState = useGlobalStateStore()

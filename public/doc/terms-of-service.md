@@ -3,7 +3,7 @@
 **BOH TECHNOLOGY CONSULTING & TRADING INC**
 
 **Effective Date:** July 21, 2026
-**Last Updated:** December 8, 2026
+**Last Updated:** December 25, 2026
 
 ---
 
@@ -57,9 +57,11 @@ BOH offers wellness services at our physical location, which may include foot ba
 
 **Availability.** Service availability is subject to change. We may add, modify, suspend, or discontinue any Service at any time without notice. Practitioner availability may change due to illness, scheduling conflicts, or other circumstances.
 
-**Paying at the location.** You can make a regular appointment online and pay the regular price in effect at the location at the time of service. Online prepayment discounts apply only when you choose and pay for an eligible offer on the Site.
+**Paying at the location.** You can book online and pay at the location. The estimated total shows regular prices before any in-store discount.
 
-**Prepaid website offers.** When a participating location offers Happy Time, the entire service must fit within the discounted window. Available times, discounts and places may change. A designated link displaying the first-booking 50% offer can qualify you for half price on your first eligible website booking for a Monday, Tuesday or Thursday. Eligibility is checked using your verified phone number across participating locations operated by the same company. If both offers apply, you receive the lower price. Each prepaid offer covers one person and one service, with no add-ons.
+**In-store half-price offer.** When your booking page displays this in-store offer, you can get 50% off one service on your first booking through the Site for a Monday, Tuesday or Thursday appointment. Staff check eligibility and apply the discount when you pay at the location. Only one service in the booking is discounted, even if you book for several people or select several services.
+
+**Prepaid website offers.** These offers apply only when the Site offers online payment and you choose to prepay. When a participating location offers Happy Time, the entire service must fit within the discounted window. Available times, discounts and places may change. A designated link displaying the prepaid first-booking offer can qualify you for half price on your first eligible website booking for a Monday, Tuesday or Thursday. Eligibility is checked using your verified phone number across participating locations operated by the same company. If both prepaid offers apply, you receive the lower price. Each prepaid offer covers one person and one service, with no add-ons.
 
 Before you pay, the Site shows the offer, the full tax-inclusive price and the cancellation terms. You pay in full by card through Stripe Checkout. The price is held for that checkout while payment is pending. Once you have paid, later offer changes do not affect your price.
 
