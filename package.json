@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "yarn run build:aws && python -IB scripts/package-aws.py",
     "build:aws": "vite build --mode aws --outDir dist-aws && node scripts/aws-policy-links.mjs",
     "preview": "vite preview"
   },

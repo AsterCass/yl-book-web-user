@@ -2,6 +2,7 @@
 node_modules
 /dist
 /dist-aws
+/user.zip
 
 
 # local env files
