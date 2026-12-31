@@ -27,7 +27,7 @@
     "es": "Martes de socios. 30 % de descuento en masajes corporales"
   },
   "logo": "/favicon.svg",
-  "heroImage": "/img/promo/spa-ritual.webp",
+  "heroImage": "/img/promo/zen-head-spa.webp",
   "heroTitle": {
     "zh": "郑远元按摩",
     "en": "ZYY Spa",
@@ -39,19 +39,19 @@
     "es": "ZYY Spa"
   },
   "headline": {
-    "zh": "从脚下开始，",
-    "en": "Relax from",
-    "es": "Relájate de"
+    "zh": "头疗舒心，",
+    "en": "Head Spa",
+    "es": "Spa capilar"
   },
   "highlight": {
-    "zh": "放松一整天。",
-    "en": "head to toe.",
-    "es": "pies a cabeza."
+    "zh": "按摩解乏。",
+    "en": "& Massage",
+    "es": "y masajes"
   },
   "intro": {
-    "zh": "来圣何塞 Massage Zen，做一次舒缓头疗、全身按摩或面部护理，给自己留点放松的时间。",
-    "en": "Unwind with a soothing scalp treatment, a full-body massage or a facial at Massage Zen.",
-    "es": "Descansa con un tratamiento capilar, un masaje de cuerpo completo o un facial en Massage Zen."
+    "zh": "在圣何塞 Massage Zen，做个头疗，享受全身按摩，或一次体验两种。头疗含免费头皮检测。",
+    "en": "Choose a soothing scalp treatment, a full-body massage, or both. Every head spa visit includes a free scalp analysis.",
+    "es": "Elige un tratamiento capilar, un masaje corporal o ambos. El spa capilar incluye un análisis gratuito del cuero cabelludo."
   },
   "membershipNote": {
     "zh": "VIP 会员计划详情，欢迎咨询门店前台。",

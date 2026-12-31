@@ -11,6 +11,19 @@ test('only an unscoped link opens the brand showcase', () => {
     assert.deepEqual(pageSections(unknown, 'zh').sections, ['locations'])
 })
 
+test('Zen has its own hero image and localized headline for head spa and massage', () => {
+    const zen = showcasePage('zen')
+    assert.ok(zen.heroImage)
+    assert.notEqual(zen.heroImage, BRAND_PAGE.heroImage)
+    for (const locale of ['en', 'zh', 'es']) {
+        for (const field of ['headline', 'highlight']) {
+            const text = localized(zen[field], locale)
+            assert.ok(text?.trim())
+            assert.notEqual(text, localized(BRAND_PAGE[field], locale))
+        }
+    }
+})
+
 test('a missing store field never inherits content from the brand or another language', () => {
     const page = {id: 'example', about: {title: {zh: '介绍'}}, testimonials: [{text: {zh: '评价'}}]}
     const content = pageSections(page, 'es')
