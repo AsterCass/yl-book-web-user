@@ -8,8 +8,6 @@ export function supportedLanguage(code) {
     return languages.some(option => option.value === code)
 }
 
-export function preferredLanguage(saved, browserLanguage) {
-    if (supportedLanguage(saved)) return saved
-    const primary = browserLanguage?.toLowerCase().split(/[-_]/)[0]
-    return supportedLanguage(primary) ? primary : 'en'
+export function preferredLanguage(saved) {
+    return supportedLanguage(saved) ? saved : 'en'
 }

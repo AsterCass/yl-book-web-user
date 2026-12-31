@@ -6,8 +6,7 @@ export function initGlobalState() {
     const globalState = useGlobalStateStore()
     document.documentElement.setAttribute('data-theme', globalState.curThemeName)
     document.documentElement.setAttribute('hide-scrollbar', String(globalState.hideScroller))
-    // 浏览器语言只决定本次显示，只有顾客手动选过的语言才写入偏好。
-    setLocale(preferredLanguage(globalState.language, navigator.language || navigator.languages?.[0]))
+    setLocale(preferredLanguage(globalState.language))
 }
 
 export function updateLanguage(code) {
