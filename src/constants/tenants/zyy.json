@@ -1,0 +1,65 @@
+{
+  "id": "zyy",
+  "platforms": {
+    "tk": 1,
+    "ins": 2,
+    "yt": 3,
+    "fb": 4,
+    "google": 5
+  },
+  "offers": [
+    {
+      "code": "first50",
+      "enabled": true,
+      "content": {
+        "zh": {
+          "title": "首次本站预约享 5 折",
+          "description": "首次通过本站预约，选择周一、周二或周四到店，可享一个项目半价。到店核验后付款。",
+          "terms": [
+            "仅限首次通过本网站预约。",
+            "预约到店日期须为周一、周二或周四。",
+            "多人或多项目一起预约，也只有一个项目享受半价。"
+          ],
+          "priceNote": "预计总价按原价显示。到店付款时，店员会核验首单资格并扣减优惠金额。"
+        },
+        "en": {
+          "title": "50% off your first website booking",
+          "description": "Get 50% off one service on your first booking through this site. Choose a Monday, Tuesday or Thursday appointment and pay in store.",
+          "terms": [
+            "Only your first booking through this site qualifies.",
+            "Valid only for appointments on Mondays, Tuesdays and Thursdays.",
+            "Only one service is 50% off, even if you book multiple services or bring a group."
+          ],
+          "priceNote": "Estimates show regular prices. Staff will check eligibility and apply the discount when you pay in store."
+        },
+        "es": {
+          "title": "50 % de descuento en tu primera reserva web",
+          "description": "Disfruta de un 50 % de descuento en un servicio en tu primera reserva en este sitio. Elige una cita el lunes, martes o jueves y paga en el local.",
+          "terms": [
+            "Solo se aplica a tu primera reserva en este sitio.",
+            "Válida solo para citas los lunes, martes y jueves.",
+            "El 50 % de descuento se aplica a un solo servicio, aunque reserves varios o vengas en grupo."
+          ],
+          "priceNote": "Las estimaciones muestran precios habituales. El personal comprobará si cumples los requisitos y aplicará el descuento cuando pagues en el local."
+        }
+      }
+    }
+  ],
+  "notices": {
+    "zh": {
+      "note": "本网站所提供的时间实时可约，您的预约会立刻同步到门店系统，如果有特殊情况，门店会给您致电。",
+      "policy": "如无法到店，请至少提前 1 小时取消；迟到超过 15 分钟且未联系门店的，预约将被取消。曾有未到店记录的顾客再次预约时可能需要预付，到店后从消费中抵扣。",
+      "offlinePolicy": "如无法到店，请至少提前 1 小时取消；迟到超过 15 分钟且未联系门店的，预约将被取消。"
+    },
+    "en": {
+      "note": "All times shown on this site are available to book in real time. Your booking syncs to the store's system right away; if anything comes up, the store will give you a call.",
+      "policy": "Please cancel at least 1 hour ahead if you can't make it. If you're 15+ minutes late without calling, your booking will be cancelled. Past no-shows may be asked to prepay next time, deducted from your bill.",
+      "offlinePolicy": "Please cancel at least 1 hour ahead if you can't make it. If you're 15+ minutes late without calling, your booking will be cancelled."
+    },
+    "es": {
+      "note": "Los horarios disponibles se actualizan en tiempo real. Tu reserva se registra de inmediato en la sucursal. Si surge algún imprevisto, te llamaremos.",
+      "policy": "Si no puedes venir, cancela con al menos una hora de anticipación. Si llegas 15 minutos tarde o más sin avisar, se cancelará tu cita. Si ya has faltado a citas, es posible que se te pida un pago anticipado en tu próxima reserva. Ese importe se descontará de tu cuenta.",
+      "offlinePolicy": "Si no puedes venir, cancela con al menos una hora de anticipación. Si llegas 15 minutos tarde o más sin avisar, se cancelará tu cita."
+    }
+  }
+}
