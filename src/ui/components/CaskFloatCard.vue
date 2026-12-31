@@ -12,7 +12,7 @@
         <div class="wrapper-common">
           <img :src="coverImage" class="cover-image"/>
         </div>
-        <h4 class="absolute full-width text-center q-px-md disable-text">
+        <h4 class="full-width text-center px-md" style="position: absolute; user-select: none">
           {{ disableText }}
         </h4>
       </div>

@@ -1,51 +1,59 @@
 <template>
 
-  <!-- 首页内嵌的预约区（不再跳转登录页）：门店/项目/雇员/可约时间均为免登录接口，
-       只有最后点「立即预约」时才需要身份——未登录客户在此就地完成邮箱+手机双验证并自动登录。
-       大小视图同一套两步流程（选内容 → 确认+联系方式），分区自上而下铺满整行、不分左右栏。
-       风格沿用 WebPromo（.promo-* 为 WebPromo 内的全局类，可直接复用）。 -->
+  <!-- 首页按两步预约，/sms 始终展开全部表单。 -->
   <div id="promo-book" ref="rootEl" class="promo-block promo-block-alt pbook-root">
     <div class="promo-container">
 
       <h2 class="promo-h2 text-center">{{ $t('promo.booking_title') }}</h2>
 
       <!-- ===== 成功态 ===== -->
-      <div v-if="created" class="pbook-card column items-center text-center q-pa-xl">
-        <q-icon name="fa-regular fa-circle-check" size="3rem" class="promo-accent"/>
-        <h3 class="pbook-success-title q-mt-md">{{ $t('booking.success_title') }}</h3>
+      <div v-if="created" class="pbook-card column items-center text-center pa-xl">
+        <SpaIcon name="check_circle" size="3rem" class="promo-accent"/>
+        <h3 class="pbook-success-title mt-md">{{ $t('booking.success_title') }}</h3>
         <!-- 没留邮箱就没有确认邮件、也没有取消链接：文案换成「致电门店取消」，别承诺发不出去的邮件 -->
-        <div class="promo-muted q-mt-sm">
+        <div class="promo-muted mt-sm">
           {{ createdInfo.mail ? $t('booking.success_hint') : $t('booking.success_hint_no_email') }}
         </div>
         <!-- 同预约表单顶部的两条说明（2026-11-09）：实时可约 / 有特殊情况门店来电；取消与未到店规则。放在预约摘要上方，
              卡片整体居中，这两段左对齐 -->
         <div class="pbook-step-note row no-wrap items-start text-left">
-          <q-icon name="fa-solid fa-circle-info" class="pbook-step-note-icon"/>
-          <span>{{ $t('booking.step.note') }}</span>
+          <SpaIcon name="info" class="pbook-step-note-icon"/>
+          <span>{{ notice.note }}</span>
         </div>
         <div class="pbook-step-note pbook-step-note-next row no-wrap items-start text-left">
-          <q-icon name="fa-solid fa-calendar-xmark" class="pbook-step-note-icon"/>
-          <span>{{ $t('booking.step.policy') }}</span>
+          <SpaIcon name="calendar_cancel" class="pbook-step-note-icon"/>
+          <span>{{ bookingPolicy }}</span>
         </div>
-        <div class="pbook-summary q-mt-lg full-width">
-          <div class="row justify-between q-my-xs">
+        <div v-if="offerCopy" class="pbook-offer text-left">
+          <strong>{{ offerCopy.title }}</strong>
+          <div>{{ offerCopy.priceNote }}</div>
+        </div>
+        <div class="pbook-summary mt-lg full-width">
+          <div class="row justify-between my-xs">
             <div class="promo-muted">{{ $t('booking.field.store') }}</div>
             <div class="text-right">{{ createdInfo.storeName }}</div>
           </div>
-          <div v-if="createdInfo.people > 1" class="row justify-between q-my-xs">
+          <div v-if="createdInfo.people > 1" class="row justify-between my-xs">
             <div class="promo-muted">{{ $t('booking.party.people') }}</div>
             <div class="text-right">{{ createdInfo.people }}</div>
           </div>
-          <div class="row justify-between q-my-xs">
+          <div class="row justify-between my-xs">
             <div class="promo-muted">{{ $t('booking.field.project') }}</div>
-            <div class="text-right col-7" style="white-space: pre-line">{{ createdInfo.skillNames }}</div>
+            <div class="text-right col-7">
+              <template v-if="createdInfo.people > 1">
+                <div v-for="(names, index) in createdInfo.skillNames" :key="index">
+                  {{ $t('booking.party.person', {n: index + 1}) }}: {{ names }}
+                </div>
+              </template>
+              <template v-else>{{ createdInfo.skillNames }}</template>
+            </div>
           </div>
-          <div class="row justify-between q-my-xs">
+          <div class="row justify-between my-xs">
             <div class="promo-muted">{{ $t('booking.field.time') }}</div>
             <div class="text-right">{{ formatDateTime(createdInfo.slot) }}</div>
           </div>
         </div>
-        <div class="row justify-center q-gutter-md q-mt-lg">
+        <div class="row justify-center gutter-md mt-lg">
           <button class="promo-book-btn pbook-btn-sm" @click="resetAll">
             {{ $t('booking.book_another') }}
           </button>
@@ -53,52 +61,23 @@
       </div>
 
       <!-- ===== 预约表单：两步卡片（选内容 → 确认信息 + 联系方式） ===== -->
-      <div v-else class="pbook-card q-pa-lg">
+      <div v-else class="pbook-card pa-lg" :class="{'pbook-confirm': !showSelect}">
 
-        <!-- 步骤指示（两步模式才有；单步模式下没有「步」可言） -->
-        <div v-if="!singleStep" class="column items-center q-mb-md">
-          <div class="row items-center justify-center">
-            <template v-for="s in TOTAL_STEP" :key="s">
-              <div class="pbook-step-dot row items-center justify-center"
-                   :class="{'pbook-step-dot-active': step === s, 'pbook-step-dot-done': step > s}">
-                <q-icon v-if="step > s" name="fa-solid fa-check" size=".65rem"/>
-                <span v-else>{{ s }}</span>
-              </div>
-              <div v-if="s < TOTAL_STEP" class="pbook-step-line" :class="{'pbook-step-line-done': step > s}"/>
-            </template>
-          </div>
-          <div class="pbook-step-title q-mt-sm">
-            {{ step === 1 ? $t('booking.step.select') : $t('booking.step.confirm') }}
-          </div>
-          <!-- 两步都显示（标题下面）：时间实时可约、下单即同步到门店系统、有特殊情况门店会来电（2026-10-26） -->
-          <div class="pbook-step-note row no-wrap items-start">
-            <q-icon name="fa-solid fa-circle-info" class="pbook-step-note-icon"/>
-            <span>{{ $t('booking.step.note') }}</span>
-          </div>
-          <!-- 取消与未到店规则（2026-11-09）：提前 1 小时取消、迟到 15 分钟未联系会被取消、有未到店记录的再约可能先收预付款 -->
-          <div class="pbook-step-note pbook-step-note-next row no-wrap items-start">
-            <q-icon name="fa-solid fa-calendar-xmark" class="pbook-step-note-icon"/>
-            <span>{{ $t('booking.step.policy') }}</span>
-          </div>
+        <div v-if="!singleStep" class="pbook-steps">
+          <template v-for="s in TOTAL_STEP" :key="s">
+            <div :aria-current="step === s ? 'step' : undefined" :class="{'pbook-step-active': step >= s}">
+              <span class="pbook-step-dot">
+                <SpaIcon v-if="step > s" name="check" size="16px"/>
+                <template v-else>{{ s }}</template>
+              </span>
+              {{ $t(s === 1 ? 'booking.details' : 'booking.review_details') }}
+            </div>
+            <span v-if="s < TOTAL_STEP" class="pbook-step-line"/>
+          </template>
         </div>
-        <!-- 单步模式（/sms 页）没有步骤标题，这两句说明照样放在卡片最上面 -->
-        <template v-else>
-          <div class="pbook-step-note row no-wrap items-start">
-            <q-icon name="fa-solid fa-circle-info" class="pbook-step-note-icon"/>
-            <span>{{ $t('booking.step.note') }}</span>
-          </div>
-          <div class="pbook-step-note pbook-step-note-next row no-wrap items-start q-mb-md">
-            <q-icon name="fa-solid fa-calendar-xmark" class="pbook-step-note-icon"/>
-            <span>{{ $t('booking.step.policy') }}</span>
-          </div>
-        </template>
-
-        <!-- no-wrap 不能省：Quasar 的 .column 默认 flex-wrap: wrap，纵向 flex 一旦允许换行，每一列的宽度就由列里最宽的内容决定、
-             不再受容器约束——项目名不换行（.pbook-skill-name），手机上一个长名字（如 Salt Detox Foot Therapy and Back Massage）
-             就把这一列撑得比卡片还宽，门店卡片跟着一起出界，项目卡上的 max-width + 省略号也失效（2026-10-22） -->
         <div class="column no-wrap">
 
-          <!-- ========== 第 1 步：选门店 / 项目 / 员工 / 时间 ========== -->
+          <!-- 第 1 步：选门店 / 人数 / 项目 / 时间 -->
           <template v-if="showSelect">
 
             <!-- 门店 -->
@@ -106,142 +85,166 @@
               <div class="pbook-block-title row items-center">
                 <div class="pbook-num">1</div>
                 <div>{{ $t('booking.step.store') }}</div>
+                <button v-if="selectedStore && !singleStep" type="button" class="pbook-change-store"
+                        :aria-expanded="showStores" @click="showStores = !showStores">
+                  {{ $t('booking.change_store') }}
+                  <SpaIcon :name="showStores ? 'expand_less' : 'expand_more'" size="18px"/>
+                </button>
               </div>
-              <div v-if="loadingStores" class="row justify-center q-py-lg">
-                <q-spinner-pie size="34px"/>
+              <div v-if="loadingStores" class="row justify-center py-lg">
+                <span class="spinner" style="font-size: 34px" role="status" :aria-label="$t('loading')"/>
               </div>
-              <div v-else-if="!storeList.length" class="pbook-placeholder">{{ $t('booking.no_store') }}</div>
+              <div v-else-if="!storeList.length" class="pbook-placeholder">
+                {{ $t('booking.no_store') }}
+                <button type="button" class="pbook-locate" @click="loadStores">{{ $t('booking.retry_stores') }}</button>
+              </div>
               <template v-else>
-                <!-- 定位自动选中的提示：让客户知道这不是他选的，且门店列表照常可点、随时能改 -->
-                <div v-if="autoStoreHint" class="pbook-option-sub q-mb-xs row items-center no-wrap">
-                  <q-icon name="fa-solid fa-location-crosshairs" size=".85rem" class="q-mr-xs promo-accent"/>
-                  <div>{{ autoStoreHint }}</div>
-                </div>
-                <div class="column">
-                  <div v-for="s in storeList" :key="s.id" class="pbook-option column q-my-xs"
-                       :class="{'pbook-option-active': selectedStoreId === s.id}" @click="selectStore(s)">
-                    <div class="row items-center no-wrap">
-                      <q-icon name="fa-solid fa-store" size=".95rem" class="q-mr-sm promo-accent"/>
-                      <div class="col pbook-option-name">{{ s.name }}</div>
-                      <q-icon v-if="selectedStoreId === s.id" name="fa-solid fa-circle-check"
-                              size="1rem" class="promo-accent q-ml-sm"/>
-                    </div>
-                    <div v-if="s.address" class="pbook-option-sub">{{ s.address }}</div>
-                    <div v-if="s.phone" class="pbook-option-sub">{{ s.phone }}</div>
+                <div v-if="!singleStep && !branchId && !selectedStoreId" class="pbook-nearby">
+                  <button class="pbook-locate" type="button" :disabled="locating" @click="findNearby">
+                    <SpaIcon name="locate" size="18px"/>
+                    {{ $t(locating ? 'booking.looking_nearby' : 'booking.find_nearby') }}
+                  </button>
+                  <div aria-live="polite">
+                    <button v-if="nearbyStore" class="pbook-recommend" type="button" @click="selectStore(nearbyStore.store)">
+                      <span>
+                        <strong>{{ nearbyStore.store.name }}</strong>
+                        <span class="pbook-option-sub">{{ $t('booking.nearby_hint', {distance: formatDistance(nearbyStore.km)}) }}</span>
+                      </span>
+                      <SpaIcon name="arrow_forward" size="19px"/>
+                    </button>
+                    <p v-else-if="locationFailed" class="pbook-option-sub">{{ $t('booking.nearby_none') }}</p>
                   </div>
+                </div>
+                <div v-if="branchId && !selectedStoreId" class="pbook-placeholder" role="status">
+                  {{ $t('booking.unmatched_store') }}
+                  <button class="pbook-locate" type="button" @click="emit('location-change', '')">{{ $t('promo.location') }}</button>
+                </div>
+                <div class="pbook-stores" :class="{'is-condensed': selectedStore && !showStores && !singleStep}">
+                  <button v-for="s in storeList" :key="s.id" type="button" class="pbook-option pbook-location"
+                          :aria-pressed="selectedStoreId === s.id"
+                          :class="{'pbook-option-active': selectedStoreId === s.id}" @click="selectStore(s)">
+                    <span class="row items-center no-wrap">
+                      <SpaIcon name="location_on" size="21px" class="mr-xs promo-accent"/>
+                      <span class="col pbook-option-name">{{ s.name }}</span>
+                      <SpaIcon v-if="selectedStoreId === s.id" name="check_circle"
+                              size="19px" class="promo-accent ml-sm"/>
+                    </span>
+                    <span v-if="s.address" class="pbook-option-sub">{{ s.address }}</span>
+                    <span v-if="s.phone" class="pbook-option-sub">{{ s.phone }}</span>
+                  </button>
                 </div>
               </template>
             </div>
 
-            <!-- 人数（2026-11-04 团体预约）：选了门店才能选，选门店时默认 1 个人；1 ~ 4 个人单选。选了多人，下一步按人逐个选项目；
-                 所有人同一时间开始、每人一张单、全成或全不成（后端 /slots/party、/create/party）。
-                 卡片样式与门店 / 项目选项一致（.pbook-option），卡片上按人数画几个小人 -->
-            <div class="pbook-sec">
+            <div v-show="selectedStoreId || singleStep" ref="peopleEl" class="pbook-sec">
               <div class="pbook-block-title row items-center">
                 <div class="pbook-num">2</div>
                 <div>{{ $t('booking.step.party') }}</div>
               </div>
               <div v-if="!selectedStoreId" class="pbook-placeholder">{{ $t('booking.need_store_first') }}</div>
-              <template v-else>
-                <div class="pbook-size-list">
-                  <div v-for="n in PARTY_MAX" :key="n" class="pbook-option pbook-size column items-center"
-                       :class="{'pbook-option-active': partySize === n}" @click="setPartySize(n)">
-                    <div class="row no-wrap pbook-size-icons" :class="partySize === n ? 'promo-accent' : ''">
-                      <q-icon v-for="i in n" :key="i" name="fa-solid fa-user" size=".8rem"/>
-                    </div>
-                    <div class="pbook-option-name pbook-size-name">
-                      {{ n === 1 ? $t('booking.party.option_one') : $t('booking.party.option', {n}) }}
-                    </div>
-                  </div>
-                </div>
-              </template>
+              <div v-else class="pbook-size-list">
+                <button v-for="n in PARTY_MAX" :key="n" type="button" class="pbook-option pbook-size"
+                        :aria-pressed="partySize === n" :class="{'pbook-option-active': partySize === n}"
+                        @click="setPartySize(n)">
+                  <SpaIcon :name="n === 1 ? 'person_outline' : 'people_outline'" size="20px"/>
+                  {{ n === 1 ? $t('booking.party.option_one') : $t('booking.party.option', {n}) }}
+                </button>
+              </div>
             </div>
 
-            <!-- 项目（可多选；依赖门店：未选门店只给标题）。多人时上面的列表是「当前这位」的，下方前一个人 / 后一个人切换 -->
-            <div ref="skillSecEl" class="pbook-sec">
+            <!-- 项目可多选，多人时通过上方按钮切换同行者。 -->
+            <div v-show="selectedStoreId || singleStep" ref="skillSecEl" class="pbook-sec">
               <div class="pbook-block-title row items-center">
                 <div class="pbook-num">3</div>
                 <div>{{ $t('booking.step.project') }}</div>
+                <span class="pbook-option-sub ml-sm">{{ $t('booking.multiple') }}</span>
               </div>
               <div v-if="!selectedStoreId || !partySize" class="pbook-placeholder">{{ $t('booking.need_people_first') }}</div>
-              <div v-else-if="loadingSkills" class="row justify-center q-py-lg">
-                <q-spinner-pie size="34px"/>
+              <div v-else-if="loadingSkills" class="row justify-center py-lg">
+                <span class="spinner" style="font-size: 34px" role="status" :aria-label="$t('loading')"/>
               </div>
               <div v-else-if="!skillList.length" class="pbook-placeholder">{{ $t('booking.no_project') }}</div>
               <div v-else>
-                <div v-if="isParty" class="pbook-person-now q-mb-sm">
-                  {{ $t('booking.party.choosing', {n: currentPerson + 1, total: partySize}) }}
+                <div v-if="isParty" class="pbook-guests">
+                  <button v-for="(ids, index) in memberSkillLists" :key="index" type="button"
+                          :aria-pressed="currentPerson === index" @click="goPerson(index - currentPerson)">
+                    <SpaIcon v-if="ids.length" name="check_circle" size="16px"/>
+                    {{ $t('booking.party.person', {n: index + 1}) }}
+                  </button>
                 </div>
-                <!-- 项目通常十几二十个：弹性换行排布，一行塞不下自动换行，不再一个一行。
-                     主服务在前；附加项目（后端 addonOnly，不能单独预约）另起一小段放在后面 -->
-                <div class="pbook-skill-list">
-                  <div v-for="sk in mainSkillList" :key="sk.id" class="pbook-option pbook-skill"
-                       :class="{'pbook-option-active': selectedSkillIds.includes(sk.id)}" @click="toggleSkill(sk.id)">
-                    <div class="row items-start no-wrap">
-                      <q-icon :name="selectedSkillIds.includes(sk.id) ? 'task_alt' : 'panorama_fish_eye'"
-                              size="1rem" class="q-mr-sm pbook-skill-icon"
-                              :class="selectedSkillIds.includes(sk.id) ? 'promo-accent' : ''"/>
-                      <div class="pbook-option-name pbook-skill-name">{{ sk.name }}</div>
-                    </div>
-                    <!-- 金额与时长同行，放在项目名称下方 -->
-                    <div class="row items-center no-wrap pbook-skill-meta">
-                      <div v-if="sk.serviceAmount != null" class="pbook-price q-mr-md">${{ sk.serviceAmount }}</div>
-                      <div class="pbook-option-sub">{{ sk.consumeMinutes }} {{ $t('booking.minutes') }}</div>
-                    </div>
-                  </div>
+                <div class="pbook-filters">
+                  <label class="pbook-search">
+                    <SpaIcon name="search" size="21px"/>
+                    <input type="search" v-model="search" :placeholder="$t('booking.search')" :aria-label="$t('booking.search')"/>
+                  </label>
+                  <SpaSelect v-model="duration" class="duration-select" :label="$t('booking.duration')" :options="durationOptions"/>
+                  <SpaSelect v-model="priceOrder" :label="$t('booking.price_sort.label')" :options="priceOptions"/>
+                </div>
+                <div class="pbook-picked" v-if="chosenSkills.length">
+                  <button v-for="sk in chosenSkills" :key="sk.id" type="button"
+                          :aria-label="$t('booking.remove', {name: sk.name})" @click="toggleSkill(sk.id)">
+                    {{ sk.name }} <SpaIcon name="close" size="16px"/>
+                  </button>
+                  <button v-if="timeReady" class="pbook-jump" @click="goToTime">
+                    {{ $t('booking.see_times') }} <SpaIcon name="arrow_downward"/>
+                  </button>
+                  <button v-else-if="isParty" class="pbook-jump" @click="nextGuest">
+                    {{ $t('booking.party.next_person') }} <SpaIcon name="arrow_forward"/>
+                  </button>
+                </div>
+                <div v-if="!visibleSkills.length" class="pbook-placeholder">
+                  {{ $t('booking.no_results') }}
+                  <button class="promo-text-button" @click="clearFilters">{{ $t('booking.clear') }}</button>
+                </div>
+                <div v-else class="pbook-skill-list">
+                  <button v-for="sk in visibleSkills" :key="sk.id" type="button" class="pbook-option pbook-skill"
+                          :aria-pressed="selectedSkillIds.includes(sk.id)"
+                          :class="{'pbook-option-active': selectedSkillIds.includes(sk.id)}" @click="toggleSkill(sk.id)">
+                    <span class="row items-start no-wrap">
+                      <SpaIcon :name="selectedSkillIds.includes(sk.id) ? 'check_circle' : 'add_circle_outline'"
+                              size="19px" class="mr-sm pbook-skill-icon"/>
+                      <span class="pbook-option-name pbook-skill-name">
+                        {{ sk.name }}
+                      </span>
+                    </span>
+                    <span class="row items-center no-wrap pbook-skill-meta">
+                      <span v-if="sk.serviceAmount != null" class="pbook-price mr-md">${{ sk.serviceAmount }}</span>
+                      <span class="pbook-option-sub">{{ sk.consumeMinutes }} {{ $t('booking.minutes') }}</span>
+                    </span>
+                  </button>
                 </div>
                 <!-- 附加项目：只列「已选主服务能搭配」的那些，一个都没有时整段不出现——客户不用知道附加项目的搭配规则，
                      选了主服务，能加的就在这里。取消主服务时靠它才能选的附加项目会一起移除（见 toggleSkill）。
                      后端下单也校验这条规则 -->
                 <template v-if="availableAddonSkillList.length">
-                  <div class="pbook-addon-title q-mt-md">{{ $t('booking.addon_title') }}</div>
-                  <div class="pbook-option-sub q-mb-xs">{{ $t('booking.addon_note') }}</div>
+                  <div class="pbook-addon-title mt-md">{{ $t('booking.addon_title') }}</div>
+                  <div class="pbook-option-sub mb-xs">{{ $t('booking.addon_note') }}</div>
                   <div class="pbook-skill-list">
-                    <div v-for="sk in availableAddonSkillList" :key="sk.id" class="pbook-option pbook-skill"
+                    <button type="button" v-for="sk in visibleAddons" :aria-pressed="selectedSkillIds.includes(sk.id)" :key="sk.id" class="pbook-option pbook-skill"
                          :class="{'pbook-option-active': selectedSkillIds.includes(sk.id)}" @click="toggleSkill(sk.id)">
                       <div class="row items-start no-wrap">
-                        <q-icon :name="selectedSkillIds.includes(sk.id) ? 'task_alt' : 'panorama_fish_eye'"
-                                size="1rem" class="q-mr-sm pbook-skill-icon"
+                        <SpaIcon :name="selectedSkillIds.includes(sk.id) ? 'check_circle' : 'circle'"
+                                size="1rem" class="mr-sm pbook-skill-icon"
                                 :class="selectedSkillIds.includes(sk.id) ? 'promo-accent' : ''"/>
                         <div class="pbook-option-name pbook-skill-name">{{ sk.name }}</div>
                       </div>
                       <div class="row items-center no-wrap pbook-skill-meta">
-                        <div v-if="sk.serviceAmount != null" class="pbook-price q-mr-md">${{ sk.serviceAmount }}</div>
-                        <div class="pbook-option-sub">{{ sk.consumeMinutes }} {{ $t('booking.minutes') }}</div>
+                        <div v-if="sk.serviceAmount != null" class="pbook-price mr-md">${{ sk.serviceAmount }}</div>
+                        <div class="pbook-option-sub">{{ displayDuration(sk) }}</div>
                       </div>
-                    </div>
+                    </button>
                   </div>
                 </template>
-                <div class="column items-end q-mt-sm pbook-option-sub">
+                <div v-if="chosenSkills.length" class="column items-end mt-sm pbook-option-sub">
                   <div>{{ $t('booking.total_minutes', {minutes: totalMinutes}) }}</div>
                   <div v-if="totalAmount != null">{{ $t('booking.total_amount', {amount: '$' + totalAmount}) }}</div>
-                  <div>{{ $t(priceNoteKey) }}</div>
+                  <div>{{ priceNote }}</div>
                 </div>
 
-                <!-- 多人：逐个人选项目，全部选完才能选时间。导航条两头是「前一个人 / 后一个人」，中间每位一个圆点
-                     （实心 = 已选好，外圈 = 正在选，点圆点直接跳到那位）+ 已选好几位。按钮沿用选项卡片的样子；
-                     当前这位已选好、后面还有人时「后一个人」用选中色，提示往下走 -->
-                <div v-if="isParty" class="row items-center pbook-person-nav q-mt-md">
-                  <button type="button" class="pbook-person-step row items-center no-wrap"
-                          :disabled="currentPerson === 0" @click="goPerson(-1)">
-                    <q-icon name="fa-solid fa-chevron-left" size=".7rem" class="q-mr-sm"/>
-                    <span>{{ $t('booking.party.prev_person') }}</span>
-                  </button>
-                  <div class="column items-center pbook-person-progress">
-                    <div class="row no-wrap pbook-person-dots">
-                      <span v-for="(ids, mi) in memberSkillLists" :key="mi" class="pbook-person-dot"
-                            :class="{'pbook-person-dot-done': ids.length > 0, 'pbook-person-dot-now': mi === currentPerson}"
-                            :title="$t('booking.party.person', {n: mi + 1})" @click="goPerson(mi - currentPerson)"/>
-                    </div>
-                    <div class="pbook-option-sub q-mt-xs text-center">
-                      {{ $t('booking.party.progress', {done: chosenCount, total: partySize}) }}
-                    </div>
-                  </div>
-                  <button type="button" class="pbook-person-step row items-center no-wrap"
-                          :class="{'pbook-person-step-go': selectedSkillIds.length > 0 && currentPerson < partySize - 1}"
-                          :disabled="currentPerson >= partySize - 1" @click="goPerson(1)">
-                    <span>{{ $t('booking.party.next_person') }}</span>
-                    <q-icon name="fa-solid fa-chevron-right" size=".7rem" class="q-ml-sm"/>
+                <div v-if="isParty" class="pbook-progress">
+                  {{ $t('booking.party.progress', {done: chosenCount, total: partySize}) }}
+                  <button v-if="!allChosen && chosenSkills.length" class="promo-text-button" @click="nextGuest">
+                    {{ $t('booking.party.next_person') }} <SpaIcon name="arrow_forward"/>
                   </button>
                 </div>
               </div>
@@ -251,7 +254,7 @@
                  后端的 /portal/booking/staffs 与下单入参 preferredStaffId 均保留，要恢复只需把这一步加回来 -->
 
             <!-- 可约时间（依赖门店与项目） -->
-            <div ref="timeSecEl" class="pbook-sec">
+            <div v-show="timeReady || singleStep" ref="timeSecEl" class="pbook-sec">
               <div class="pbook-block-title row items-center">
                 <div class="pbook-num">4</div>
                 <div>{{ $t('booking.step.time') }}</div>
@@ -263,23 +266,23 @@
                 <!-- 挑时间之前先把已选项目摊开重述一遍：项目是多选，客户容易顺手点多了却没察觉，
                      而时长直接决定这一单占多长的时段、金额也跟着涨。明细 + 总时长 + 预估总价摆在这里，
                      多选了当场就能发现，点「修改」直接回项目分区调整 -->
-                <div class="pbook-recap q-mb-md">
+                <div class="pbook-recap mb-md">
                   <div class="row items-center no-wrap">
-                    <q-icon name="fa-solid fa-circle-info" size=".95rem" class="q-mr-sm pbook-recap-icon"/>
+                    <SpaIcon name="info" size=".95rem" class="mr-sm pbook-recap-icon"/>
                     <div class="col pbook-recap-title">
                       {{ isParty ? $t('booking.party.recap_title', {people: partySize})
                         : $t('booking.recap_title', {count: chosenSkills.length}) }}
                     </div>
-                    <div class="pbook-recap-edit q-ml-sm" @click="goEditSkills">{{ $t('booking.recap_edit') }}</div>
+                    <button type="button" class="promo-text-button ml-sm" @click="goEditSkills">{{ $t('booking.recap_edit') }}</button>
                   </div>
                   <template v-if="!isParty">
                     <div v-for="sk in chosenSkills" :key="sk.id" class="row items-baseline no-wrap pbook-recap-item">
                       <div class="col pbook-recap-name">
                         {{ sk.name }}
-                        <span v-if="sk.addonOnly" class="pbook-addon-tag q-ml-xs">{{ $t('booking.addon_tag') }}</span>
+                        <span v-if="sk.addonOnly" class="pbook-addon-tag ml-xs">{{ $t('booking.addon_tag') }}</span>
                       </div>
-                      <div v-if="sk.serviceAmount != null" class="pbook-price q-ml-md">${{ sk.serviceAmount }}</div>
-                      <div class="pbook-option-sub q-ml-md">{{ sk.consumeMinutes }} {{ $t('booking.minutes') }}</div>
+                      <div v-if="sk.serviceAmount != null" class="pbook-price ml-md">${{ sk.serviceAmount }}</div>
+                      <div class="pbook-option-sub ml-md">{{ displayDuration(sk) }}</div>
                     </div>
                   </template>
                   <!-- 团体：每位一行（项目 + 时长） -->
@@ -287,26 +290,26 @@
                     <div v-for="(ids, mi) in memberSkillLists" :key="'g' + mi"
                          class="row items-baseline no-wrap pbook-recap-item">
                       <div class="col pbook-recap-name">{{ $t('booking.party.person', {n: mi + 1}) }}: {{ namesOf(ids) }}</div>
-                      <div class="pbook-option-sub q-ml-md">{{ minutesOf(ids) }} {{ $t('booking.minutes') }}</div>
+                      <div class="pbook-option-sub ml-md">{{ minutesOf(ids) }} {{ $t('booking.minutes') }}</div>
                     </div>
                   </template>
                   <div class="row items-center justify-between pbook-recap-total">
                     <div>{{ isParty ? '' : $t('booking.total_minutes', {minutes: totalMinutes}) }}</div>
                     <div v-if="groupTotalAmount != null">{{ $t('booking.total_amount', {amount: '$' + groupTotalAmount}) }}</div>
                   </div>
-                  <div class="pbook-option-sub q-mt-xs">
+                  <div class="pbook-option-sub mt-xs">
                     <!-- 团体时每位的时长分开列了，「时长与总价合并计算」这句不适用 -->
-                    <div v-if="!isParty">{{ chosenSkills.length > 1 ? $t('booking.recap_hint_multi') : $t('booking.recap_hint') }}</div>
-                    <div v-if="groupTotalAmount != null">{{ $t(priceNoteKey) }}</div>
+                    <div v-if="!isParty && chosenSkills.length > 1">{{ $t('booking.recap_hint_multi') }}</div>
+                    <div v-if="groupTotalAmount != null">{{ priceNote }}</div>
                   </div>
                 </div>
-                <div class="pbook-option-sub q-mb-sm">
+                <div class="pbook-option-sub mb-sm">
                   <div>{{ $t('booking.time_note', {days: MAX_ADVANCE_DAYS}) }}</div>
                   <div v-if="isParty">{{ $t('booking.party.time_note') }}</div>
-                  <div v-if="storeTimezoneName">{{ $t('booking.timezone_note', {zone: storeTimezoneName}) }}</div>
+                  <div v-if="storeTimezoneName">{{ $t('booking.store_time', {zone: storeTimezoneName}) }}</div>
                 </div>
-                <div v-if="loadingSlots" class="row justify-center q-py-lg">
-                  <q-spinner-pie size="34px"/>
+                <div v-if="loadingSlots" class="row justify-center py-lg">
+                  <span class="spinner" style="font-size: 34px" role="status" :aria-label="$t('loading')"/>
                 </div>
                 <template v-else>
                   <!-- 整个 14 天窗口都排不下：这不是普通说明而是走不下去的死路（多半是项目选多了、
@@ -327,22 +330,35 @@
                       {{ $t('booking.change_service') }}
                     </span>
                   </div>
+                  <div v-else-if="!firstAvailableDate" class="pbook-placeholder" role="status">
+                    {{ $t('booking.slot_error') }}
+                  </div>
                   <template v-else>
-                    <div ref="dateEl" class="row justify-center pbook-date-wrap">
-                      <q-date class="pbook-date no-shadow bg-transparent" v-model="selectedDate" mask="YYYY-MM-DD"
-                              minimal :options="dateOptions" :default-year-month="defaultYearMonth"
-                              :navigation-min-year-month="navMinYearMonth"
-                              :navigation-max-year-month="navMaxYearMonth"
-                              @update:model-value="selectDate"/>
+                    <div class="pbook-legend">
+                      <span>{{ $t('booking.available_day') }}</span>
+                      <span>{{ $t('booking.unavailable_day') }}</span>
                     </div>
-                    <div v-if="!selectedDate" class="pbook-placeholder">{{ $t('booking.pick_date_first') }}</div>
-                    <div v-else-if="!slotList.length" class="pbook-placeholder">{{ $t('booking.no_slot') }}</div>
-                    <div v-else class="row justify-center q-mt-sm">
-                      <div v-for="slot in slotList" :key="slot" class="pbook-slot q-ma-xs"
-                           :class="{'pbook-slot-active': selectedSlot === slot}" @click="selectSlot(slot)">
-                        <!-- 只格式化显示：slot 本身仍是 'yyyy-MM-dd HH:mm'，下单原样提交 -->
-                        {{ formatClock(slot.slice(11)) }}
-                        <small v-if="happyPrices[slot] != null" class="block">Happy Time · ${{ money(happyPrices[slot]) }}</small>
+                    <div class="pbook-days">
+                      <button v-for="date in windowDates" :key="date" type="button"
+                              :disabled="!slotsByDate[date].length" :aria-pressed="shownDate === date"
+                              :aria-label="dayLabel(date)" @click="selectDate(date)">
+                        <span>{{ dateLabels[date].weekday }}</span>
+                        <strong>{{ dateLabels[date].date }}</strong>
+                      </button>
+                    </div>
+                    <div class="pbook-day-title">
+                      <strong>{{ shownDate }} · {{ dateLabels[shownDate].weekday }}</strong>
+                      <span v-if="firstAvailableDate === shownDate">{{ $t('booking.first_day') }}</span>
+                    </div>
+                    <div v-for="group in periods" :key="group.name" class="pbook-period">
+                      <strong>{{ $t('booking.period.' + group.name) }}</strong>
+                      <div class="pbook-times">
+                        <button v-for="slot in group.slots" :key="slot" type="button" class="pbook-slot"
+                                :class="{'pbook-slot-active': selectedSlot === slot}" :aria-pressed="selectedSlot === slot"
+                                @click="selectSlot(slot)">
+                          {{ formatClock(slot.slice(11)) }}
+                          <small v-if="payment.happyPrices[slot] != null" class="block">Happy Time · ${{ money(payment.happyPrices[slot]) }}</small>
+                        </button>
                       </div>
                     </div>
                   </template>
@@ -357,19 +373,16 @@
 
             <!-- 预约信息汇总 -->
             <div class="pbook-sec">
-              <fieldset v-if="availableForPrepay" class="q-mb-md">
+              <fieldset v-if="availableForPrepay" class="mb-md">
                 <legend>{{ $t('booking.prepaid.method') }}</legend>
-                <q-radio v-model="payOnline" :val="false" :label="$t('booking.prepaid.regular')"/>
-                <q-radio v-model="payOnline" :val="true" :label="$t('booking.prepaid.online')"/>
+                <label class="choice"><input type="radio" v-model="payOnline" name="payment" :value="false"/>{{ $t('booking.prepaid.regular') }}</label>
+                <label class="choice"><input type="radio" v-model="payOnline" name="payment" :value="true"/>{{ $t('booking.prepaid.online') }}</label>
               </fieldset>
-              <!-- 到店活动沿用原价汇总，门店核验首单后只折一个项目。 -->
-              <div v-if="showOffer && (!prepaidBookingEnabled || onlinePayment)" class="pbook-offer">
-                <div class="pbook-offer-title">{{ $t('booking.offer.title') }}</div>
+              <div v-if="offerCopy" class="pbook-offer">
+                <div class="pbook-offer-title">{{ offerCopy.title }}</div>
                 <ul class="pbook-offer-list">
-                  <li>{{ $t('booking.offer.days') }}</li>
-                  <li>{{ $t('booking.offer.first') }}</li>
-                  <li>{{ $t(prepaidBookingEnabled ? 'booking.offer.single' : 'booking.offer.in_store_single') }}</li>
-                  <li>{{ $t(prepaidBookingEnabled ? 'booking.offer.amount' : 'booking.offer.in_store_amount') }}</li>
+                  <li v-for="term in offerCopy.terms" :key="term">{{ term }}</li>
+                  <li>{{ offerCopy.priceNote }}</li>
                 </ul>
               </div>
 
@@ -378,47 +391,50 @@
                 <div>{{ $t('booking.summary_title') }}</div>
               </div>
               <div class="pbook-summary">
-                <div class="row justify-between items-start q-my-xs">
+                <div class="row justify-between items-start my-xs">
                   <div class="promo-muted">{{ $t('booking.field.store') }}</div>
-                  <div class="text-right col-7">{{ selectedStoreName || '-' }}</div>
+                  <div class="text-right col-7">
+                    {{ selectedStoreName || '-' }}
+                    <div v-if="selectedStore?.address" class="pbook-option-sub">{{ selectedStore.address }}</div>
+                  </div>
                 </div>
                 <template v-if="!isParty">
-                  <div class="row justify-between items-start q-my-xs">
+                  <div class="row justify-between items-start my-xs">
                     <div class="promo-muted">{{ $t('booking.field.project') }}</div>
                     <div class="text-right col-7">{{ selectedSkillNames || '-' }}</div>
                   </div>
-                  <div class="row justify-between items-start q-my-xs">
+                  <div class="row justify-between items-start my-xs">
                     <div class="promo-muted">{{ $t('booking.field.duration') }}</div>
                     <div class="text-right">{{ totalMinutes }} {{ $t('booking.minutes') }}</div>
                   </div>
                 </template>
                 <!-- 团体：人数 + 每位的项目与时长 -->
                 <template v-else>
-                  <div class="row justify-between items-start q-my-xs">
+                  <div class="row justify-between items-start my-xs">
                     <div class="promo-muted">{{ $t('booking.party.people') }}</div>
                     <div class="text-right">{{ partySize }}</div>
                   </div>
-                  <div v-for="(ids, mi) in memberSkillLists" :key="'m' + mi" class="row justify-between items-start q-my-xs">
+                  <div v-for="(ids, mi) in memberSkillLists" :key="'m' + mi" class="row justify-between items-start my-xs">
                     <div class="promo-muted">{{ $t('booking.party.person', {n: mi + 1}) }}</div>
                     <div class="text-right col-7">
                       {{ namesOf(ids) || '-' }} ({{ minutesOf(ids) }} {{ $t('booking.minutes') }})
                     </div>
                   </div>
                 </template>
-                <div v-if="groupTotalAmount != null" class="row justify-between items-start q-my-xs">
+                <div v-if="groupTotalAmount != null" class="row justify-between items-start my-xs">
                   <div class="promo-muted">{{ $t('booking.field.amount') }}</div>
                   <div class="text-right">${{ groupTotalAmount }}</div>
                 </div>
-                <div class="row justify-between items-start q-my-xs">
+                <div class="row justify-between items-start my-xs">
                   <div class="promo-muted">{{ $t('booking.field.time') }}</div>
                   <div class="text-right">{{ selectedSlot ? formatDateTime(selectedSlot) : '-' }}</div>
                 </div>
               </div>
 
               <!-- 备注 -->
-              <q-input v-model="inputRemark" dense outlined type="textarea" autogrow :maxlength="REMARK_MAX"
-                       class="pbook-input q-mt-md" :label="$t('booking.field.remark')"/>
-              <div class="pbook-option-sub q-mt-xs">{{ $t('booking.remark_hint') }}</div>
+              <SpaField v-model="inputRemark" type="textarea" :maxlength="REMARK_MAX"
+                       class="pbook-input mt-md" :label="$t('booking.field.remark')"/>
+              <div class="pbook-option-sub mt-xs">{{ $t('booking.remark_hint') }}</div>
             </div>
 
             <!-- 联系方式（已登录客户只需确认手机号） -->
@@ -428,72 +444,64 @@
                 <div>{{ $t('booking.contact_title') }}</div>
               </div>
 
-              <div class="pbook-option-sub q-mb-sm">{{ $t('booking.contact_hint') }}</div>
+              <div class="pbook-option-sub mb-sm">{{ $t('booking.contact_hint') }}</div>
 
               <!-- 姓名：必填，下单即本单客户名并同步为账户昵称（后端可空只为兼容老页面——空则沿用账户昵称）。
                    老客户预填账户昵称，但建号时系统兜底生成的那种（邮箱前缀 / 手机号后 4 位）不预填，见 accountName -->
-              <q-input v-model="inputName" dense outlined autocomplete="name" :maxlength="NAME_MAX"
-                       class="pbook-input q-mt-md" :label="$t('booking.field.name')"/>
-              <div class="pbook-option-sub q-mt-xs">{{ $t('booking.name_hint') }}</div>
+              <SpaField v-model="inputName" autocomplete="name" :maxlength="NAME_MAX"
+                       class="pbook-input mt-md" :label="$t('booking.field.name')"/>
+              <div class="pbook-option-sub mt-xs">{{ $t('booking.name_hint') }}</div>
 
               <!-- 手机号：客户身份以它为准（一号一账户），必填 + 短信验证。界面固定 +1，只填 10 位本地号码 -->
-              <q-input v-model="inputPhone" dense outlined inputmode="numeric" :maxlength="PHONE_LEN"
-                       class="pbook-input q-mt-md" :label="$t('booking.field.phone')" prefix="+1"/>
-              <div class="pbook-option-sub q-mt-xs">{{ $t('booking.phone_hint') }}</div>
+              <SpaField v-model="inputPhone" inputmode="numeric" autocomplete="tel-national" :maxlength="PHONE_LEN"
+                       class="pbook-input mt-md" :label="$t('booking.field.phone')" prefix="+1"/>
+              <div class="pbook-option-sub mt-xs">{{ $t('booking.phone_hint') }}</div>
               <!-- 验证码是客户主动点按钮触发的一次性短信，不需要事先勾选同意；这里如实说明 -->
-              <div class="pbook-option-sub q-mt-xs">{{ $t('booking.phone_otp_note') }}</div>
+              <div class="pbook-option-sub mt-xs">{{ $t('booking.phone_otp_note') }}</div>
 
               <!-- 需要短信验证：未登录一律要验；已登录仅在号码与账户默认不一致时要验 -->
               <template v-if="needsPhoneCode">
-                <div class="row items-center no-wrap q-mt-sm">
-                  <q-input v-model="inputPhoneCode" dense outlined inputmode="numeric" :maxlength="CODE_LEN"
+                <div class="row items-end no-wrap mt-sm">
+                  <SpaField v-model="inputPhoneCode" inputmode="numeric" autocomplete="one-time-code" :maxlength="CODE_LEN"
                            class="pbook-input col" :label="$t('booking.field.phone_code')"/>
-                  <button class="pbook-code-btn q-ml-sm" :disabled="phoneCountdown > 0 || sendingPhoneCode"
+                  <button class="pbook-code-btn ml-sm" :disabled="phoneCountdown > 0 || sendingPhoneCode"
                           @click="sendPhoneCode">
-                    <q-spinner v-if="sendingPhoneCode" size=".9rem" class="q-mr-xs"/>
+                    <span v-if="sendingPhoneCode" class="spinner mr-xs" style="font-size: .9rem" role="status" :aria-label="$t('loading')"/>
                     {{ phoneCountdown > 0 ? $t('booking.phone_code_resend_in', {s: phoneCountdown})
                     : $t('booking.phone_code_send') }}
                   </button>
                 </div>
-                <div class="pbook-option-sub q-mt-xs">{{ $t('booking.phone_verify_hint') }}</div>
+                <div class="pbook-option-sub mt-xs">{{ $t('booking.phone_verify_hint') }}</div>
               </template>
 
               <!-- 邮箱：必填但<b>不验证</b>（不发邮箱验证码）——确认邮件与取消链接都靠它，
                    没有邮箱客户就只能打电话取消。后端仍允许为空，这里是前端口径 -->
-              <q-input v-model="inputEmail" dense outlined type="email" class="pbook-input q-mt-md"
+              <SpaField v-model="inputEmail" type="email" autocomplete="email" class="pbook-input mt-md"
                        :label="$t('booking.email')"/>
-              <div class="pbook-option-sub q-mt-xs">{{ $t('booking.email_hint') }}</div>
+              <div class="pbook-option-sub mt-xs">{{ $t('booking.email_hint') }}</div>
 
               <!-- 短信同意：两个<b>相互独立、默认不勾</b>的复选框（A2P 10DLC 30923 Forced Consent 的整改）。
                    ⚠️ 两个都不勾也必须能正常下单——只要「不同意就不能用服务」，就还是 forced consent。
                    验证码不在这里收同意：它由客户自己点「发送验证码」触发，那一下就是同意本身。 -->
-              <div class="pbook-consent q-mt-md q-px-md q-py-sm">
+              <div class="pbook-consent mt-md px-md py-sm">
 
                 <!-- ① 预约通知类短信（非营销） -->
-                <div class="row items-start no-wrap q-mt-sm">
-                  <q-checkbox v-model="smsNotifyConsent" dense size="xs" class="q-mr-sm"
-                              checked-icon="task_alt" unchecked-icon="panorama_fish_eye"/>
-                  <div class="col pbook-disclosure" style="cursor: pointer"
-                       @click="smsNotifyConsent = !smsNotifyConsent">
-                    {{ $t('booking.sms_notify_consent') }}
-                  </div>
-                </div>
+                <label class="row items-start no-wrap mt-sm">
+                  <input type="checkbox" v-model="smsNotifyConsent" class="mr-sm"/>
+                  <span class="col pbook-disclosure">{{ $t('smsProgram.sms_notify_consent') }}</span>
+                </label>
 
                 <!-- ② 营销类短信，与①完全独立 -->
-                <div class="row items-start no-wrap q-mt-sm">
-                  <q-checkbox v-model="marketingConsent" dense size="xs" class="q-mr-sm"
-                              checked-icon="task_alt" unchecked-icon="panorama_fish_eye"/>
-                  <div class="col pbook-disclosure" style="cursor: pointer"
-                       @click="marketingConsent = !marketingConsent">
-                    {{ $t('booking.marketing_consent') }}
-                  </div>
-                </div>
+                <label class="row items-start no-wrap mt-sm">
+                  <input type="checkbox" v-model="marketingConsent" class="mr-sm"/>
+                  <span class="col pbook-disclosure">{{ $t('smsProgram.marketing_consent') }}</span>
+                </label>
 
                 <!-- 资费/退订/政策链接：两个勾选框共用的说明 -->
-                <div class="pbook-disclosure q-mt-sm">
-                  {{ $t('booking.sms_consent_terms') }}<span class="pbook-link"
-                                                             @click="openPolicyTab('privacy')">{{ $t('policy.privacy') }}</span>{{ $t('policy.and') }}<span
-                    class="pbook-link" @click="openPolicyTab('terms')">{{ $t('policy.terms') }}</span>{{ $t('booking.sms_disclosure_suffix') }}
+                <div class="pbook-disclosure mt-sm">
+                  {{ $t('smsProgram.sms_consent_terms') }}<router-link class="pbook-link" :to="{name: 'policyPrivacy'}"
+                               target="_blank" rel="noopener">{{ $t('policy.privacy') }}</router-link>{{ $t('policy.and') }}<router-link
+                      class="pbook-link" :to="{name: 'policyTerms'}" target="_blank" rel="noopener">{{ $t('policy.terms') }}</router-link>{{ $t('smsProgram.sms_disclosure_suffix') }}
                 </div>
               </div>
             </div>
@@ -502,18 +510,29 @@
 
         </div>
 
+        <details class="pbook-rules" open :key="step">
+          <summary>{{ $t('booking.rules') }}</summary>
+          <div>{{ notice.note }}</div>
+          <div>{{ bookingPolicy }}</div>
+        </details>
+        <div v-if="showSelect && selectedSlot" class="pbook-picked-time" role="status">
+          <SpaIcon name="event_available" class="promo-accent" size="22px"/>
+          <strong>{{ formatDateTime(selectedSlot) }}</strong>
+          <span v-if="groupTotalAmount != null">{{ $t('booking.total_amount', {amount: '$' + groupTotalAmount}) }}</span>
+        </div>
+
         <!-- 底部操作：两步模式为上一步/下一步/预约；单步模式只留一个提交按钮 -->
-        <div ref="actionEl" class="row items-center q-mt-lg"
+        <div v-show="showConfirm || selectedSlot" ref="actionEl" class="row items-center mt-md pbook-actions"
              :class="singleStep || step === 1 ? 'justify-center' : 'justify-between'">
           <button v-if="!singleStep && step > 1" class="promo-book-btn pbook-btn-sm pbook-btn-ghost"
                   :disabled="submitting" @click="toSelectStep">
             {{ $t('booking.prev') }}
           </button>
           <button v-if="!singleStep && step === 1" class="promo-book-btn pbook-btn-sm" @click="toConfirmStep">
-            {{ $t('booking.next') }}
+            {{ $t('booking.review_details') }} <SpaIcon name="arrow_forward" size="19px"/>
           </button>
           <button v-else class="promo-book-btn pbook-btn-sm" :disabled="submitting" @click="doBook">
-            <q-spinner v-if="submitting" size="1rem" class="q-mr-sm"/>
+            <span v-if="submitting" class="spinner mr-sm" style="font-size: 1rem" role="status" :aria-label="$t('loading')"/>
             {{ availableForPrepay && payOnline ? $t('booking.prepaid.review') : $t('booking.book_now') }}
           </button>
         </div>
@@ -526,7 +545,7 @@
          不勾也必须能预约（A2P 10DLC 30923 forced consent），这里只是把不勾的后果说清楚。
          「同意」= 把上面的勾选框勾上再提交，与手动勾选完全等价（记的文案版本一样），
          所以框里原样展示勾选框的文案与资费 / 退订说明，顾客是对着同一段话点的同意。点框外或按 Esc = 不预约 -->
-    <q-dialog v-model="reviewOpen" :persistent="submitting">
+    <SpaDialog v-model="reviewOpen" :aria-label="$t('booking.prepaid.review')" :persistent="submitting">
       <div v-if="review" class="pbook-dialog column">
         <div class="pbook-dialog-title">{{ $t('booking.prepaid.' + review.quote.price.offer) }}</div>
         <p>{{ review.body.bookTimeStr }} · {{ review.store }} · {{ review.service }}</p>
@@ -534,44 +553,50 @@
         <p>{{ $t(review.quote.freeCancellationOpen ? 'booking.prepaid.deadline' : 'booking.prepaid.deadline_passed', {time: review.quote.freeUntil}) }}</p>
         <p>{{ $t('booking.prepaid.terms', {refund: money(review.quote.lateRefund)}) }}</p>
         <a href="/terms" target="_blank" rel="noopener">{{ $t('policy.terms') }}</a>
-        <q-checkbox v-model="consent" :label="$t('booking.prepaid.consent')"/>
+        <label class="choice my-md"><input type="checkbox" v-model="consent"/>{{ $t('booking.prepaid.consent') }}</label>
         <button class="promo-book-btn" :disabled="!consent || submitting" @click="startCheckout">{{ $t('booking.prepaid.pay') }}</button>
-        <q-btn flat :disable="submitting" @click="reviewOpen=false" :label="$t('booking.dialog_cancel')"/>
+        <button class="plain-btn" :disabled="submitting" @click="reviewOpen=false">{{ $t('booking.dialog_cancel') }}</button>
       </div>
-    </q-dialog>
-    <q-dialog v-model="receiptOpen">
+    </SpaDialog>
+    <SpaDialog v-model="receiptOpen" :aria-label="$t('booking.prepaid.' + receiptState)">
       <div class="pbook-dialog column">
         <p>{{ $t('booking.prepaid.' + receiptState) }}</p>
-        <q-btn v-if="receiptState==='waiting'" flat :label="$t('booking.prepaid.refresh')" @click="refreshReceipt(false)"/>
-        <q-btn flat v-close-popup label="OK"/>
+        <button v-if="receiptState==='waiting'" class="plain-btn" @click="refreshReceipt(false)">{{ $t('booking.prepaid.refresh') }}</button>
+        <button class="plain-btn" @click="receiptOpen=false">{{ $t('booking.close') }}</button>
       </div>
-    </q-dialog>
-    <q-dialog v-model="smsPromptVisible">
+    </SpaDialog>
+    <SpaDialog v-model="smsPromptVisible" :aria-label="$t('booking.sms_prompt.title')">
       <div class="pbook-dialog column">
-        <div class="pbook-dialog-title">{{ $t('booking.sms_prompt.title') }}</div>
-        <div class="q-mt-sm">{{ $t('booking.sms_prompt.content') }}</div>
-        <div class="pbook-dialog-quote q-mt-md q-px-md q-py-sm">{{ $t('booking.sms_notify_consent') }}</div>
-        <div class="pbook-disclosure q-mt-sm">
-          {{ $t('booking.sms_consent_terms') }}<span class="pbook-link"
-                                                     @click="openPolicyTab('privacy')">{{ $t('policy.privacy') }}</span>{{ $t('policy.and') }}<span
-            class="pbook-link" @click="openPolicyTab('terms')">{{ $t('policy.terms') }}</span>{{ $t('booking.sms_disclosure_suffix') }}
+        <div class="pbook-dialog-title" tabindex="-1" autofocus>{{ $t('booking.sms_prompt.title') }}</div>
+        <div class="mt-sm">{{ $t('booking.sms_prompt.content') }}</div>
+        <div class="pbook-dialog-quote mt-md px-md py-sm">{{ $t('smsProgram.sms_notify_consent') }}</div>
+        <div class="pbook-disclosure mt-sm">
+          {{ $t('smsProgram.sms_consent_terms') }}<router-link class="pbook-link" :to="{name: 'policyPrivacy'}"
+                       target="_blank" rel="noopener">{{ $t('policy.privacy') }}</router-link>{{ $t('policy.and') }}<router-link
+              class="pbook-link" :to="{name: 'policyTerms'}" target="_blank" rel="noopener">{{ $t('policy.terms') }}</router-link>{{ $t('smsProgram.sms_disclosure_suffix') }}
         </div>
-        <button class="pbook-dialog-btn q-mt-lg" @click="answerSmsPrompt(true)">
+        <button class="pbook-dialog-btn mt-lg" @click="answerSmsPrompt(true)">
           {{ $t('booking.sms_prompt.agree_and_book') }}
         </button>
-        <button class="pbook-dialog-btn pbook-dialog-btn-ghost q-mt-sm" @click="answerSmsPrompt(false)">
+        <button class="pbook-dialog-btn pbook-dialog-btn-ghost mt-sm" @click="answerSmsPrompt(false)">
           {{ $t('booking.sms_prompt.book_without') }}
         </button>
       </div>
-    </q-dialog>
+    </SpaDialog>
   </div>
 
 </template>
 
 
 <script setup>
+import SpaIcon from '@/ui/components/SpaIcon.vue'
+import SpaSelect from '@/ui/components/SpaSelect.vue'
+import SpaDialog from '@/ui/components/SpaDialog.vue'
+import SpaField from '@/ui/components/SpaField.vue'
 
 import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from "vue";
+import {TENANT, homeStoreFromQuery, localized} from '@/constants/home-content.js'
+import {filterServices, sortByPrice, groupTimes, dayLabels, paymentOptions} from './presentation.js'
 import {useRouter} from "vue-router";
 import {i18n} from "@/i18n/index.js";
 import {useGlobalStateStore} from "@/utils/global-state.js";
@@ -618,7 +643,8 @@ const rootEl = ref(null)
 // 只给「选完上一项要自动滚过去」的分区留 ref
 const skillSecEl = ref(null)
 const timeSecEl = ref(null)
-const dateEl = ref(null)
+const peopleEl = ref(null)
+const emit = defineEmits(['location-change'])
 const actionEl = ref(null)
 
 /**
@@ -633,44 +659,55 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
-  /**
-   * 下单所在的页面渠道：'google' = Google 渠道（/google，以及没带 ?platform= / ?ref= 的首页，见 landing-params.js 的 homeChannel），
-   * 下单固定记 Google 来源、不带推荐码；空 = 本站（带了落地参数的首页、/sms 页等），按 ?platform= / ?ref= 落地参数归因
-   * （见 landing-params.js 的 bookingAttributionParams）
-   */
-  channel: {
-    type: String,
-    default: '',
-  },
-  /**
-   * 是否展示本站活动（确认步骤顶上的「半价优惠须知」）。Google 落地页不参与本站活动，传 false
-   */
-  showOffer: {
-    type: Boolean,
-    default: true,
-  },
+  branchId: {type: String, default: ''},
+  offer: Object,
+  checkoutEnabled: Boolean,
 })
+
+const offerCopy = computed(() => localized(props.offer?.content, i18n.global.locale.value))
+const notice = computed(() => {
+  const lang = i18n.global.locale.value
+  return {...TENANT.notices[lang], ...homeStoreFromQuery(props.branchId)?.notices?.[lang]}
+})
+const bookingPolicy = computed(() => props.offer ? notice.value.offlinePolicy : notice.value.policy)
 
 const step = ref(1)
 const submitting = ref(false)
 const money = value => Number(value).toFixed(2)
-const onlinePayment = ref(false)
-const happyPrices = ref({})
+// 活动切换不重查时段，也不改变接口数据。活动页不暴露时段折扣或支付入口。
+const slotPayments = ref({enabled: false, prices: {}})
+const payment = computed(() => paymentOptions({
+  offer: props.offer,
+  slots: slotPayments.value,
+  party: isParty.value,
+  skillCount: selectedSkillIds.value.length,
+  selectedSlot: selectedSlot.value,
+  checkoutEnabled: props.checkoutEnabled,
+}))
 const payOnline = ref(false)
 const review = ref(null)
 const reviewOpen = ref(false)
 const consent = ref(false)
 const receiptState = ref('waiting')
 const receiptOpen = ref(false)
-const availableForPrepay = computed(() => onlinePayment.value && !isParty.value
-    && selectedSkillIds.value.length === 1 && (happyPrices.value[selectedSlot.value] != null || props.showOffer))
-const priceNoteKey = computed(() => {
-  if (!prepaidBookingEnabled && props.showOffer) return 'booking.offer.in_store_amount'
-  return availableForPrepay.value ? 'booking.price_note' : 'booking.in_store_price_note'
-})
+const availableForPrepay = computed(() => payment.value.canPrepay)
+const priceNote = computed(() => offerCopy.value?.priceNote ??
+    t(availableForPrepay.value ? 'booking.price_note' : 'booking.in_store_price_note'))
+
+// 切店或切换活动时让进行中的报价失效，避免旧弹窗覆盖新选择。
+let bookingVersion = 0
+function resetCheckout() {
+  bookingVersion++
+  payOnline.value = false
+  reviewOpen.value = false
+  consent.value = false
+  review.value = null
+  smsPromptVisible.value = false
+}
+watch(() => props.offer, resetCheckout)
 
 async function startCheckout() {
-  if (!review.value || !consent.value || submitting.value) return
+  if (props.offer || !availableForPrepay.value || !review.value || !consent.value || submitting.value) return
   submitting.value = true
   try {
     const {body, quote, requestKey} = review.value
@@ -702,6 +739,12 @@ async function refreshReceipt(abandon) {
   clearTimeout(receiptTimer)
   const res = await prepaidStatus(receiptRef, abandon)
   if (!res?.data?.data) return
+  // 首次成功取得订单状态后移除一次性回跳参数。后续轮询仍用本次的 receiptRef。
+  const route = thisRouter.currentRoute.value
+  if (route.query.payment === receiptRef) {
+    const {payment, abandon: abandoned, ...query} = route.query
+    thisRouter.replace({path: route.path, query, hash: route.hash})
+  }
   showReceipt(res.data.data)
   if (receiptState.value === 'waiting' && receiptAttempts++ < 8)
     receiptTimer = setTimeout(() => { if (receiptOpen.value) refreshReceipt(false) }, 2500)
@@ -720,6 +763,7 @@ const created = ref(false)
 const createdInfo = ref({storeName: '', skillNames: '', slot: '', people: 1})
 
 const storeList = ref([])
+const showStores = ref(false)
 const skillList = ref([])
 // 未来 14 天可约时间：dateStr -> ['yyyy-MM-dd HH:mm']，一次拉整窗，无时间的日期在日历上置灰
 const slotsByDate = ref({})
@@ -729,12 +773,11 @@ const loadingSkills = ref(false)
 const loadingSlots = ref(false)
 
 const selectedStoreId = ref("")
-// 按定位自动选中的门店提示（"已按您的位置选择 XX（约 X km）"）；客户改选其它门店即消失
-const autoStoreHint = ref("")
-// 定位只在首次点 Book now 时尝试一次：失败/拒绝不重试，免得反复打扰
-let autoPickTried = false
-// 首页门店卡片点「预约」时带来的电话：门店列表还没回来就先记下，列表到达后补选（见 pickStoreByPhone）
-let pendingStorePhone = ""
+const nearbyStore = ref(null)
+const locating = ref(false)
+const locationFailed = ref(false)
+let locationRequest = 0
+let scrollAfterSelection = ''
 // 每一位的项目（2026-11-04 团体预约）：单人时只有一项；currentPerson = 项目列表当前在给第几位选（0 起）。
 // selectedSkillIds 指向当前这位的数组——项目分区的勾选、附加项目规则、小计都按它，原有单人逻辑不用改
 const memberSkills = ref([[]])
@@ -807,7 +850,7 @@ const allChosen = computed(() => chosenCount.value === partySize.value)
 // 选时间的前置条件：门店 + 人数 + 每一位都至少一个项目（偏好员工一步已下线）
 const timeReady = computed(() => !!selectedStoreId.value && partySize.value > 0 && allChosen.value)
 
-const slotList = computed(() => selectedDate.value ? (slotsByDate.value[selectedDate.value] || []) : [])
+
 const noSlotInWindow = computed(() => {
   const days = Object.keys(slotsByDate.value)
   return days.length > 0 && days.every(d => !slotsByDate.value[d].length)
@@ -937,25 +980,78 @@ function normalizeNational(p) {
 // 窗口内所有日期（升序）：批量结果每天必有一条（空数组 = 当天不可约）
 const windowDates = computed(() => Object.keys(slotsByDate.value).sort())
 
-// 第一个有可约时间的日期：日历默认就翻到它所在的月份——
-// 今天不可约（如 8/31 已约满）而 9/1 可约时，直接展示 9 月，省得客户以为整月都没时间
+// 跨月时也直接展开第一个有空位的日期。
 const firstAvailableDate = computed(() => windowDates.value.find(d => (slotsByDate.value[d] || []).length) || '')
 
-// q-date 的年月格式为 YYYY/MM
-const defaultYearMonth = computed(() => toYearMonth(firstAvailableDate.value))
-
-// 导航范围收敛到可约窗口（今天 ~ 今天 + 14 天），避免客户翻到没有任何数据的月份
-const navMinYearMonth = computed(() => toYearMonth(windowDates.value[0]))
-const navMaxYearMonth = computed(() => toYearMonth(windowDates.value[windowDates.value.length - 1]))
-
-function toYearMonth(dateStr) {
-  return dateStr ? dateStr.slice(0, 7).replace('-', '/') : undefined
+// 日期和项目筛选只读取接口已返回的列表，不改请求参数及下单值。
+const shownDate = computed(() => selectedDate.value || firstAvailableDate.value)
+const periods = computed(() => groupTimes(slotsByDate.value[shownDate.value] || []))
+const dateLabels = computed(() => dayLabels(windowDates.value, i18n.global.locale.value))
+function dayLabel(date) {
+  const state = date === firstAvailableDate.value ? t('booking.first_day') :
+      slotsByDate.value[date].length ? t('booking.available_day') : t('booking.unavailable_day')
+  return [date, dateLabels.value[date].weekday, state].filter(Boolean).join(' ')
 }
 
-// q-date 的 options 回调固定收到 YYYY/MM/DD；可点日期 = 批量结果中当天有可约时间
-function dateOptions(dateStr) {
-  const slots = slotsByDate.value[dateStr.replace(/\//g, '-')]
-  return !!(slots && slots.length)
+const search = ref('')
+const duration = ref('')
+const durations = computed(() =>
+    [...new Set(mainSkillList.value.map(skill => skill.consumeMinutes))].sort((a, b) => a - b))
+const durationOptions = computed(() => [
+  {value: '', label: t('booking.duration')},
+  ...durations.value.map(value => ({value, label: value + ' ' + t('booking.minutes')})),
+])
+const priceOrder = ref('')
+const priceOptions = computed(() => [
+  {value: '', label: t('booking.price_sort.default'), short: t('booking.price_sort.label')},
+  {value: 'asc', label: t('booking.price_sort.asc'), short: t('booking.price_sort.price') + ' ↑'},
+  {value: 'desc', label: t('booking.price_sort.desc'), short: t('booking.price_sort.price') + ' ↓'},
+])
+const visibleSkills = computed(() => sortByPrice(
+    filterServices(mainSkillList.value, search.value, duration.value), priceOrder.value))
+const visibleAddons = computed(() => sortByPrice(availableAddonSkillList.value, priceOrder.value))
+
+function clearFilters() {
+  search.value = ''
+  duration.value = ''
+}
+
+function displayDuration(skill) {
+  return skill.addonOnly && skill.consumeMinutes === 0
+      ? t('booking.same_duration') : skill.consumeMinutes + ' ' + t('booking.minutes')
+}
+
+watch([selectedStoreId, currentPerson], clearFilters)
+
+// 链接和首屏使用配置标识，实际预约使用接口返回的门店 ID。
+function branchFor(store) {
+  const phone = normalizeNational(store?.phone)
+  if (phone.length === 10) return TENANT.stores.find(s => normalizeNational(s.phone) === phone)
+}
+
+function syncBranch() {
+  if (props.singleStep) return
+  const id = props.branchId
+  const selected = id && storeList.value.find(store => branchFor(store)?.id === id)
+  clearLocation()
+  if (selected?.id === selectedStoreId.value) return
+  if (selected) {
+    applyStore(selected)
+    if (scrollAfterSelection === id) scrollTo(peopleEl.value, 'start')
+  } else if (selectedStoreId.value) {
+    applyStore(null)
+  }
+  scrollAfterSelection = ''
+}
+watch([() => props.branchId, storeList], syncBranch)
+
+function nextGuest() {
+  const index = memberSkillLists.value.findIndex(ids => !ids.length)
+  if (index >= 0) goPerson(index - currentPerson.value)
+}
+
+function goToTime() {
+  timeSecEl.value?.scrollIntoView({behavior: scrollBehavior(), block: 'start'})
 }
 
 function loadStores() {
@@ -966,85 +1062,47 @@ function loadStores() {
       return
     }
     storeList.value = res.data.data
-    // 门店列表回来之前客户就点了首页门店卡片：这里把那次选择补上
-    if (pendingStorePhone) {
-      pickStoreByPhone(pendingStorePhone)
-    }
   })
 }
 
-/**
- * 按电话号码选中门店（首页「Our Locations」点某家店时调用）。
- * <p>
- * 用电话而不是名称/地址匹配：各店对外名称可能完全相同（现网两家店都叫同一个名字），
- * 地址写法两边也有差异；电话归一化（去非数字、去美加国码）后是唯一可靠的键。
- * 门店列表接口对客返回的电话优先是 AI 电话，与首页配置里公布的号码是同一个。
- * <p>
- * 列表还没加载完就先记下号码、等 {@link loadStores} 回来再选；匹配不到就什么都不做，
- * 客户照常自己选门店。
- */
-function pickStoreByPhone(phone) {
-  const key = normalizeNational(phone)
-  // 必须是完整的 10 位号码：库里存在 "123" 这种测试数据，位数不足时比对容易误命中
-  if (key.length !== 10) {
-    return
-  }
-  if (!storeList.value.length) {
-    pendingStorePhone = phone
-    return
-  }
-  pendingStorePhone = ""
-  const matched = storeList.value.find(s => normalizeNational(s.phone) === key)
-  // 点的就是当前已选门店：什么都不做——applyStore 会重置项目/员工/时间，不该因为再点一次就清空
-  if (!matched || selectedStoreId.value === matched.id) {
-    return
-  }
-  applyStore(matched)
-  // 客户明确点了某家店：清掉按定位自动选择的提示，也不必再去问定位权限
-  autoStoreHint.value = ""
-  autoPickTried = true
-}
-
-/**
- * 选中门店并重置下游选择（项目/时间）。<b>不滚动</b>——自动选门店时不能把正在看首页的客户拽走。
- */
+// 换店保留人数，重置所选项目和时间。返回品牌时取消选择，不加载其他店的项目。
 function applyStore(s) {
-  selectedStoreId.value = s.id
-  // 各店项目不同：人数保留（第一次选门店默认 1 个人），每一位的项目清空，回到第 1 位
-  if (!partySize.value) {
-    partySize.value = 1
-  }
+  resetCheckout()
+  showStores.value = false
+  step.value = 1
+  created.value = false
+  selectedStoreId.value = s?.id || ''
+  if (s && !partySize.value) partySize.value = 1
   memberSkills.value = memberSkills.value.map(() => [])
   currentPerson.value = 0
   selectedDate.value = ""
   skillList.value = []
   serviceSelectedTracked = false
-  loadSkills()
+  if (s) loadSkills()
+  else {
+    skillReqSeq++
+    loadingSkills.value = false
+  }
 }
 
-/**
- * 点「Book now」时尝试按定位自动选最近门店（纯前端：坐标来自 home-content.js，见 utils/store-geo.js）。
- * <p>
- * 只在「客户还没手动选过门店」且「本次会话没试过」时执行；不支持定位 / 用户拒绝 / 超时 /
- * 门店匹配不到坐标 / 最近的也在 50km 外——<b>任何一种情况都静默放弃</b>，回到客户自己选门店的原有流程。
- * 定位结果只在内存里用一次：不写 localStorage、不上送后端。
- */
-async function tryAutoPickStore() {
-  if (autoPickTried || selectedStoreId.value) {
-    return
-  }
-  autoPickTried = true
+function clearLocation() {
+  locationRequest++
+  locating.value = false
+  locationFailed.value = false
+  nearbyStore.value = null
+}
+
+// 只有主动点击时才请求定位。结果只用于推荐，须顾客确认后才切店。
+async function findNearby() {
+  if (locating.value || props.branchId || selectedStoreId.value) return
+  clearLocation()
+  const request = locationRequest
+  locating.value = true
   const pos = await currentPosition()
-  // 定位要 1~3 秒：期间客户可能已经自己选了门店，那就以他的选择为准
-  if (!pos || selectedStoreId.value || !storeList.value.length) {
-    return
-  }
-  const best = nearestStore(storeList.value, pos)
-  if (!best) {
-    return
-  }
-  applyStore(best.store)
-  autoStoreHint.value = t('booking.auto_store_hint', {name: best.store.name, distance: formatDistance(best.km)})
+  if (request !== locationRequest || props.branchId || selectedStoreId.value) return
+  locating.value = false
+  nearbyStore.value = nearestStore(storeList.value, pos)
+  locationFailed.value = !nearbyStore.value
 }
 
 /**
@@ -1082,8 +1140,9 @@ function loadSkills() {
  * （多选项目时连点会触发多次，合并成一次，省着点用后端 30 次/时的额度）。
  */
 function scheduleSlotReload() {
-  onlinePayment.value = false
-  happyPrices.value = {}
+  // 连续改选时，正在返回的上一次时段不能覆盖当前的加载状态。
+  ++slotReqSeq
+  slotPayments.value = {enabled: false, prices: {}}
   slotsByDate.value = {}
   slotIssues.value = []
   selectedSlot.value = ""
@@ -1124,8 +1183,8 @@ function loadSlotsBatch() {
     }
     const days = party ? (res.data.data.dayList || []) : res.data.data
     slotIssues.value = party ? (res.data.data.memberIssueList || []) : []
-    onlinePayment.value = prepaidBookingEnabled && !party && days.some(day => day.onlinePayment)
-    happyPrices.value = onlinePayment.value ? Object.assign({}, ...days.map(day => day.happyTimePrices || {})) : {}
+    const enabled = prepaidBookingEnabled && !party && days.some(day => day.onlinePayment)
+    slotPayments.value = {enabled, prices: enabled ? Object.assign({}, ...days.map(day => day.happyTimePrices || {})) : {}}
     const map = {}
     for (const day of days) {
       map[day.dateStr] = day.slotList || []
@@ -1152,15 +1211,23 @@ function scrollTo(el, block = 'center') {
 }
 
 function selectStore(s) {
-  if (selectedStoreId.value !== s.id) {
-    applyStore(s)
-    // 手动选门店 = 客户自己的决定，清掉自动选择的提示
-    autoStoreHint.value = ""
-    trackCustom('StoreSelected')
-    // GA4 预约步骤事件（2026-11-19）：与上面的 Meta 事件同一时机；都会自动带上 index.html 里 set 的 store / ads
-    gaEvent('select_store')
+  showStores.value = false
+  if (selectedStoreId.value === s.id) return scrollTo(peopleEl.value, 'start')
+  const branch = branchFor(s)
+  if (!props.singleStep && !branch) {
+    notifyTopWarning(t('booking.unmatched_store'))
+    return
   }
-  scrollTo(skillSecEl.value)
+  clearLocation()
+  if (props.singleStep) {
+    applyStore(s)
+  } else {
+    // 由路由统一驱动选店，避免一次点击重复请求服务列表。
+    scrollAfterSelection = branch.id
+    emit('location-change', branch.id)
+  }
+  trackCustom('StoreSelected')
+  gaEvent('select_store')
 }
 
 /**
@@ -1214,7 +1281,7 @@ function toggleSkill(id) {
   // 绝大多数客户只约一个项目：首次选中就滚到下一步（选时间）；之后再加选/取消不打断（项目仍可多选）。
   // 多人时要等所有人都选好了才滚过去，否则停在这里让客户点「后一个人」
   if (wasEmpty && selectedSkillIds.value.length && allChosen.value) {
-    scrollTo(timeSecEl.value)
+    scrollTo(timeSecEl.value, 'start')
   }
 }
 
@@ -1258,15 +1325,11 @@ function orphansOf(ids) {
       && !(sk.addonMainSkillIds || []).some(mid => ids.includes(mid)))
 }
 
-/**
- * 点了某一天：清掉已选的时间，并把日历滚到视口顶部，日历和下面这一天的时间列表尽量一屏看全（手机上尤其明显）。
- * 再点一次已选中的日期是取消选择（q-date 传 null），这时不滚。
- */
+// 默认仅展开最早有空位的一天。顾客仍须手动选择时刻。
 function selectDate(date) {
+  if (shownDate.value === date) return
+  selectedDate.value = date
   selectedSlot.value = ''
-  if (date) {
-    scrollTo(dateEl.value, 'start')
-  }
 }
 
 function selectSlot(slot) {
@@ -1284,15 +1347,9 @@ function selectSlot(slot) {
 function goEditSkills() {
   const el = skillSecEl.value
   if (el) {
-    el.scrollIntoView({behavior: scrollBehavior(), block: 'center'})
+    el.scrollIntoView({behavior: scrollBehavior(), block: 'start'})
   }
 }
-
-function openPolicyTab(type) {
-  const target = thisRouter.resolve({name: type === 'terms' ? 'policyTerms' : 'policyPrivacy'})
-  window.open(target.href, '_blank')
-}
-
 
 function sendPhoneCode() {
   if (!checkIsPhone(inputPhone.value)) {
@@ -1451,6 +1508,7 @@ async function submitBooking() {
     return
   }
   submitting.value = true
+  const version = bookingVersion
   const wasLoggedIn = isLoggedIn.value
   const bookingName = inputName.value.trim()
   try {
@@ -1464,7 +1522,7 @@ async function submitBooking() {
         // 姓名：后端只在新建账户时用作昵称；老账户的昵称由下面的下单接口同步
         nickName: bookingName,
         // 站外投放归因（与注册同结构）：仅首次建号时记录；Google 落地页固定为 Google 来源
-        ...bookingAttributionParams(props.channel),
+        ...bookingAttributionParams(),
       })
       if (!authRes) {
         return
@@ -1478,6 +1536,7 @@ async function submitBooking() {
       globalState.updateLoginToken(token)
       globalState.updateUserData(authRes.data.data)
     }
+    if (version !== bookingVersion) return
     const party = isParty.value
     const body = {
       storeId: selectedStoreId.value,
@@ -1497,14 +1556,14 @@ async function submitBooking() {
       smsMarketingConsent: marketingConsent.value ? true : (wasLoggedIn ? false : null),
       remark: inputRemark.value || null,
       // 来源 / 推荐码按下单所在的页面：Google 落地页记 Google、不带推荐码，其余按落地参数
-      ...bookingAttributionParams(props.channel),
+      ...bookingAttributionParams(),
     }
     // 单人照旧走 /create；两位及以上走 /create/party（同一时间开始、每人一张单、全成或全不成；备注抄到每一张）
     if (availableForPrepay.value && payOnline.value) {
       const params = {...body, skillIdList: memberSkillLists.value[0], landingPath: thisRouter.currentRoute.value.path,
         platform: globalState.platform || ''}
       const response = await prepaidQuote(params)
-      if (!response) return
+      if (version !== bookingVersion || !availableForPrepay.value || !response) return
       const quote = response.data?.data
       if (!quote?.price) {
         notifyTopWarning(t('booking.prepaid.unavailable'))
@@ -1535,7 +1594,7 @@ async function submitBooking() {
       storeName: selectedStoreName.value,
       // 团体按位一行：「第 1 位: A, B」
       skillNames: party
-          ? memberSkillLists.value.map((ids, i) => `${t('booking.party.person', {n: i + 1})}: ${namesOf(ids)}`).join('\n')
+          ? memberSkillLists.value.map(ids => namesOf(ids))
           : selectedSkillNames.value,
       slot: selectedSlot.value,
       people: partySize.value,
@@ -1545,7 +1604,7 @@ async function submitBooking() {
     // Meta 把 Schedule 当转化事件看：不带 value/currency 就没法算广告 ROI，
     // 事件管理工具会一直报「缺少货币字段」。金额取本次所选项目合计（门户可选项目均已保证配价>0）
     track('Schedule', {value: Number(groupTotalAmount.value) || 0, currency: 'USD'})
-    // GA4 转化（2026-11-11）：store = 网址的 ?store=（落地页按门店区分，不是实际约的那家店），没带就不传；
+    // GA4 转化按首次落地路径的门店归因。
     // service = 本次所有人选的项目名（去重）；value 口径同上面的 Meta Schedule（原价合计、不扣半价）。不带任何个人信息
     const gaStoreParam = gaStore()
     // 单人返回预约单号，团体返回第一张单号。
@@ -1589,25 +1648,21 @@ function resetAll() {
   // （刚下的这单可能改了同意状态，本地的账户信息还是下单前的）
   prefillFromAccount(false)
   syncAccount()
+  syncBranch()
   jumpToSelf()
 }
 
 /**
- * 把预约区滚到视口中心（放不下则贴顶）。首页的「Book now」按钮也调用它，故对外暴露。
+ * 把预约区滚到导航下方。首页的「Book now」按钮也调用它，故对外暴露。
  *
  * @param instant true = 直接跳，不平滑滚动（见 jumpToSelf）
  */
 function scrollToSelf(instant = false) {
-  // 「Book now」既是滚动入口，也是定位授权的触发点（用户手势内发起，不在页面加载时弹权限框）
-  tryAutoPickStore()
   const el = rootEl.value
   if (!el) {
     return
   }
-  const rect = el.getBoundingClientRect()
-  const top = rect.top + window.scrollY
-  const offset = rect.height < window.innerHeight ? (window.innerHeight - rect.height) / 2 : 12
-  window.scrollTo({top: Math.max(top - offset, 0), behavior: instant ? 'auto' : scrollBehavior()})
+  el.scrollIntoView({block: 'start', behavior: instant ? 'auto' : scrollBehavior()})
 }
 
 /**
@@ -1621,17 +1676,7 @@ function jumpToSelf() {
   nextTick(() => scrollToSelf(true))
 }
 
-/**
- * 首页门店卡片的「预约」：先按电话选中该门店，再滚到预约区。
- * 顺序不能反——scrollToSelf 里的「按定位自动选最近门店」在已选门店时直接跳过，
- * 先选好就不会再弹定位权限框，也不会用最近门店盖掉客户点的这家。
- */
-function scrollToStore(phone) {
-  pickStoreByPhone(phone)
-  scrollToSelf()
-}
-
-defineExpose({scrollToSelf, scrollToStore})
+defineExpose({scrollToSelf, submitting})
 
 </script>
 
@@ -1642,12 +1687,11 @@ defineExpose({scrollToSelf, scrollToStore})
 $promo-red: #cc2e2d;
 
 .pbook-root {
-  // Quasar 组件（输入框聚焦/浮标、勾选框、日历选中态…）默认吃 --q-primary（蓝），
-  // 这里整块改成本页主色，省得逐个组件传 color / 写 :deep 覆盖
-  --q-primary: #{$promo-red};
-  color: #232323;
+  color: #2a2020;
+  font-size: 15px;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   scroll-margin-top: 1rem;
+  .promo-h2 { margin-bottom: 28px !important; }
 }
 
 .pbook-card {
@@ -1656,9 +1700,10 @@ $promo-red: #cc2e2d;
   width: 100%;
   margin: 0 auto;
   background: #fff;
-  border: 1px solid #e6e8ec;
+  border: 1px solid #ece4e2;
   border-radius: 1rem;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .07);
+  box-shadow: 0 10px 28px rgba(113, 49, 49, .05);
+  &.pbook-confirm { max-width: 750px; }
 }
 
 // 分区自上而下排布（不再左右分栏）
@@ -1695,11 +1740,11 @@ $promo-red: #cc2e2d;
 // 依赖上一步的分区：未满足前只留标题 + 这行灰字，不展示具体数据
 .pbook-placeholder {
   padding: 1.1rem .2rem;
-  color: #6f788b;
+  color: #6b6261;
   font-size: .9rem;
 }
 
-// 半价优惠须知：确认步骤顶部的整块提示。浅红底 + 红框，和页面里其它灰色小字说明拉开层级，
+// 到店活动须知：确认步骤顶部的整块提示。浅红底 + 红框，和页面里其它灰色小字说明拉开层级，
 // 客户点「Book now」之前一定会扫到
 .pbook-offer {
   margin-bottom: 1.1rem;
@@ -1741,8 +1786,12 @@ $promo-red: #cc2e2d;
 
 // ===== 选项（门店/项目/员工） =====
 .pbook-option {
-  padding: .65rem .8rem;
-  border: 1px solid #e6e8ec;
+  color: inherit;
+  text-align: left;
+  font-size: 15px;
+  font-family: inherit;
+  padding: 14px 15px;
+  border: 1px solid #ece4e2;
   border-radius: .7rem;
   background: #fff;
   cursor: pointer;
@@ -1755,7 +1804,8 @@ $promo-red: #cc2e2d;
 
 .pbook-option-active {
   border-color: $promo-red;
-  background-color: #fdf3f3;
+  background-color: #fff6f5;
+  box-shadow: inset 0 0 0 1px $promo-red;
 }
 
 .pbook-option-name {
@@ -1768,129 +1818,97 @@ $promo-red: #cc2e2d;
   font-size: .9rem;
 }
 
-// 团体预约：人数单选。卡片沿用门店 / 项目的 .pbook-option（白底浅灰框，选中红框浅红底），
-// 四张等宽排一行，窄屏两列；卡片上按人数画几个小人，未选中灰色、选中红色
-.pbook-size-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .6rem;
-
-  @media (max-width: 480px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.pbook-size {
-  padding: .6rem .4rem;
-  text-align: center;
-}
-
-.pbook-size-icons {
-  gap: .15rem;
-  color: #9aa1ae;
-  transition: color .25s ease;
-}
-
-.pbook-size-name {
-  margin-top: .3rem;
-  font-size: .88rem;
-  white-space: nowrap;
-}
-
-// 多人时项目列表上方「正在为第几位选择」
-.pbook-person-now {
-  font-weight: 700;
-  color: $promo-red;
-}
-
-// 前一个人 / 后一个人导航条：浅灰底圆角条，按钮沿用选项卡片的样子（白底浅灰框、悬停红框），中间圆点是每一位的进度
-.pbook-person-nav {
-  flex-wrap: nowrap;
-  gap: .6rem;
-  padding: .55rem .6rem;
-  border: 1px solid #e6e8ec;
-  border-radius: .8rem;
-  background: #fafbfc;
-
-  // 窄屏两个按钮已占满一行：圆点与进度挪到按钮上面单独一行，两个按钮各占一半
-  @media (max-width: 480px) {
-    flex-wrap: wrap;
-    row-gap: .45rem;
-
-    .pbook-person-progress {
-      order: -1;
-      flex: 0 0 100%;
-    }
-
-    .pbook-person-step {
-      flex: 1 1 0;
-      justify-content: center;
-    }
-  }
-}
-
-.pbook-person-progress {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.pbook-person-step {
-  font-family: inherit;
-  font-size: .85rem;
+.pbook-nearby { margin-bottom: 12px; }
+.pbook-locate, .pbook-recommend {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 14px;
   font-weight: 600;
-  color: inherit;
-  padding: .45rem .85rem;
-  border: 1px solid #e6e8ec;
-  border-radius: .7rem;
-  background: #fff;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color .25s ease, background-color .25s ease, color .25s ease;
-
-  &:hover:not(:disabled) {
-    border-color: rgba(204, 46, 45, .55);
-  }
-
-  &:disabled {
-    opacity: .4;
-    cursor: default;
-  }
-
-  @media (max-width: 480px) {
-    font-size: .8rem;
-    padding: .4rem .6rem;
-  }
-}
-
-// 当前这位已选好、后面还有人：「后一个人」用选中色（同选项卡片的选中态）
-.pbook-person-step-go {
-  border-color: $promo-red;
-  background-color: #fdf3f3;
+  border: none;
+  background: transparent;
   color: $promo-red;
-}
-
-.pbook-person-dots {
-  gap: .4rem;
-}
-
-.pbook-person-dot {
-  width: .6rem;
-  height: .6rem;
-  border-radius: 50%;
-  border: 1.5px solid #c3c8d1;
-  background: #fff;
   cursor: pointer;
-  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+  &:disabled { opacity: .65; cursor: progress; }
+}
+.pbook-recommend {
+  padding: 12px 16px;
+  width: 100%;
+  justify-content: space-between;
+  background: #fff6f4;
+  border-radius: 12px;
+  text-align: left;
+  .pbook-option-sub { display: block; margin-top: 4px; font-weight: 400; }
 }
 
-.pbook-person-dot-done {
-  border-color: $promo-red;
-  background: $promo-red;
+.pbook-stores, .pbook-size-list, .pbook-skill-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
-
-.pbook-person-dot-now {
-  border-color: $promo-red;
-  box-shadow: 0 0 0 3px rgba(204, 46, 45, .2);
+.pbook-location .pbook-option-sub { display: block; margin: 5px 0 0 25px; }
+.pbook-change-store { display: none; }
+.pbook-size-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pbook-size {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  min-height: 48px;
+  &.pbook-option-active { color: $promo-red; }
+}
+.pbook-guests, .pbook-picked, .pbook-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  button {
+    background: #fff;
+    border: 1px solid #e6dcd9;
+    color: #554542;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 18px;
+    padding: 7px 12px;
+    font-weight: 550;
+    overflow-wrap: anywhere;
+  }
+  button[aria-pressed=true], .pbook-jump {
+    background: $promo-red;
+    color: white;
+    border-color: $promo-red;
+  }
+}
+.pbook-picked button:not(.pbook-jump) { background: #fff6f5; color: #97302c; border-color: #f3d5d3; }
+.pbook-progress { justify-content: space-between; margin: 14px 0 0; }
+.pbook-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  .pbook-search {
+    display: flex;
+    border: 1px solid #ded6d3;
+    border-radius: 12px;
+    align-items: center;
+    color: #554542;
+    background: #fff;
+    padding: 0 12px;
+    min-height: 46px;
+    font-size: 16px;
+    &:focus-within { border-color: $promo-red; }
+  }
+  .pbook-search {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    input { min-width: 0; width: 100%; height: 42px; border: none; outline: none; }
+  }
 }
 
 // 重述卡 / 汇总里附加项目名后的小标签
@@ -1905,26 +1923,18 @@ $promo-red: #cc2e2d;
   vertical-align: middle;
 }
 
-// ===== 项目：弹性换行（可选项多，一行能塞几个塞几个） =====
-.pbook-skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-}
-
 .pbook-skill {
-  // 卡片宽度 = 两行（项目名 / 金额+时长）里更宽的那一行，按内容自然撑开，
-  // 一行放得下几张放几张、放不下换行（不拉伸、不等宽）。项目名比容器还宽时卡片撑满一行、名字折行
-  // （2026-10-22 起；之前是截断成省略号，手机上看不到全名）
-  flex: 0 0 auto;
-  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 6px;
 }
-
+.pbook-skill-icon { color: $promo-red; }
 .pbook-skill-name {
-  // 放不下就折行、不截断；没有空格可断的超长单词也照样断开，不撑破卡片
   overflow-wrap: anywhere;
+  min-width: 0;
 }
-
 // 勾选图标对齐名字第一行（名字行高 21px、图标 16px，往下让 2.5px）：单行时与原先垂直居中的位置一样
 .pbook-skill-icon {
   margin-top: .15rem;
@@ -1933,14 +1943,14 @@ $promo-red: #cc2e2d;
 // 金额 + 时长：同一行，位于项目名称下方（与名称左对齐，让开前面的勾选图标）
 .pbook-skill-meta {
   margin-top: .25rem;
-  // 左缩进 = 图标 1rem + q-mr-sm .5rem
+  // 左缩进 = 图标 1rem + mr-sm .5rem
   padding-left: 1.5rem;
   white-space: nowrap;
 }
 
 .pbook-option-sub {
-  color: #6f788b;
-  font-size: .78rem;
+  color: #6b6261;
+  font-size: 14px;
   line-height: 1.45;
   word-break: break-word;
 }
@@ -1971,18 +1981,6 @@ $promo-red: #cc2e2d;
   font-size: .92rem;
 }
 
-.pbook-recap-edit {
-  color: $promo-red;
-  font-size: .82rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-  }
-}
-
 .pbook-recap-item {
   margin-top: .35rem;
   font-size: .85rem;
@@ -2004,10 +2002,14 @@ $promo-red: #cc2e2d;
 }
 
 .pbook-slot {
-  padding: .35rem .75rem;
-  border: 1px solid #e6e8ec;
-  border-radius: 999px;
-  font-size: .82rem;
+  color: #413636;
+  font-family: inherit;
+  background: #fff;
+  min-height: 44px;
+  padding: 5px 3px;
+  border: 1px solid #ece4e2;
+  border-radius: 10px;
+  font-size: 14px;
   cursor: pointer;
   transition: border-color .25s ease, background-color .25s ease;
 
@@ -2023,38 +2025,98 @@ $promo-red: #cc2e2d;
   font-weight: 600;
 }
 
-// 点日期后日历滚到视口顶部（selectDate）：上方留一点空，别贴着屏幕边缘
-.pbook-date-wrap {
-  scroll-margin-top: 12px;
+.pbook-days, .pbook-times {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
 }
-
-// 日历：全局 override-components.scss 里有一条 `.q-date__main .bg-primary`（管理端深色主题遗留，
-// 带 !important）会把选中日期涂成容器底色，比 --q-primary 更强——这里按选择器优先级压回本页主色
-.pbook-date {
-  :deep(.q-date__main .bg-primary) {
-    background-color: $promo-red !important;
+.pbook-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 13px;
+  color: #524644;
+  margin: 14px 0 9px;
+  span { display: inline-flex; align-items: center; gap: 6px; }
+  span::before {
+    content: '';
+    width: 17px;
+    height: 15px;
+    border-radius: 4px;
   }
-
-  :deep(.text-primary) {
-    color: $promo-red !important;
+  span:last-child::before {
+    background-image: linear-gradient(#808086, #808086);
+    background-size: 11px 1px;
+    background-repeat: no-repeat;
+    background-position: center;
   }
+}
+// 图例直接复用日期卡片的样式，选中日期单独使用实色。
+.pbook-days button, .pbook-legend span:first-child::before {
+  background-color: #fffafa;
+  border: 1px solid #df9994;
+}
+.pbook-days button:disabled, .pbook-legend span:last-child::before {
+  background-color: #ebebed;
+  border: 1px solid #dedee2;
+}
+.pbook-days button {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  border-radius: 12px;
+  color: #762926;
+  font-size: 14px;
+  min-height: 54px;
+  padding: 10px 0;
+  strong { font-size: 16px; color: #391d1a; }
+  &:disabled {
+    color: #717178;
+    cursor: not-allowed;
+    opacity: 1;
+    strong { font-weight: 500; text-decoration: line-through; color: inherit; }
+  }
+  &:hover:not(:disabled) { border-color: $promo-red; box-shadow: inset 0 0 0 1px $promo-red; }
+  &[aria-pressed=true] {
+    background-color: $promo-red;
+    color: white;
+    border-color: $promo-red;
+    strong { color: inherit; }
+  }
+}
+.pbook-day-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  span { font-size: 13px; color: $promo-red; }
+}
+.pbook-period { margin-top: 14px; }
+.pbook-times {
+  margin-top: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr));
+}
+.pbook-picked-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 22px;
+  font-size: 16px;
 }
 
 // ===== 汇总 / 表单 =====
 .pbook-summary {
-  background: #f7f7f8;
-  border: 1px solid #e6e8ec;
+  background: #fcf8f7;
+  border: 1px solid #ece4e2;
   border-radius: .8rem;
   padding: .9rem 1rem;
   font-size: .92rem;
 }
 
-.pbook-input {
-  // 聚焦描边 / 浮动 label 颜色由 .pbook-root 的 --q-primary 统一接管，这里只补一个 hover 提示
-  :deep(.q-field__control):hover:before {
-    border-color: rgba(204, 46, 45, .55);
-  }
-}
 
 // 发送验证码：小号描边按钮（与 promo 主按钮同色系）
 .pbook-code-btn {
@@ -2081,72 +2143,60 @@ $promo-red: #cc2e2d;
 }
 
 .pbook-disclosure {
-  color: #6f788b;
-  font-size: .76rem;
+  color: #6b6261;
+  font-size: 13px;
   line-height: 1.5;
 }
 
-.pbook-link {
+.pbook-disclosure .pbook-link {
   color: $promo-red;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  text-decoration: underline;
 }
 
-// ===== 步骤指示 =====
-.pbook-step-dot {
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  font-size: .72rem;
-  border: 1px solid #d5d8de;
-  color: #6f788b;
-  transition: all .3s ease;
+// 两个阶段共用同一张表单
+.pbook-steps, .pbook-steps > div, .pbook-step-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
-
-.pbook-step-dot-active {
-  border-color: $promo-red;
-  color: $promo-red;
-  font-weight: 700;
-  transform: scale(1.1);
-}
-
-.pbook-step-dot-done {
-  background-color: $promo-red;
-  border-color: $promo-red;
-  color: #fff;
-}
-
-.pbook-step-line {
-  width: 2rem;
-  height: 1px;
-  background-color: #d5d8de;
-}
-
-.pbook-step-line-done {
-  background-color: $promo-red;
-}
-
-.pbook-step-title {
-  font-weight: 700;
-}
-
-// 步骤标题下的说明（两步都在）：样式同「半价优惠须知」（.pbook-offer，浅红底 + 红框），撑满卡片宽度。
-// 2026-10-26 先做成标题下的一行灰色小字，看着不够显眼，改成这样
-.pbook-step-note {
-  align-self: stretch;
-  margin-top: .75rem;
-  padding: .7rem .85rem;
-  border: 1px solid rgba($promo-red, .4);
-  border-radius: .5rem;
-  background: rgba($promo-red, .06);
-  font-size: .85rem;
+.pbook-steps {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #f0e9e7;
+  margin-bottom: 24px;
   font-weight: 600;
-  line-height: 1.55;
+  color: #706563;
 }
-
+.pbook-step-dot {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 14px;
+  background: #f4f1f1;
+}
+.pbook-step-active {
+  color: $promo-red;
+  .pbook-step-dot { background: $promo-red; color: white; }
+}
+.pbook-step-line { width: 72px; height: 1px; background: #eadfdd; margin: 0 12px; }
+.pbook-rules {
+  margin-top: 22px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #fff6f4;
+  border: 1px solid #f4d8d4;
+  font-size: 14px;
+  color: #524340;
+  line-height: 1.65;
+  summary { color: #972322; font-size: 16px; font-weight: 650; cursor: pointer; }
+  > div { margin-top: 8px; }
+}
+.pbook-step-note {
+  margin-top: 12px;
+  line-height: 1.6;
+  align-self: stretch;
+}
 // 第二条（取消与未到店规则）紧跟第一条，间距比标题到第一条小一点，看得出是同一组说明
 .pbook-step-note-next {
   margin-top: .5rem;
@@ -2177,7 +2227,7 @@ $promo-red: #cc2e2d;
   color: $promo-red;
   border-color: $promo-red;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: #fdf3f3;
   }
 }
@@ -2201,7 +2251,7 @@ $promo-red: #cc2e2d;
 
 // 勾选框原文：加引号框，表明点「同意」就是同意这段话
 .pbook-dialog-quote {
-  background: #f7f7f8;
+  background: #fcf8f7;
   border-left: 3px solid $promo-red;
   border-radius: .4rem;
   font-size: .9rem;
@@ -2235,4 +2285,84 @@ $promo-red: #cc2e2d;
   }
 }
 
+@media (max-width: 900px) {
+  .pbook-skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pbook-stores { grid-template-columns: 1fr; }
+  .pbook-stores.is-condensed .pbook-location:not(.pbook-option-active) { display: none; }
+  .pbook-change-store {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    padding: 6px 0 6px 8px;
+    border: none;
+    background: transparent;
+    color: $promo-red;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .pbook-location { padding: 12px; }
+  .pbook-location .pbook-option-sub { margin-top: 2px; }
+}
+
+@media (max-width: 700px) {
+  .pbook-root .promo-container { width: calc(100% - 20px); }
+  .pbook-card { padding: 18px 14px; }
+  .pbook-steps {
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    gap: 6px;
+    > div { gap: 6px; }
+  }
+  .pbook-step-line { width: 24px; margin: 0; }
+  .pbook-step-dot { width: 23px; height: 23px; }
+  .pbook-size-list { gap: 6px; }
+  .pbook-size-list:lang(es) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pbook-size { padding: 8px 1px; font-size: 13px; }
+  .pbook-size .spa-icon { display: none; }
+  .pbook-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    .pbook-search { grid-column: 1 / -1; }
+    .duration-select :deep(.select-menu) { left: 0; right: auto; }
+  }
+  .pbook-days { gap: 4px; }
+  .pbook-days button {
+    padding: 7px 0;
+    font-size: 11px;
+    border-radius: 8px;
+    strong { font-size: 13px; }
+  }
+  .pbook-times { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pbook-slot small { font-size: 11px; white-space: normal; }
+  .pbook-skill-list { gap: 8px; }
+  .pbook-skill { padding: 10px; }
+  .pbook-skill-meta { padding-left: 0; flex-wrap: wrap; }
+  .pbook-actions { gap: 10px; }
+  .pbook-btn-sm { flex: auto; font-size: 15px; padding-inline: 12px; }
+  .pbook-input :deep(input), .pbook-input :deep(textarea) { font-size: 16px; }
+  .pbook-code-btn { padding: 9px 8px; }
+  .pbook-summary > div { gap: 3px; overflow-wrap: anywhere; }
+  .pbook-summary { padding: 12px; }
+}
+
+@media (max-width: 480px) {
+  .pbook-skill-list { grid-template-columns: 1fr; }
+  .pbook-skill { flex-direction: row; align-items: center; }
+  .pbook-skill-meta { flex-direction: column; align-items: flex-end; flex: none; margin: 0; }
+  .pbook-skill-meta .pbook-price { margin-right: 0; }
+  .pbook-skill-name { font-size: 14px; }
+  .pbook-skill > .row { min-width: 0; }
+  .pbook-recap-item { font-size: 13px; }
+  .pbook-recap-item .ml-md { margin-left: 7px; }
+}
+
+@media (max-width: 360px) {
+  .pbook-filters :deep(.select-trigger) {
+    font-size: 13px;
+    padding-left: 10px;
+    gap: 4px;
+  }
+}
 </style>

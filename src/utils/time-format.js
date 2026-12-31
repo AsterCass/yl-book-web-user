@@ -1,6 +1,6 @@
 import {i18n} from '@/i18n/index.js'
 
-// 对客户展示的时间格式：英文界面用 12 小时制（5:00 PM），中文界面保持 24 小时制（17:00）。
+// 对客户展示的时间格式：英文和西语界面用 12 小时制（5:00 PM），中文界面保持 24 小时制（17:00）。
 //
 // 只管「显示」：可约时段、下单入参 bookTimeStr 等数据一律仍是 'yyyy-MM-dd HH:mm'，不要把格式化后的串传给后端。
 // 英文写法与预约确认邮件一致（后端 ResendMailBiz.to12Hour：yyyy-MM-dd h:mm a）——小时不补零、AM/PM 大写，
@@ -12,7 +12,6 @@ const DATE_TIME_PATTERN = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/
 const CLOCK_PATTERN = /^(\d{1,2}):(\d{2})/
 
 function useTwelveHour() {
-    // 站点只有中 / 英两种语言；非中文一律按英文处理（与页面上 lv() 取 en 兜底的口径一致）
     return i18n.global.locale.value !== 'zh'
 }
 

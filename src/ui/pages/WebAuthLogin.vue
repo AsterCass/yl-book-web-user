@@ -1,20 +1,20 @@
 <template>
 
-  <div class="row justify-center q-mt-xl">
+  <div class="row justify-center mt-xl">
 
 
-    <div class="full-width row justify-center q-my-xl">
+    <div class="full-width row justify-center my-xl">
       <div style="width: 30%" class="text-center">
         {{ loginText }}
       </div>
     </div>
 
-    <q-btn no-caps unelevated class="q-ma-md shadow-2 component-full-btn-grow" @click="backToHome(thisRouter)"
-           :disable="disableHomeBtn">
-      <div class="q-mx-xs">
+    <button class="ma-md shadow-2 component-full-btn-grow" @click="backToHome(thisRouter)"
+           :disabled="disableHomeBtn">
+      <div class="mx-xs">
         {{ $t('back_home') }}
       </div>
-    </q-btn>
+    </button>
 
   </div>
   <div>

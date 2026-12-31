@@ -1,0 +1,404 @@
+{
+  "id": "zen",
+  "name": {
+    "zh": "圣何塞店",
+    "en": "San Jose · Massage Zen",
+    "es": "San José · Massage Zen"
+  },
+  "shortName": {
+    "zh": "圣何塞店",
+    "en": "San Jose",
+    "es": "San José"
+  },
+  "address": "5353 Almaden Expy, A-120, San Jose, CA 95118",
+  "phone": "(669) 272-3272",
+  "hours": {
+    "zh": "周一至周日 10:00 – 22:00",
+    "en": "Mon – Sun, 10:00 AM – 10:00 PM",
+    "es": "Todos los días de 10:00 a 22:00"
+  },
+  "lat": null,
+  "lng": null,
+  "mapUrl": null,
+  "insurance": null,
+  "notes": {
+    "zh": "每周二会员日：按摩类服务立减 30%",
+    "en": "Member Day every Tuesday: 30% off body massage services",
+    "es": "Martes de socios. 30 % de descuento en masajes corporales"
+  },
+  "logo": "/favicon.svg",
+  "heroImage": "/img/promo/spa-ritual.webp",
+  "heroTitle": {
+    "zh": "郑远元按摩",
+    "en": "ZYY Spa",
+    "es": "ZYY Spa"
+  },
+  "footerBrand": {
+    "zh": "郑远元按摩",
+    "en": "ZYY Spa",
+    "es": "ZYY Spa"
+  },
+  "headline": {
+    "zh": "从脚下开始，",
+    "en": "Relax from",
+    "es": "Relájate de"
+  },
+  "highlight": {
+    "zh": "放松一整天。",
+    "en": "head to toe.",
+    "es": "pies a cabeza."
+  },
+  "intro": {
+    "zh": "来圣何塞 Massage Zen，做一次舒缓头疗、全身按摩或面部护理，给自己留点放松的时间。",
+    "en": "Unwind with a soothing scalp treatment, a full-body massage or a facial at Massage Zen.",
+    "es": "Descansa con un tratamiento capilar, un masaje de cuerpo completo o un facial en Massage Zen."
+  },
+  "membershipNote": {
+    "zh": "VIP 会员计划详情，欢迎咨询门店前台。",
+    "en": "Ask our front desk about our VIP Membership program.",
+    "es": "Pregunta en recepción por nuestro programa de membresía VIP."
+  },
+  "about": {
+    "title": {
+      "zh": "走进郑远元",
+      "en": "The ZYY experience",
+      "es": "La experiencia ZYY"
+    },
+    "subtitle": {
+      "zh": "Massage Zen (ZYY Spa) · 圣何塞",
+      "en": "Massage Zen (ZYY Spa) · San Jose",
+      "es": "Massage Zen (ZYY Spa) · San José"
+    },
+    "paragraphs": [
+      {
+        "zh": "郑远元（ZYY）是来自中国的养生品牌，在全球已有九千多家门店。我们的圣何塞门店 Massage Zen (ZYY Spa) 位于 Almaden Plaza，靠近 Costco，是一个安静、干净的放松空间，设有私密房间和双人房。",
+        "es": "ZYY Spa (Zhengyuanyuan) es una marca china de bienestar con más de 9000 sucursales en el mundo. Nuestro centro Massage Zen (ZYY Spa), en Almaden Plaza, San José, cerca de Costco, ofrece un ambiente tranquilo y limpio con salas privadas y para parejas.",
+        "en": "ZYY Spa (Zhengyuanyuan) is a wellness brand from China with more than 9,000 stores worldwide. Our San Jose studio, Massage Zen (ZYY Spa), brings that craft to Almaden Plaza, near Costco: a calm, clean place to unwind, with private rooms and couples rooms."
+      },
+      {
+        "zh": "店里经验丰富的理疗师提供热石精油按摩、深层按摩、颈肩按摩、踩背按摩、指压按摩和磨砂按摩。我们还提供头疗，每位客人都免费做头皮检测；美容项目包括水氧深层清洁、LED 光疗、纳米胶原导入、24K 黄金焕颜和干细胞焕肤等。我们每天 10:00–22:00 营业，地址：5353 Almaden Expy, A-120, San Jose, CA 95118。节假日营业时间不固定，请致电 (669) 272-3272 确认。会员办理请咨询前台。",
+        "es": "Ofrecemos masajes con piedras calientes y aceites esenciales, de tejido profundo, de cuello y hombros, con los pies sobre la espalda, shiatsu y exfoliación con azúcar. El spa capilar incluye un análisis gratuito del cuero cabelludo. Nuestros faciales incluyen limpieza profunda, luz LED, nanoinfusión de colágeno, oro de 24 quilates y tratamientos con células madre. Abrimos todos los días de 10:00 a 22:00 en 5353 Almaden Expy, A-120, San Jose, CA 95118. Los horarios de los festivos varían. Llama al (669) 272-3272 para confirmarlos y consulta en recepción por la membresía.",
+        "en": "Our experienced therapists offer hot stone and essential oil massage, deep tissue, neck and shoulder, walk-on-back, shiatsu and sugar scrub body treatments. We also offer a relaxing head spa with a free scalp analysis for every guest, and professional facials including hydrafacial deep cleansing, LED light therapy, nano collagen infusion, 24K gold and stem cell regeneration. We are open every day from 10 AM to 10 PM at 5353 Almaden Expy, A-120, San Jose, CA 95118. Holiday hours vary, so please call (669) 272-3272 to confirm. Ask our front desk about our membership program."
+      }
+    ],
+    "image": null
+  },
+  "gallery": [
+    "/img/promo/stores/zen/0.jpg",
+    "/img/promo/stores/zen/3.jpg",
+    "/img/promo/stores/zen/1.jpg",
+    "/img/promo/stores/zen/4.jpg",
+    "/img/promo/stores/zen/5.jpg",
+    "/img/promo/stores/zen/6.jpg",
+    "/img/promo/stores/zen/2.jpg"
+  ],
+  "testimonials": [
+    {
+      "id": "t5",
+      "text": {
+        "zh": "Lulu 的手法太棒了！她非常亲切、专业，很清楚该怎么处理我不舒服的部位。做完整个人彻底放松、神清气爽，下次一定还约她！",
+        "es": "¡Lulu hizo un trabajo increíble! Fue muy amable y profesional. Sabía exactamente cómo tratar mis molestias. Salí con una sensación de relajación y energía renovada. ¡Volveré a reservar con ella!",
+        "en": "Lulu did an incredible job! She was very kind, professional, and knew exactly how to work on my problem areas. I left feeling completely relaxed and refreshed. I'll definitely be booking with her again!"
+      },
+      "author": "Sijin W.",
+      "stars": 5
+    },
+    {
+      "id": "t6",
+      "text": {
+        "zh": "今天第一次来，Eva 给我做的按摩力道十足。我约的是颈部 / 头皮 / 上半身按摩，体验非常好。员工很友善，环境干净又温馨。",
+        "es": "Hoy vine por primera vez. Eva me dio un masaje intenso en el cuello, el cuero cabelludo y la parte superior del cuerpo. ¡Me encantó! El personal es amable y el ambiente es limpio y acogedor.",
+        "en": "Came here for the first time today and got a really strong massage from Eva. I signed up for the neck / scalp / upper body massage and loved the experience. Friendly staff and clean and welcoming environment too."
+      },
+      "author": "Maitreyee",
+      "stars": 5
+    }
+  ],
+  "serviceGroups": [
+    {
+      "id": "body",
+      "icon": "spa",
+      "title": {
+        "zh": "全身按摩",
+        "en": "Body Massage",
+        "es": "Masaje corporal"
+      },
+      "items": [
+        {
+          "key": "deep-tissue-massage",
+          "name": {
+            "zh": "深层组织按摩",
+            "en": "Deep Tissue Massage",
+            "es": "Deep Tissue Massage"
+          },
+          "desc": {
+            "zh": "缓解肌肉紧张 · 改善酸痛 · 深层放松",
+            "es": "Alivia la tensión y las molestias musculares. Relajación profunda.",
+            "en": "Relieves muscle tension · Eases soreness · Deep relaxation"
+          }
+        },
+        {
+          "key": "hot-stone-essential-oil-massage",
+          "name": {
+            "zh": "热石精油按摩",
+            "en": "Hot Stone & Essential Oil Massage",
+            "es": "Hot Stone & Essential Oil Massage"
+          },
+          "desc": {
+            "zh": "放松肌肉 · 促进血液循环 · 缓解疲劳",
+            "es": "Relaja los músculos, favorece la circulación y alivia el cansancio.",
+            "en": "Relaxes muscles · Promotes circulation · Relieves fatigue"
+          }
+        },
+        {
+          "key": "neck-shoulder-massage",
+          "name": {
+            "zh": "颈肩按摩",
+            "en": "Neck & Shoulder Massage",
+            "es": "Neck & Shoulder Massage"
+          },
+          "desc": {
+            "zh": "缓解肩颈酸痛 · 放松肌肉 · 改善疲劳",
+            "es": "Alivia las molestias de cuello y hombros, relaja los músculos y reduce el cansancio.",
+            "en": "Relieves neck and shoulder pain · Relaxes muscles · Eases fatigue"
+          }
+        },
+        {
+          "key": "walk-on-back-massage",
+          "name": {
+            "zh": "踩背按摩",
+            "en": "Walk-on-Back Massage",
+            "es": "Walk-on-Back Massage"
+          },
+          "desc": {
+            "zh": "深层放松 · 疏通经络 · 缓解身体疲劳",
+            "es": "Relajación profunda, estimulación de meridianos y alivio del cansancio.",
+            "en": "Deep relaxation · Unblocks meridians · Relieves body fatigue"
+          }
+        },
+        {
+          "key": "dead-skin-removal-massage-sugar-scrub",
+          "name": {
+            "zh": "去角质按摩（磨砂）",
+            "en": "Dead Skin Removal Massage (Sugar Scrub)",
+            "es": "Dead Skin Removal Massage (Sugar Scrub)"
+          },
+          "desc": {
+            "zh": "去除老废角质 · 改善肌肤质感 · 使肌肤更光滑",
+            "es": "Exfolia, mejora la textura de la piel y la deja más suave.",
+            "en": "Removes dead skin · Refines skin texture · Leaves skin smoother"
+          }
+        },
+        {
+          "key": "shiatsu-massage",
+          "name": {
+            "zh": "日式指压按摩",
+            "en": "Shiatsu Massage",
+            "es": "Shiatsu Massage"
+          },
+          "desc": {
+            "zh": "舒缓酸痛 · 放松身心 · 促进血液循环",
+            "es": "Alivia las molestias, relaja el cuerpo y la mente y favorece la circulación.",
+            "en": "Soothes soreness · Relaxes body and mind · Promotes circulation"
+          }
+        }
+      ],
+      "shortTitle": {
+        "zh": "全身按摩",
+        "en": "Body Massage",
+        "es": "Masaje corporal"
+      }
+    },
+    {
+      "id": "headSpa",
+      "icon": "spa",
+      "title": {
+        "zh": "头疗",
+        "en": "Head Spa",
+        "es": "Spa capilar"
+      },
+      "items": [
+        {
+          "key": "deluxe-scalp-treatment",
+          "name": {
+            "zh": "头皮深层护理",
+            "en": "Deluxe Scalp Treatment",
+            "es": "Deluxe Scalp Treatment"
+          },
+          "desc": {
+            "zh": "通过专业头皮检测、深层清洁、瀑布式冲洗、头发护理、蒸汽护理以及舒缓的头皮按摩，让您全面放松、焕活头皮与秀发。",
+            "es": "Relájate con un análisis del cuero cabelludo, limpieza profunda, enjuague en cascada, tratamiento capilar, vapor y masaje.",
+            "en": "Experience the ultimate head spa with advanced scalp analysis, deep scalp purifying, waterfall cleansing, hair conditioning, steaming treatment, and a revitalizing scalp massage for total relaxation and care."
+          }
+        },
+        {
+          "key": "premium-4-step-hair-treatment",
+          "name": {
+            "zh": "四步奢华头发护理",
+            "en": "Premium 4-Step Hair Treatment",
+            "es": "Premium 4-Step Hair Treatment"
+          },
+          "desc": {
+            "zh": "采用四步专业护理，深层滋养、补水修护，并形成保护膜，让秀发更加柔顺亮泽，恢复健康光彩。",
+            "es": "Tratamiento capilar de cuatro pasos para nutrir, hidratar y proteger el cabello y recuperar su suavidad y brillo.",
+            "en": "Indulge in our premium head spa experience with a signature 4-step treatment to smooth, hydrate, and apply a protective top coat, leaving your hair silky smooth with a healthy, radiant shine."
+          }
+        }
+      ],
+      "shortTitle": {
+        "zh": "头疗",
+        "en": "Head Spa",
+        "es": "Spa capilar"
+      }
+    },
+    {
+      "id": "facial",
+      "icon": "spa",
+      "title": {
+        "zh": "面部焕活",
+        "en": "Facial Rejuvenation",
+        "es": "Rejuvenecimiento facial"
+      },
+      "shortTitle": {
+        "zh": "面部焕活",
+        "en": "Facials",
+        "es": "Faciales"
+      },
+      "items": [
+        {
+          "key": "oxygen-infusion-hyaluronic-acid",
+          "name": {
+            "zh": "玻尿酸氧气保湿护理",
+            "en": "Oxygen Infusion Hyaluronic Acid",
+            "es": "Oxygen Infusion Hyaluronic Acid"
+          },
+          "desc": {
+            "zh": "以加压氧气将玻尿酸精华导入肌肤，深层补水，令肌肤饱满水润。",
+            "es": "El oxígeno a presión facilita la aplicación de suero de ácido hialurónico para hidratar la piel en profundidad.",
+            "en": "Pressurized oxygen infuses hyaluronic acid serum into the skin for deep hydration and a plump, dewy look."
+          }
+        },
+        {
+          "key": "led-light-therapy-acne-brightening",
+          "name": {
+            "zh": "LED 光疗祛痘 / 亮肤护理",
+            "en": "LED Light Therapy - Acne / Brightening",
+            "es": "LED Light Therapy - Acne / Brightening"
+          },
+          "desc": {
+            "zh": "以不同波长的 LED 光照射肌肤，帮助舒缓痘痘肌、提亮肤色。",
+            "es": "La luz LED de distintas longitudes de onda ayuda a calmar la piel propensa al acné y a iluminar el rostro.",
+            "en": "LED light at different wavelengths helps calm acne-prone skin and brighten the complexion."
+          }
+        },
+        {
+          "key": "hydra-facial-deep-cleansing",
+          "name": {
+            "zh": "水氧深层清洁护理",
+            "en": "Hydra Facial Deep Cleansing",
+            "es": "Hydra Facial Deep Cleansing"
+          },
+          "desc": {
+            "zh": "水氧仪深层清洁毛孔、去除角质与油脂，同时为肌肤补水。",
+            "es": "La hidrodermoabrasión limpia los poros en profundidad, elimina células muertas y grasa e hidrata la piel.",
+            "en": "Hydra-dermabrasion deep cleans pores, lifts away dead skin and oil, and hydrates at the same time."
+          }
+        },
+        {
+          "key": "nano-infusion-collagen-therapy",
+          "name": {
+            "zh": "纳米胶原蛋白导入护理",
+            "en": "Nano Infusion Collagen Therapy",
+            "es": "Nano Infusion Collagen Therapy"
+          },
+          "desc": {
+            "zh": "无针纳米导入技术在肌肤表层打开微通道，让胶原蛋白精华更好地吸收。",
+            "es": "La nanoinfusión sin agujas abre microcanales superficiales para facilitar la absorción del suero de colágeno.",
+            "en": "Needle-free nano infusion opens micro-channels in the skin surface so collagen serum absorbs better."
+          }
+        },
+        {
+          "key": "24k-gold-youth-facial",
+          "name": {
+            "zh": "24K 黄金焕颜护理",
+            "en": "24K Gold Youth Facial",
+            "es": "24K Gold Youth Facial"
+          },
+          "desc": {
+            "zh": "24K 金箔面膜配合精华导入与按摩，提亮肤色、焕发光泽。",
+            "es": "Mascarilla de láminas de oro de 24 quilates con suero y masaje para una piel luminosa.",
+            "en": "A 24K gold leaf mask with serum infusion and massage for a brighter, glowing complexion."
+          }
+        },
+        {
+          "key": "stem-cell-regeneration-facial",
+          "name": {
+            "zh": "干细胞焕肤护理",
+            "en": "Stem Cell Regeneration Facial",
+            "es": "Stem Cell Regeneration Facial"
+          },
+          "desc": {
+            "zh": "以植物干细胞精华配合仪器导入，滋养修护，令肌肤柔嫩焕亮。",
+            "es": "Aplicación de suero de células madre vegetales con equipos profesionales para nutrir y renovar la piel.",
+            "en": "Plant stem cell serum infused with professional devices nourishes and renews the skin for a soft, radiant look."
+          }
+        }
+      ]
+    },
+    {
+      "id": "combo",
+      "icon": "spa",
+      "title": {
+        "zh": "组合护理",
+        "en": "Combination Treatments",
+        "es": "Tratamientos combinados"
+      },
+      "shortTitle": {
+        "zh": "组合护理",
+        "en": "Spa Combos",
+        "es": "Combinados"
+      },
+      "items": [
+        {
+          "key": "facial-body",
+          "name": {
+            "zh": "面部护理与身体按摩",
+            "en": "Facial & Body Massage",
+            "es": "Facial & Body Massage"
+          },
+          "desc": {
+            "zh": "一次预约中包含面部护理和身体按摩。",
+            "es": "Tratamiento facial y masaje corporal en una sola cita.",
+            "en": "A facial and a body massage in one appointment."
+          }
+        },
+        {
+          "key": "scalp-body",
+          "name": {
+            "zh": "头疗与身体按摩",
+            "en": "Scalp Care & Body Massage",
+            "es": "Scalp Care & Body Massage"
+          },
+          "desc": {
+            "zh": "一次预约中包含头皮护理和身体按摩。",
+            "es": "Cuidado del cuero cabelludo y masaje corporal en una sola cita.",
+            "en": "Scalp care and a body massage in one appointment."
+          }
+        },
+        {
+          "key": "facial-scalp",
+          "name": {
+            "zh": "面部护理与头疗",
+            "en": "Facial & Scalp Care",
+            "es": "Facial & Scalp Care"
+          },
+          "desc": {
+            "zh": "一次预约中包含面部护理和头皮护理。",
+            "es": "Tratamiento facial y cuidado del cuero cabelludo en una sola cita.",
+            "en": "A facial and scalp care in one appointment."
+          }
+        }
+      ]
+    }
+  ]
+}

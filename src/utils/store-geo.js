@@ -1,8 +1,8 @@
 import {HOME_STORES} from "@/constants/home-content.js";
 
-// 「按定位自动选最近门店」的纯前端实现。
+// 顾客主动查找时推荐最近门店，由顾客确认后选中。
 //
-// 门店坐标来自 constants/home-content.js（手工维护，见那里的 lat/lng 注释）——后端 /portal/booking/stores
+// 门店坐标来自 constants/stores/ 下的各店配置（lat/lng，可留空）——后端 /portal/booking/stores
 // 只返回 id/名称/地址/电话/时区，没有经纬度，也不打算为此加字段。
 // 后端门店 id（YLS...）与前端常量 id（manhattan/brooklyn）是两套，因此按【地址】匹配：
 // 取「门牌号 + 街道首词」（如 196 hester）作 key，两边写法差异（St. / St、有无邮编）不影响。
@@ -10,7 +10,7 @@ import {HOME_STORES} from "@/constants/home-content.js";
 // 任何一步失败（不支持定位 / 用户拒绝 / 超时 / 匹配不上 / 距离过远）都只是拿不到结果，
 // 调用方按原有逻辑让用户自己选门店即可。
 
-// 超过这个距离就不自动选：用户不在本市（外地、VPN）时，「最近」也没有推荐意义
+// 超过这个距离就不推荐：用户不在本市（外地、VPN）时，「最近」也没有推荐意义
 export const MAX_AUTO_PICK_KM = 50
 
 const GEO_OPTIONS = {
@@ -32,7 +32,7 @@ function addressKey(address) {
 }
 
 /**
- * 按地址找门店坐标；找不到返回 null（该店不参与自动选择）。
+ * 按地址找门店坐标；找不到返回 null（该店不参与推荐）。
  */
 export function findStoreGeo(address) {
     const key = addressKey(address)

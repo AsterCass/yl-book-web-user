@@ -1,7 +1,6 @@
 {
   "cask_time_hour": "小时",
   "cask_time_minute": "分钟",
-
   "in_develop": "功能开发中，敬请期待",
   "in_develop_simple": "开发中，敬请期待",
   "error_request": "系统繁忙，请稍后再试",
@@ -9,18 +8,21 @@
   "no_login": "未登录用户无法进行该操作，请先登录",
   "file_no_limit": "上传数量达到最大限制，请明天再来吧😭",
   "back_home": "回到主页",
-
   "error": {
-    "401": {"title": "错误 401", "subtitle": "用户未登录", "message": "您还未登录，请先登录。"},
-    "403": {"title": "错误 403", "subtitle": "用户认证失败", "message": "您还未被授权当前页面，回到主页重新看看吧"},
-    "404": {"title": "错误 404", "subtitle": "页面未找到", "message": "页面地址错咯，回到主页重新看看吧"}
+    "401": {
+      "title": "错误 401",
+      "subtitle": "用户未登录",
+      "message": "您还未登录，请先登录。"
+    },
+    "403": {
+      "title": "错误 403",
+      "subtitle": "用户认证失败",
+      "message": "您还未被授权当前页面，回到主页重新看看吧"
+    }
   },
-
   "main_company": "博鸿科技咨询与贸易有限公司",
   "main_footer_dev_mail": "开发者邮箱",
-
   "main_header_back_pre": "返回上级",
-
   "main_login": "登录",
   "main_logout": "登出",
   "main_login_title": "郑远元足浴",
@@ -37,7 +39,6 @@
   "main_register_show_passwd": "显示密码",
   "main_register_hide_passwd": "隐藏密码",
   "main_setting_save_login_data": "保存登录相关信息",
-
   "login": {
     "welcome": "登录后即可预约您的专属服务",
     "register_title": "创建账户",
@@ -64,7 +65,6 @@
     "reset_success": "密码重置成功",
     "back_to_login": "返回登录"
   },
-
   "policy": {
     "agree_pre": "我已阅读并同意",
     "terms": "《服务条款》",
@@ -76,54 +76,37 @@
     "storage_note_pre": "本站使用浏览器存储保持您的登录状态。详见",
     "storage_note_post": "。"
   },
-
   "home": {
-    "hero_tagline": "郑远元足浴 · 在线预约平台",
-    "what": "这里是郑远元修脚·足浴的官方在线预约平台，品牌源自中国备受信赖的健康养生连锁。各门店地址与联系方式见下方门店信息，更多城市门店持续开设中。",
-    "who": "面向希望到店体验传统中式足疗、全身按摩与针灸理疗的顾客。",
-    "cta_book": "立即预约",
-    "feature": {
-      "f1_title": "浏览门店与服务",
-      "f1_desc": "查看可预约门店、服务项目、时长与价格，信息一目了然。",
-      "f2_title": "在线创建预约",
-      "f2_desc": "选择门店、项目、偏好技师与到店时间，几步完成预约。",
-      "f3_title": "管理我的预约",
-      "f3_desc": "随时查看历史预约与状态，行程有变可在线取消。"
-    },
-    "services_title": "服务项目",
-    "services_note": "各店可约项目有所不同，请在预约时查看对应门店的价格和时长。",
-    "info_title": "门店信息",
-    "info": {
-      "address_label": "地址：",
-      "phone_label": "电话：",
-      "hours_label": "营业时间：",
-      "insurance_label": "支持医保："
-    }
+    "services_note": "各店可约项目有所不同，请在预约时查看对应门店的价格和时长。"
   },
-
   "promo": {
-    "hero_title": "郑远元足浴",
+    "nav": {
+      "services": "服务项目",
+      "locations": "门店地址",
+      "reviews": "顾客评价",
+      "about": "关于我们",
+      "menu": "菜单"
+    },
+    "location": "选择门店",
+    "quick_book": "立即预约",
+    "browse": "免注册查看空位",
+    "pay_here": "到店付款",
+    "explore": "今天想怎么放松？",
+    "all": "查看全部",
+    "reviews": "听听顾客怎么说",
+    "close": "关闭",
+    "more": "展开介绍",
+    "less": "收起介绍",
+    "back": "返回顶部",
     "tagline": "传统中式按摩 · 针灸 · 修脚足浴",
     "about_title": "关于我们",
     "gallery_title": "门店实景",
-    "about": {
-      "p1": "郑远元修脚·足浴（Zhengyuanyuan Foot Spa）荣幸地将中国最受信赖的养生品牌之一带到美国。品牌凭借疗愈手法、地道技艺与现代化的专业服务在中国赢得全国性声誉，我们的各家门店正把这份技艺带到您身边。",
-      "p2": "我们专注于传统中式按摩、针灸，以及融合按摩与东方医学精髓的特色中医理疗。无论是焕活身心的足底反射按摩、舒缓放松的草本足浴，还是拔罐、刮痧等调理项目，您都能体验到用于恢复元气、促进循环、调和全身平衡的传统技法。",
-      "p3": "我们的招牌服务还包括中式药浴修脚：由技艺娴熟的技师使用特制草本泡剂与修脚工具，帮助排毒并呵护足部健康。这些服务基于传统中医（TCM）理念，在中国长久以来备受推崇。"
-    },
     "locations_title": "门店分布",
     "services_title": "服务项目",
-    "notes": {
-      "n3": "VIP 会员计划详情，欢迎咨询门店前台。"
-    },
     "cta_title": "预约您的专属放松时光",
     "booking_title": "在线预约",
     "booking_sub": "选门店、选项目、选时间，浏览无需注册。",
     "book_btn": "立即预约",
-    "vip_offer_pre": "现在预约，享",
-    "vip_offer_off": "5 折！",
-    "in_store_offer_note": "首次通过本站预约，选择周一、周二或周四到店，可享一个项目半价。到店核验后付款。",
-    "vip_offer_note": "通过本活动链接首次在本站预约周一、周二或周四，单人单项目预付可享半价。如有 Happy Time 优惠，按较低价格结算。",
     "testimonials_title": "顾客评价",
     "testimonials_sub": "听听顾客怎么说：",
     "footer": {
@@ -131,13 +114,11 @@
       "rights": "版权所有"
     }
   },
-
   "timezone": {
     "shanghai": "上海时间",
     "new_york": "纽约时间（美东）",
     "california": "洛杉矶时间（美西）"
   },
-
   "survey": {
     "title": "服务评价",
     "invalid": "链接已失效",
@@ -154,9 +135,9 @@
     "submit": "提交评价",
     "score_required": "请选择 1-5 星评分",
     "submitted": "感谢您的反馈！",
-    "submitted_desc": "评价已提交成功，本链接已失效。"
+    "submitted_desc": "评价已提交成功，本链接已失效。",
+    "rating": "服务评分"
   },
-
   "cancelLink": {
     "title": "我的预约",
     "for_number": "手机尾号 {tail}",
@@ -193,57 +174,23 @@
     "invalid_desc": "链接可能已过期，或短时间内打开次数过多。请稍后再试，或直接联系门店。"
   },
   "doNotSell": {
-      "link": "不出售 / 不分享我的个人信息",
-      "title": "不出售 / 不分享我的个人信息",
-      "intro": "我们不会出售您的个人信息，也从不向任何广告公司发送您的姓名、手机号或邮箱。",
-      "scope": "我们确实使用 Meta Pixel、Google Analytics 和 Google Ads 转化跟踪衡量广告与访问来源是否带来了预约：它们会把页面浏览与预约步骤，连同您的 IP 和浏览器信息分别上报给 Meta 和 Google。部分州的隐私法把这归为「为跨上下文行为广告分享个人信息」，因此您可以在此关闭；关闭后这几项都不会在本设备上运行。",
-      "toggle_label": "不要为广告衡量分享我的信息",
-      "state_in": "当前为开启：本设备上的广告衡量正在运行。",
-      "state_out": "当前为关闭：本设备上不会运行任何广告代码。",
-      "device_note": "该选择保存在本设备的这个浏览器里。换浏览器、换设备或清除浏览数据后，需要重新设置一次。",
-      "gpc_on": "您的浏览器正在发送 Global Privacy Control（GPC）信号，我们已自动为本设备退出。此处不会运行任何广告代码，您无需再做任何操作。",
-      "email_note": "您也可以发邮件到 legal{'@'}zyyboh.com，主题写「Opt Out of Sharing」。退出不会影响您正常预约。",
-      "saved_out": "已保存——本设备已退出。",
-      "saved_in": "已保存——广告衡量已重新开启。",
-      "save_failed": "无法在此浏览器保存您的选择，请允许站点数据存储，或改为发邮件给我们。",
-      "back_home": "返回首页"
-  },
-  "smsProgram": {
-      "link": "短信项目说明",
-      "title": "短信项目说明",
-      "intro": "本页说明 Zhengyuanyuan（运营方 BOH TECHNOLOGY CONSULTING & TRADING INC）会发送哪些短信，以及客户在预约表单上同意时看到的确切文案。",
-      "types_title": "我们会发送",
-      "type_otp": "一次性验证码：仅在客户点击「发送验证码」时发送，用于验证号码。",
-      "type_booking": "预约通知：确认、提醒、改期与取消通知，以及每次到店后的一条评价邀请（可能链接到我们在 Google 上的评价页）——仅发送给按下文方式同意接收的客户；评价邀请仅发送给在本网站勾选了「预约通知短信」的客户。",
-      "type_marketing": "不定期的优惠与折扣券——仅发送给单独勾选同意的客户。",
-      "optin_title": "客户如何订阅",
-      "reviewer_note": "订阅表单就在本页下方：填入手机号即可看到两个短信同意复选框，二者默认均不勾选。无需账号、无需登录。",
-    "optin_phone": "通过 AI 电话助手预约的客户在预约时留下手机号，即表示同意接收与该预约相关的短信（确认、提醒、改期与取消通知，短信内附查看预约的链接）。不会据此发送任何营销短信或评价邀请，随时可回复 STOP 退订。",
-    "optin_kiosk": "在门店触屏一体机上预约的客户在屏幕上输入手机号。屏幕上的号码键盘正上方显示：「输入号码即表示同意接收与本次预约相关的短信（确认、提醒、改期与取消通知）。可能产生短信及流量费用，回复 STOP 可退订。」预约确认框底部会再显示一次同样的文字——客户在本次使用中先为查询预约输入过号码时也是如此；客户在确认框上点击「确认」之后，才会完成预约并发送相关短信。提供号码即表示同意接收与该预约相关的短信（同上，短信内附查看预约的链接）。除非这台一体机关闭了号码验证，它会先向该号码发送一条一次性验证码，仅在客户点击号码键盘上的「确定」时发送，这一条不构成订阅。不会据此发送任何营销短信或评价邀请，随时可回复 STOP 退订。",
-    "optin_steps": "全程无需账号、密码或登录。订阅表单就发布在本页下方，同时也是首页预约流程的一部分。短信同意通过两个相互独立的勾选框取得，二者默认均不勾选、且完全可选——两个都不勾同样可以完成预约。若「预约通知短信」未勾选，点击「立即预约」时会弹出一次提示，原样展示同一段文案，并给出「同意并预约」与「不接受短信通知并预约」两个选项，选哪个都会完成预约。表单上的确切文案如下：",
-      "quote_intro": "勾选框上方展示：",
-    "quote_terms": "勾选框下方展示：",
-    "quote_transactional": "勾选框 1 —— 预约通知短信，默认不勾选：",
-      "quote_marketing": "勾选框 2 —— 营销短信，默认不勾选：",
-      "optin_note": "一次性验证码仅在客户点击「发送验证码」时发送，由客户自身操作触发，仅此一条，不构成订阅。我们不支持通过发送关键词订阅，也从不购买、租用或导入任何手机号名单。",
-      "terms_title": "项目条款",
-      "freq_label": "发送频率：",
-      "freq": "随预约活动变化——通常每次预约 1-4 条，若勾选了营销同意则另有不定期优惠。",
-      "rates_label": "费用：",
-      "rates": "我们不收取短信费用，运营商可能收取信息与数据费用。",
-      "stop_label": "退订：",
-      "stop": "回复任意短信 STOP 即可，也可发邮件至 legal{'@'}zyyboh.com。退订免费。",
-      "help_label": "帮助：",
-      "help": "回复 HELP，或发邮件至 legal{'@'}zyyboh.com，也可致电门店。",
-      "carrier_label": "运营商：",
-      "carrier": "运营商不对短信延迟或未送达承担责任。",
-      "more_title": "相关政策",
-      "contact": "关于本项目的问题请联系：legal{'@'}zyyboh.com。",
-      "see_form": "前往订阅表单"
+    "link": "不出售 / 不分享我的个人信息",
+    "title": "不出售 / 不分享我的个人信息",
+    "intro": "我们不会出售您的个人信息，也从不向任何广告公司发送您的姓名、手机号或邮箱。",
+    "scope": "我们确实使用 Meta Pixel、Google Analytics 和 Google Ads 转化跟踪衡量广告与访问来源是否带来了预约：它们会把页面浏览与预约步骤，连同您的 IP 和浏览器信息分别上报给 Meta 和 Google。部分州的隐私法把这归为「为跨上下文行为广告分享个人信息」，因此您可以在此关闭；关闭后这几项都不会在本设备上运行。",
+    "toggle_label": "不要为广告衡量分享我的信息",
+    "state_in": "当前为开启：本设备上的广告衡量正在运行。",
+    "state_out": "当前为关闭：本设备上不会运行任何广告代码。",
+    "device_note": "该选择保存在本设备的这个浏览器里。换浏览器、换设备或清除浏览数据后，需要重新设置一次。",
+    "gpc_on": "您的浏览器正在发送 Global Privacy Control（GPC）信号，我们已自动为本设备退出。此处不会运行任何广告代码，您无需再做任何操作。",
+    "email_note": "您也可以发邮件到 legal{'@'}zyyboh.com，主题写「Opt Out of Sharing」。退出不会影响您正常预约。",
+    "saved_out": "已保存——本设备已退出。",
+    "saved_in": "已保存——广告衡量已重新开启。",
+    "save_failed": "无法在此浏览器保存您的选择，请允许站点数据存储，或改为发邮件给我们。",
+    "back_home": "返回首页"
   },
   "booking": {
     "create": "创建新预约",
-    "auto_store_hint": "已按您的位置选择离您最近的 {name}（约 {distance}），可点选其它门店更改。",
     "no_store": "暂无可预约门店",
     "no_project": "该门店暂无可预约项目",
     "no_slot": "当天已约满，请换一天试试",
@@ -257,6 +204,34 @@
     "no_data": "还没有预约记录",
     "pick_date_first": "请先选择日期",
     "minutes": "分钟",
+    "search": "搜索服务项目",
+    "duration": "全部时长",
+    "price_sort": {
+      "label": "价格排序",
+      "price": "价格",
+      "default": "默认顺序",
+      "asc": "价格从低到高",
+      "desc": "价格从高到低"
+    },
+    "clear": "清除筛选",
+    "no_results": "没有符合条件的项目。",
+    "remove": "移除{name}",
+    "multiple": "可多选",
+    "change_store": "更换门店",
+    "same_duration": "不增加时长",
+    "store_time": "以下时段均为{zone}",
+    "see_times": "查看可约时段",
+    "period": {
+      "morning": "上午",
+      "afternoon": "下午",
+      "evening": "晚上"
+    },
+    "first_day": "最早可约",
+    "full": "不可约",
+    "rules": "预约与取消须知",
+    "details": "选择服务",
+    "review_details": "核对预约信息",
+    "slot_error": "暂时无法载入时段，请重新选择项目。",
     "total_minutes": "预计时长 {minutes} 分钟",
     "total_amount": "预计总价 {amount}",
     "price_note": "普通预约到店按原价付款，可用的网上预付优惠在结账前确认。",
@@ -304,12 +279,6 @@
       "cancel": "取消"
     },
     "phone_otp_note": "验证码只在您点击「发送验证码」时发送，且仅此一条，不构成订阅。",
-    "sms_consent_intro": "短信为可选项。下面两项都不勾选，同样可以完成预约。",
-    "sms_notify_consent": "我愿意接收 Zhengyuanyuan 发送的预约相关短信（确认、提醒、改期与取消通知，以及到店后的评价邀请）。不同意不影响预约。",
-    "sms_consent_terms": "短信由 Zhengyuanyuan（运营方 BOH TECHNOLOGY CONSULTING & TRADING INC）发送。发送频率不定，运营商可能收取信息与数据费用。回复 STOP 退订，回复 HELP 获取帮助。详见我们的",
-    "sms_disclosure": "提供手机号并完成本次预约，即表示您同意接收来自 Zhengyuanyuan（运营方：BOH TECHNOLOGY CONSULTING & TRADING INC）的一次性验证码及预约相关短信（预约确认、提醒、改期及取消通知）。短信频率不定，可能产生短信及数据费用。回复 STOP 可退订，回复 HELP 获取帮助。详见我们的",
-    "sms_disclosure_suffix": "。",
-    "marketing_consent": "我愿意接收 Zhengyuanyuan 不定期发送的优惠与折扣券短信。是否同意不影响预约或购买。",
     "sms_prompt": {
       "title": "接收预约通知短信？",
       "content": "如果不勾选接受预约通知短信，将无法收到预约成功短信，也无法通过短信里的链接实时查看预约信息。",
@@ -359,15 +328,6 @@
       "unavailable": "当前所选项目和时间没有可用的预付优惠，可以按原价预约。",
       "return_amount": "将原路退回 ${refund}，保留费用 ${fee}。"
     },
-    "offer": {
-      "title": "半价优惠须知",
-      "days": "预约到店日期须为周一、周二或周四。",
-      "first": "仅限首次通过本网站预约。",
-      "in_store_single": "多人或多项目一起预约，也只有一个项目享受半价。",
-      "in_store_amount": "预计总价按原价显示。到店付款时，店员会核验首单资格并扣减优惠金额。",
-      "single": "优惠仅适用于单人、单项目网上全额预付。",
-      "amount": "同时符合 Happy Time 时，按两者中较低的价格支付。"
-    },
     "need_store_first": "请先选择门店",
     "need_people_first": "请先选择人数",
     "need_project_first": "请先选择预约项目",
@@ -397,11 +357,10 @@
     "step": {
       "select": "选择预约内容",
       "store": "选择门店",
-      "party": "选择人数", "project": "选择预约项目",
+      "party": "选择人数",
+      "project": "选择预约项目",
       "time": "选择预约时间",
-      "confirm": "确认预约信息",
-      "note": "本网站所提供的时间实时可约，您的预约会立刻同步到门店系统，如果有特殊情况，门店会给您致电。",
-      "policy": "如无法到店，请至少提前 1 小时取消；迟到超过 15 分钟且未联系门店的，预约将被取消。曾有未到店记录的顾客再次预约时可能需要预付，到店后从消费中抵扣。"
+      "confirm": "确认预约信息"
     },
     "field": {
       "store": "门店",
@@ -421,31 +380,40 @@
       "done": "已完成",
       "expired": "已过期",
       "cancel": "已取消"
-    }
+    },
+    "available_day": "可预约",
+    "unavailable_day": "不可预约",
+    "close": "关闭",
+    "find_nearby": "查找附近门店",
+    "looking_nearby": "正在查找附近门店…",
+    "nearby_hint": "距离约 {distance}，点此选择这家门店",
+    "nearby_none": "暂时无法推荐附近门店，请手动选择。",
+    "unmatched_store": "当前门店暂时无法预约，请选择其他门店。",
+    "offer_ended": "这家门店不参加该活动，已切换为普通预约。",
+    "retry_stores": "重新加载门店"
   },
-
   "main_chat_new_message_browser_error": "此浏览器不支持新消息通知， 请更换现代浏览器",
   "main_chat_new_message_auto_error": "浏览器通知权限未开启，请开启获得最佳体验",
   "main_chat_new_message_auto_error_2": "收到一条新消息，但浏览器通知权限未开启，请开启获得最佳体验。如不需要该功能，请在设置中关闭新消息通知",
   "main_chat_message_file_expire": "该文件已过期",
   "main_chat_emoji_recently": "最近使用：",
   "main_chat_emoji_all": "全部表情：",
-
   "main_long_text_input_send": "发送",
   "main_long_text_input_image_empty": "发送图片不能为空",
   "main_long_text_input_file_empty": "发送文件不能为空",
   "main_long_text_input_placeholder": "使用 Enter 发送，Ctrl+Enter 换行",
   "main_long_text_upload_emoji": "上传表情包",
   "main_long_text_input_emoji_upload_success": "上传成功",
-
   "yl_system_dashboard": "仪表盘",
   "yl_system_login": "登录",
-
   "yl_subsystem_appointment": "预约管理",
   "yl_subsystem_staff": "雇员管理",
   "yl_subsystem_agent": "智能体系统",
   "yl_subsystem_bill": "账目管理",
   "yl_subsystem_order": "订单管理",
   "yl_subsystem_page": "页面管理",
-  "yl_subsystem_user": "用户管理"
+  "yl_subsystem_user": "用户管理",
+  "language": "语言",
+  "theme": "切换主题",
+  "loading": "加载中"
 }

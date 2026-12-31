@@ -8,23 +8,21 @@
        ⚠️ 用的是同一个组件、同一批 i18n key，不是复制件——复制迟早和首页说成两套，那正是审核最忌讳的。 -->
   <div class="sms-page column items-center">
 
-    <div class="sms-topbar full-width row items-center q-px-md">
-      <q-btn no-caps unelevated flat class="q-mx-xs" @click="switchLanguage()">
-        <q-icon name="fa-solid fa-language" size="1.6rem"/>
-      </q-btn>
+    <div class="sms-topbar full-width row items-center px-md">
+      <LanguageMenu/>
     </div>
 
-    <div class="column items-center q-px-md text-center">
-      <img src="/favicon.svg" alt="" class="sms-brand-icon"/>
-      <h4 class="sms-brand-title">{{ $t('main_login_title') }}</h4>
-      <div class="sms-subtitle q-mt-md">{{ $t('smsProgram.title') }}</div>
+    <div class="column items-center px-md text-center">
+      <img :src="TENANT.brand.logo" alt="" class="sms-brand-icon"/>
+      <h4 class="sms-brand-title">{{ $t('smsProgram.brand') }}</h4>
+      <div class="sms-subtitle mt-md">{{ $t('smsProgram.title') }}</div>
     </div>
 
-    <div class="sms-card column q-my-lg">
+    <div class="sms-card column my-lg">
 
       <div class="sms-muted">{{ $t('smsProgram.intro') }}</div>
       <!-- 指路：审核员进来第一眼就知道勾选框在哪 -->
-      <div class="sms-notes q-px-md q-py-sm q-mt-md">
+      <div class="sms-notes px-md py-sm mt-md">
         <b>{{ $t('smsProgram.reviewer_note') }}</b>
       </div>
 
@@ -40,46 +38,46 @@
       <h6 class="sms-h6">{{ $t('smsProgram.optin_title') }}</h6>
       <div class="sms-muted">{{ $t('smsProgram.optin_steps') }}</div>
       <!-- 电话预约：通话里由 AI 告知会发预约短信，口头同意，没有勾选框 -->
-      <div class="sms-muted q-mt-sm">{{ $t('smsProgram.optin_phone') }}</div>
+      <div class="sms-muted mt-sm">{{ $t('smsProgram.optin_phone') }}</div>
       <!-- 门店一体机（2026-11-05）：键盘下方的同意文案逐字引用，须与 yl-reception-ai kiosk 上显示的一致 -->
-      <div class="sms-muted q-mt-sm">{{ $t('smsProgram.optin_kiosk') }}</div>
+      <div class="sms-muted mt-sm">{{ $t('smsProgram.optin_kiosk') }}</div>
 
-      <div class="sms-quote q-px-md q-py-sm q-mt-sm">
+      <div class="sms-quote px-md py-sm mt-sm">
         <div class="sms-quote-label">{{ $t('smsProgram.quote_transactional') }}</div>
-        <div>{{ $t('booking.sms_notify_consent') }}</div>
+        <div>{{ $t('smsProgram.sms_notify_consent') }}</div>
       </div>
 
-      <div class="sms-quote q-px-md q-py-sm q-mt-sm">
+      <div class="sms-quote px-md py-sm mt-sm">
         <div class="sms-quote-label">{{ $t('smsProgram.quote_marketing') }}</div>
-        <div>{{ $t('booking.marketing_consent') }}</div>
+        <div>{{ $t('smsProgram.marketing_consent') }}</div>
       </div>
 
-      <div class="sms-quote q-px-md q-py-sm q-mt-sm">
+      <div class="sms-quote px-md py-sm mt-sm">
         <div class="sms-quote-label">{{ $t('smsProgram.quote_terms') }}</div>
-        <div>{{ $t('booking.sms_consent_terms') }}{{ $t('policy.privacy') }}{{ $t('policy.and') }}{{ $t('policy.terms') }}{{ $t('booking.sms_disclosure_suffix') }}</div>
+        <div>{{ $t('smsProgram.sms_consent_terms') }}{{ $t('policy.privacy') }}{{ $t('policy.and') }}{{ $t('policy.terms') }}{{ $t('smsProgram.sms_disclosure_suffix') }}</div>
       </div>
 
-      <div class="sms-muted q-mt-sm">{{ $t('smsProgram.optin_note') }}</div>
+      <div class="sms-muted mt-sm">{{ $t('smsProgram.optin_note') }}</div>
 
       <!-- 3. 频率 / 资费 / 退订 -->
       <h6 class="sms-h6">{{ $t('smsProgram.terms_title') }}</h6>
-      <div class="sms-notes q-px-md q-py-sm">
-        <div class="q-my-xs"><b>{{ $t('smsProgram.freq_label') }}</b>{{ $t('smsProgram.freq') }}</div>
-        <div class="q-my-xs"><b>{{ $t('smsProgram.rates_label') }}</b>{{ $t('smsProgram.rates') }}</div>
-        <div class="q-my-xs"><b>{{ $t('smsProgram.stop_label') }}</b>{{ $t('smsProgram.stop') }}</div>
-        <div class="q-my-xs"><b>{{ $t('smsProgram.help_label') }}</b>{{ $t('smsProgram.help') }}</div>
-        <div class="q-my-xs"><b>{{ $t('smsProgram.carrier_label') }}</b>{{ $t('smsProgram.carrier') }}</div>
+      <div class="sms-notes px-md py-sm">
+        <div class="my-xs"><b>{{ $t('smsProgram.freq_label') }}</b>{{ $t('smsProgram.freq') }}</div>
+        <div class="my-xs"><b>{{ $t('smsProgram.rates_label') }}</b>{{ $t('smsProgram.rates') }}</div>
+        <div class="my-xs"><b>{{ $t('smsProgram.stop_label') }}</b>{{ $t('smsProgram.stop') }}</div>
+        <div class="my-xs"><b>{{ $t('smsProgram.help_label') }}</b>{{ $t('smsProgram.help') }}</div>
+        <div class="my-xs"><b>{{ $t('smsProgram.carrier_label') }}</b>{{ $t('smsProgram.carrier') }}</div>
       </div>
 
       <!-- 4. 政策链接 + 回预约 -->
       <h6 class="sms-h6">{{ $t('smsProgram.more_title') }}</h6>
-      <div class="column q-gutter-xs">
+      <div class="column gutter-xs">
         <router-link :to="{name: 'policyPrivacy'}" class="sms-link">{{ $t('policy.privacy') }}</router-link>
         <router-link :to="{name: 'policyTerms'}" class="sms-link">{{ $t('policy.terms') }}</router-link>
       </div>
-      <div class="sms-muted q-mt-md">{{ $t('smsProgram.contact') }}</div>
+      <div class="sms-muted mt-md">{{ $t('smsProgram.contact') }}</div>
 
-      <button class="sms-ghost-btn q-mt-lg" @click="goBook">{{ $t('smsProgram.see_form') }}</button>
+      <button class="sms-ghost-btn mt-lg" @click="goBook">{{ $t('smsProgram.see_form') }}</button>
 
     </div>
 
@@ -88,10 +86,10 @@
       <web-promo-booking single-step/>
     </div>
 
-    <q-space/>
+    <div class="spacer"/>
 
-    <div class="sms-copy full-width q-py-md text-center">
-      © {{ curYear }} {{ $t('main_login_title') }}
+    <div class="sms-copy full-width py-md text-center">
+      © {{ curYear }} {{ $t('smsProgram.brand') }}
     </div>
 
   </div>
@@ -100,12 +98,11 @@
 
 
 <script setup>
+import LanguageMenu from '@/ui/components/LanguageMenu.vue'
 
-import {useRouter} from "vue-router";
-import {switchLanguage} from "@/utils/global-tools.js";
+import {TENANT} from '@/constants/home-content.js'
 import WebPromoBooking from "@/ui/views/booking/WebPromoBooking.vue";
 
-const thisRouter = useRouter()
 
 const curYear = new Date().getFullYear()
 

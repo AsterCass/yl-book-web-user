@@ -1,0 +1,461 @@
+{
+  "id": "brooklyn",
+  "name": {
+    "zh": "布鲁克林店",
+    "en": "Brooklyn",
+    "es": "Brooklyn"
+  },
+  "shortName": {
+    "zh": "布鲁克林店",
+    "en": "Brooklyn",
+    "es": "Brooklyn"
+  },
+  "address": "189 Court St., Brooklyn, NY 11201",
+  "phone": "(718) 790-2445",
+  "hours": {
+    "zh": "周一至周日 10:00 – 21:00",
+    "en": "Mon – Sun, 10:00 AM – 9:00 PM",
+    "es": "Todos los días de 10:00 a 21:00"
+  },
+  "lat": 40.6861,
+  "lng": -73.9943,
+  "mapUrl": "https://g.co/kgs/UbrEGJD",
+  "insurance": "Aetna, United Healthcare, BlueCross BlueShield",
+  "notes": {
+    "zh": "每周三会员日：修脚类服务立减 32%",
+    "en": "Member Day every Wednesday: 32% off foot care services",
+    "es": "Miércoles de socios. 32 % de descuento en cuidado de los pies"
+  },
+  "logo": "/favicon.svg",
+  "heroImage": "/img/promo/spa-ritual.webp",
+  "heroTitle": {
+    "zh": "郑远元足浴",
+    "en": "ZYY Foot Spa",
+    "es": "ZYY Foot Spa"
+  },
+  "footerBrand": {
+    "zh": "郑远元足浴",
+    "en": "Zhengyuanyuan Foot Spa",
+    "es": "Zhengyuanyuan Foot Spa"
+  },
+  "headline": {
+    "zh": "从脚下开始，",
+    "en": "Relax from",
+    "es": "Relájate de"
+  },
+  "highlight": {
+    "zh": "放松一整天。",
+    "en": "head to toe.",
+    "es": "pies a cabeza."
+  },
+  "intro": {
+    "zh": "在布鲁克林的 Court Street，给自己留点时间。坐下来放松肩背，或选一套足浴和全身按摩。",
+    "en": "Take a break on Court Street in Brooklyn. Unwind with a seated back massage or combine foot care with a full-body massage.",
+    "es": "Haz una pausa en Court Street, Brooklyn. Relaja la espalda con un masaje en silla o combina un masaje de pies con uno de cuerpo completo."
+  },
+  "membershipNote": {
+    "zh": "VIP 会员计划详情，欢迎咨询门店前台。",
+    "en": "Ask our front desk about our VIP Membership program.",
+    "es": "Pregunta en recepción por nuestro programa de membresía VIP."
+  },
+  "about": null,
+  "gallery": [],
+  "testimonials": [],
+  "serviceGroups": [
+    {
+      "id": "footTherapy",
+      "icon": "spa",
+      "title": {
+        "zh": "足浴足疗",
+        "en": "Foot Therapy",
+        "es": "Terapia de pies"
+      },
+      "items": [
+        {
+          "key": "foot-massage",
+          "name": {
+            "zh": "足底按摩",
+            "en": "Foot Massage",
+            "es": "Foot Massage"
+          },
+          "desc": {
+            "zh": "专注按揉足底和足部肌肉，舒缓双脚疲劳。",
+            "es": "Masaje centrado en las plantas de los pies y los músculos cansados.",
+            "en": "A dedicated foot massage focusing on the soles and tired foot muscles."
+          }
+        },
+        {
+          "key": "classic-foot",
+          "name": {
+            "zh": "经典足疗",
+            "en": "Classic Foot Massage",
+            "es": "Classic Foot Massage"
+          },
+          "desc": {
+            "zh": "先做温水泡脚，同时按摩背部，再集中按摩双脚。",
+            "es": "Baño de pies con agua tibia y masaje de espalda, seguido de un masaje de pies.",
+            "en": "A warm foot soak with a back massage, followed by a focused foot massage."
+          }
+        },
+        {
+          "key": "herbal-foot",
+          "name": {
+            "zh": "艾草足疗加按背",
+            "en": "Herbal Foot Therapy & Back Massage",
+            "es": "Herbal Foot Therapy & Back Massage"
+          },
+          "desc": {
+            "zh": "先做艾草泡脚，同时按摩背部，再集中按摩双脚。",
+            "es": "Baño de pies con hierbas y masaje de espalda, seguido de un masaje de pies.",
+            "en": "An herbal foot soak with a back massage, followed by a focused foot massage."
+          }
+        },
+        {
+          "key": "milk-foot",
+          "name": {
+            "zh": "牛奶滋养足疗加按背",
+            "en": "Milk Foot Therapy & Back Massage",
+            "es": "Milk Foot Therapy & Back Massage"
+          },
+          "desc": {
+            "zh": "先做牛奶泡脚，同时按摩背部，再集中按摩双脚。",
+            "es": "Baño de pies con leche y masaje de espalda, seguido de un masaje de pies.",
+            "en": "A milk foot soak with a back massage, followed by a focused foot massage."
+          }
+        },
+        {
+          "key": "salt-foot",
+          "name": {
+            "zh": "盐浴足疗加按背",
+            "en": "Salt Foot Therapy & Back Massage",
+            "es": "Salt Foot Therapy & Back Massage"
+          },
+          "desc": {
+            "zh": "先用浴盐泡脚，同时按摩背部，再集中按摩双脚。",
+            "es": "Baño de pies con sales y masaje de espalda, seguido de un masaje de pies.",
+            "en": "A salt foot soak with a back massage, followed by a focused foot massage."
+          }
+        },
+        {
+          "key": "ginger-foot",
+          "name": {
+            "zh": "生姜足疗加按背",
+            "en": "Ginger Foot Therapy & Back Massage",
+            "es": "Ginger Foot Therapy & Back Massage"
+          },
+          "desc": {
+            "zh": "先做生姜泡脚，同时按摩背部，再集中按摩双脚。",
+            "es": "Baño de pies con jengibre y masaje de espalda, seguido de un masaje de pies.",
+            "en": "A ginger foot soak with a back massage, followed by a focused foot massage."
+          }
+        },
+        {
+          "key": "premium-foot",
+          "name": {
+            "zh": "尊享足疗组合",
+            "en": "Premium Foot Therapy",
+            "es": "Premium Foot Therapy"
+          },
+          "desc": {
+            "zh": "泡脚配合背部按摩，再用热石和按摩手法放松脚底与小腿。",
+            "es": "Baño de pies y masaje de espalda con piedras calientes y atención especial a los pies y las pantorrillas.",
+            "en": "A foot soak and back massage with hot stones and focused work on the feet and calves."
+          }
+        }
+      ],
+      "shortTitle": {
+        "zh": "足浴足疗",
+        "en": "Foot Therapy",
+        "es": "Terapia de pies"
+      }
+    },
+    {
+      "id": "footCare",
+      "icon": "spa",
+      "title": {
+        "zh": "修脚",
+        "en": "Foot Care",
+        "es": "Cuidado de pies"
+      },
+      "items": [
+        {
+          "key": "foot-care",
+          "name": {
+            "zh": "修脚",
+            "en": "Foot Care",
+            "es": "Foot Care"
+          },
+          "desc": {
+            "zh": "美式修脚，修剪趾甲、处理厚甲，去除死皮和老茧。",
+            "es": "Cuidado de los pies al estilo estadounidense con corte de uñas, cuidado de uñas gruesas y eliminación de durezas y piel muerta.",
+            "en": "American-style foot care includes nail trimming, thick nail care and removal of dead skin and calluses."
+          }
+        }
+      ],
+      "shortTitle": {
+        "zh": "修脚",
+        "en": "Foot Care",
+        "es": "Cuidado de pies"
+      }
+    },
+    {
+      "id": "body",
+      "icon": "spa",
+      "title": {
+        "zh": "全身按摩",
+        "en": "Body Massage",
+        "es": "Masaje corporal"
+      },
+      "items": [
+        {
+          "key": "relaxation",
+          "name": {
+            "zh": "全身放松按摩",
+            "en": "Relaxation Body Massage",
+            "es": "Relaxation Body Massage"
+          },
+          "desc": {
+            "zh": "在按摩床上进行全身按摩，舒缓肌肉紧绷和日常疲劳。",
+            "es": "Masaje de cuerpo completo en camilla para aliviar la tensión muscular y el cansancio diario.",
+            "en": "A full-body table massage to ease muscle tension and everyday fatigue."
+          }
+        },
+        {
+          "key": "deep-tissue",
+          "name": {
+            "zh": "深层肌肉按摩",
+            "en": "Deep Tissue Massage",
+            "es": "Deep Tissue Massage"
+          },
+          "desc": {
+            "zh": "在按摩床上针对深层肌肉紧张和僵硬进行按揉。",
+            "es": "Masaje en camilla que trabaja las capas musculares profundas para aliviar la tensión y la rigidez.",
+            "en": "A table massage that works into deeper muscle layers to ease tension and stiffness."
+          }
+        },
+        {
+          "key": "upper-back",
+          "name": {
+            "zh": "背部肩颈按摩",
+            "en": "Upper Back Massage",
+            "es": "Upper Back Massage"
+          },
+          "desc": {
+            "zh": "在按摩床上集中放松上背、肩膀和颈部。",
+            "es": "Masaje en camilla centrado en la parte superior de la espalda, los hombros y el cuello.",
+            "en": "A table massage focused on the upper back, shoulders and neck."
+          }
+        },
+        {
+          "key": "lymphatic",
+          "name": {
+            "zh": "身体淋巴排毒",
+            "en": "Body Lymphatic Detox",
+            "es": "Body Lymphatic Detox"
+          },
+          "desc": {
+            "zh": "以轻柔的淋巴引流手法进行身体护理。",
+            "es": "Tratamiento corporal con técnicas suaves de drenaje linfático.",
+            "en": "A body treatment using gentle lymphatic drainage techniques."
+          }
+        },
+        {
+          "key": "chair-back",
+          "name": {
+            "zh": "椅背按摩",
+            "en": "Chair Back Massage",
+            "es": "Chair Back Massage"
+          },
+          "desc": {
+            "zh": "坐在按摩椅上放松肩颈和背部肌肉。",
+            "es": "Masaje en silla centrado en los hombros, el cuello y la espalda.",
+            "en": "A seated massage focused on the shoulders, neck and back."
+          }
+        }
+      ],
+      "shortTitle": {
+        "zh": "全身按摩",
+        "en": "Body Massage",
+        "es": "Masaje corporal"
+      }
+    },
+    {
+      "id": "combo",
+      "icon": "spa",
+      "title": {
+        "zh": "组合护理",
+        "en": "Combination Treatments",
+        "es": "Tratamientos combinados"
+      },
+      "shortTitle": {
+        "zh": "组合护理",
+        "en": "Spa Combos",
+        "es": "Combinados"
+      },
+      "items": [
+        {
+          "key": "foot-body",
+          "name": {
+            "zh": "足疗与全身按摩组合",
+            "en": "Foot & Body Massage Combo",
+            "es": "Foot & Body Massage Combo"
+          },
+          "desc": {
+            "zh": "在按摩床上结合足部按摩与全身按摩。",
+            "es": "Masaje de pies y de cuerpo completo en la misma sesión en camilla.",
+            "en": "Foot work and full-body massage combined in one session on the massage table."
+          }
+        }
+      ]
+    },
+    {
+      "id": "acupuncture",
+      "icon": "spa",
+      "title": {
+        "zh": "针灸理疗",
+        "en": "Acupuncture Therapy",
+        "es": "Terapia de acupuntura"
+      },
+      "shortTitle": {
+        "zh": "针灸理疗",
+        "en": "Acupuncture",
+        "es": "Acupuntura"
+      },
+      "items": [
+        {
+          "key": "acupuncture-initial",
+          "name": {
+            "zh": "初诊咨询与针灸",
+            "en": "Initial Consultation & Acupuncture",
+            "es": "Initial Consultation & Acupuncture"
+          },
+          "desc": {
+            "zh": "初次到访时先评估个人情况，再进行针灸治疗。",
+            "es": "La primera visita incluye una evaluación individual seguida de acupuntura.",
+            "en": "Your first visit includes an individual assessment followed by acupuncture."
+          }
+        },
+        {
+          "key": "acupuncture-followup",
+          "name": {
+            "zh": "复诊针灸",
+            "en": "Follow-up Acupuncture",
+            "es": "Follow-up Acupuncture"
+          },
+          "desc": {
+            "zh": "根据上次治疗的反馈及当日情况调整取穴。",
+            "es": "Los puntos de acupuntura se ajustan según tu visita anterior y tus necesidades actuales.",
+            "en": "Acupuncture points are adjusted based on your previous visit and current concerns."
+          }
+        },
+        {
+          "key": "pain-management",
+          "name": {
+            "zh": "疼痛专项针灸",
+            "en": "Pain Management Acupuncture",
+            "es": "Pain Management Acupuncture"
+          },
+          "desc": {
+            "zh": "围绕颈肩、腰背或腿部的不适选择针灸部位。",
+            "es": "Acupuntura enfocada en las molestias del cuello, los hombros, la espalda o las piernas.",
+            "en": "Acupuncture tailored to areas of discomfort in the neck, shoulders, back or legs."
+          }
+        },
+        {
+          "key": "stress-sleep",
+          "name": {
+            "zh": "压力与睡眠调理",
+            "en": "Stress & Sleep Therapy",
+            "es": "Stress & Sleep Therapy"
+          },
+          "desc": {
+            "zh": "围绕日常压力、入睡困难或睡眠浅等问题安排调理。",
+            "es": "Sesión personalizada para el estrés, la dificultad para conciliar el sueño o el sueño ligero.",
+            "en": "A session tailored to stress, difficulty falling asleep or light sleep."
+          }
+        },
+        {
+          "key": "hormone-balance",
+          "name": {
+            "zh": "女性平衡定制调理",
+            "en": "Signature Hormone Balance Therapy",
+            "es": "Signature Hormone Balance Therapy"
+          },
+          "desc": {
+            "zh": "结合个人情况，围绕经期不适及情绪压力安排调理。",
+            "es": "Sesión individual centrada en las molestias menstruales y la tensión emocional.",
+            "en": "An individual session focused on menstrual discomfort and emotional stress."
+          }
+        },
+        {
+          "key": "moxibustion",
+          "name": {
+            "zh": "艾灸调理",
+            "en": "Moxibustion Therapy",
+            "es": "Moxibustion Therapy"
+          },
+          "desc": {
+            "zh": "用艾草的温热刺激穴位，重点照顾畏冷或不适的部位。",
+            "es": "Se aplica el calor suave de la artemisa en puntos de acupuntura seleccionados.",
+            "en": "Gentle warmth from burning mugwort is applied at selected acupuncture points."
+          }
+        }
+      ]
+    },
+    {
+      "id": "facial",
+      "icon": "spa",
+      "title": {
+        "zh": "面部焕活",
+        "en": "Facial Rejuvenation",
+        "es": "Rejuvenecimiento facial"
+      },
+      "shortTitle": {
+        "zh": "面部焕活",
+        "en": "Facials",
+        "es": "Faciales"
+      },
+      "items": [
+        {
+          "key": "facial-acupuncture",
+          "name": {
+            "zh": "面部针灸",
+            "en": "Facial Acupuncture Lift",
+            "es": "Facial Acupuncture Lift"
+          },
+          "desc": {
+            "zh": "以细针刺激面部穴位，围绕肤质与轮廓进行护理。",
+            "es": "Tratamiento con agujas finas en puntos de acupuntura facial para el cuidado de la piel y el contorno del rostro.",
+            "en": "Fine needles are used at facial acupuncture points in a treatment focused on skin texture and facial contours."
+          }
+        },
+        {
+          "key": "facial-gua-sha",
+          "name": {
+            "zh": "面部刮痧与穴位按摩",
+            "en": "Facial Gua Sha & Acupressure",
+            "es": "Facial Gua Sha & Acupressure"
+          },
+          "desc": {
+            "zh": "将面部刮痧与穴位按压结合，护理紧绷的面部肌肤。",
+            "es": "Gua sha facial y acupresión para aliviar la tensión del rostro.",
+            "en": "Facial gua sha is paired with acupressure to ease facial tension."
+          }
+        },
+        {
+          "key": "anti-aging",
+          "name": {
+            "zh": "抗衰定制管理",
+            "en": "Anti-Aging Signature Treatment",
+            "es": "Anti-Aging Signature Treatment"
+          },
+          "desc": {
+            "zh": "针对紧致、细纹和肤色暗沉需求的面部护理。",
+            "es": "Cuidado facial personalizado para la falta de firmeza, las líneas finas y la piel apagada.",
+            "en": "A facial tailored to concerns about firmness, fine lines and dullness."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -7,66 +7,65 @@
   <div class="cancel-page column items-center">
 
     <!-- 顶部：语言切换（同问卷页，页面固定亮色无需主题切换） -->
-    <div class="cancel-topbar full-width row items-center q-px-md">
-      <q-btn no-caps unelevated flat class="q-mx-xs" @click="switchLanguage()">
-        <q-icon name="fa-solid fa-language" size="1.6rem"/>
-      </q-btn>
+    <div class="cancel-topbar full-width row items-center px-md">
+      <LanguageMenu/>
     </div>
 
     <!-- 品牌头（同首页 Hero 的图标 + 品牌名，白底紧凑版） -->
-    <div class="column items-center q-px-md text-center">
+    <div class="column items-center px-md text-center">
       <img src="/favicon.svg" alt="" class="cancel-brand-icon"/>
       <h4 class="cancel-brand-title">{{ $t('main_login_title') }}</h4>
-      <div class="cancel-subtitle q-mt-md">{{ $t('cancelLink.title') }}</div>
+      <div class="cancel-subtitle mt-md">{{ $t('cancelLink.title') }}</div>
       <!-- 只显示号码后 4 位，不显示姓名与完整号码 -->
-      <div v-if="info.phoneTail" class="cancel-muted q-mt-xs">
+      <div v-if="info.phoneTail" class="cancel-muted mt-xs">
         {{ $t('cancelLink.for_number', {tail: info.phoneTail}) }}
       </div>
     </div>
 
-    <div class="cancel-card column q-my-lg">
-      <div v-if="pageState === 'loading'" class="row justify-center q-py-xl">
-        <q-spinner-pie size="50px" class="cancel-accent"/>
+    <div class="cancel-card column my-lg">
+      <div v-if="pageState === 'loading'" class="row justify-center py-xl">
+        <span class="spinner cancel-accent" style="font-size: 50px" role="status" :aria-label="$t('loading')"/>
       </div>
 
       <!-- 打不开：链接无效 / 已过期 / 请求太频繁（具体原因请求层已用顶部提示给出） -->
-      <div v-else-if="pageState === 'invalid'" class="column items-center q-py-xl">
-        <q-icon name="fa-regular fa-circle-xmark" size="3rem" class="cancel-muted"/>
-        <div class="cancel-h5 q-mt-md text-center">{{ $t('cancelLink.invalid') }}</div>
-        <div class="cancel-muted q-mt-sm text-center">{{ $t('cancelLink.invalid_desc') }}</div>
+      <div v-else-if="pageState === 'invalid'" class="column items-center py-xl">
+        <SpaIcon name="error" size="3rem" class="cancel-muted"/>
+        <div class="cancel-h5 mt-md text-center">{{ $t('cancelLink.invalid') }}</div>
+        <div class="cancel-muted mt-sm text-center">{{ $t('cancelLink.invalid_desc') }}</div>
       </div>
 
       <div v-else class="column">
         <!-- 链接即凭证：请勿转发的提示放在最上面、用警示色（原来是页脚的一行小字） -->
         <div class="cancel-private row items-start no-wrap">
-          <q-icon name="fa-solid fa-triangle-exclamation" size="1.15rem" class="cancel-private-icon"/>
+          <SpaIcon name="warning" size="1.15rem" class="cancel-private-icon"/>
           <div>{{ $t('cancelLink.private_hint') }}</div>
         </div>
 
         <!-- 列表抬头：手动刷新 + 上次更新时间 -->
-        <div class="row items-center justify-between q-mt-md q-mb-sm">
+        <div class="row items-center justify-between mt-md mb-sm">
           <div class="cancel-list-title">{{ $t('cancelLink.upcoming') }}</div>
           <div class="row items-center">
-            <span v-if="updatedAt" class="cancel-updated q-mr-sm">
+            <span v-if="updatedAt" class="cancel-updated mr-sm">
               {{ $t('cancelLink.updated_at', {time: updatedAt}) }}
             </span>
-            <q-btn flat dense round size="sm" icon="fa-solid fa-rotate-right" class="cancel-accent"
-                   :loading="refreshing" :disable="refreshing || refreshCooling" @click="manualRefresh">
-              <q-tooltip>{{ $t('cancelLink.refresh') }}</q-tooltip>
-            </q-btn>
+            <button class="plain-btn cancel-accent" :aria-label="$t('cancelLink.refresh')" :title="$t('cancelLink.refresh')"
+                    :disabled="refreshing || refreshCooling" @click="manualRefresh">
+              <span v-if="refreshing" class="spinner" style="font-size: 18px" role="status" :aria-label="$t('loading')"/>
+              <SpaIcon v-else name="refresh" size="18px"/>
+            </button>
           </div>
         </div>
-        <div v-if="refreshFailed" class="cancel-updated q-mb-sm">{{ $t('cancelLink.refresh_failed') }}</div>
+        <div v-if="refreshFailed" class="cancel-updated mb-sm">{{ $t('cancelLink.refresh_failed') }}</div>
 
         <!-- 没有还没结束的预约 -->
-        <div v-if="bookingList.length === 0" class="column items-center q-py-lg">
-          <q-icon name="fa-regular fa-calendar" size="2.4rem" class="cancel-muted"/>
-          <div class="cancel-muted q-mt-md text-center">{{ $t('cancelLink.empty') }}</div>
+        <div v-if="bookingList.length === 0" class="column items-center py-lg">
+          <SpaIcon name="calendar_month" size="2.4rem" class="cancel-muted"/>
+          <div class="cancel-muted mt-md text-center">{{ $t('cancelLink.empty') }}</div>
         </div>
 
         <!-- 每张预约一张卡片：有效的在前、已取消的（置灰）在后，两组各自按时间。
              不同门店的单混排，所以门店信息写在每张卡片里 -->
-        <div v-for="item in bookingList" :key="item.bookingId" class="cancel-item q-mb-md"
+        <div v-for="item in bookingList" :key="item.bookingId" class="cancel-item mb-md"
              :class="{'cancel-item--off': item.canceled}">
           <div class="row items-start justify-between no-wrap">
             <div class="cancel-item-time">{{ formatDateTime(item.bookTimeStr) }}</div>
@@ -75,14 +74,14 @@
             </div>
           </div>
           <!-- 这张单所属的门店（只用对外名称；没填的行隐藏） -->
-          <div class="cancel-item-store q-mt-sm">
+          <div class="cancel-item-store mt-sm">
             <div v-if="item.storeName" class="cancel-store-name">{{ item.storeName }}</div>
             <div v-if="item.storeAddress">{{ item.storeAddress }}</div>
             <div v-if="item.storePhone">
               <a class="cancel-link" :href="'tel:' + item.storePhone">{{ item.storePhone }}</a>
             </div>
           </div>
-          <div v-if="item.projects" class="cancel-item-row q-mt-sm">
+          <div v-if="item.projects" class="cancel-item-row mt-sm">
             <div class="cancel-muted">{{ $t('booking.field.project') }}</div>
             <div class="cancel-item-value">{{ item.projects }}</div>
           </div>
@@ -105,24 +104,24 @@
           </div>
 
           <!-- 已开始还没结束：只展示，按钮显示「进行中」、不能点（原则上不在网页上取消已开始的单） -->
-          <button v-if="item.inProgress" class="cancel-ghost-btn cancel-ghost-btn--busy q-mt-md" disabled>
+          <button v-if="item.inProgress" class="cancel-ghost-btn cancel-ghost-btn--busy mt-md" disabled>
             {{ $t('cancelLink.in_progress') }}
           </button>
           <!-- 第三方平台的单：只给时间与项目，并提示回平台取消 -->
-          <div v-else-if="item.thirdParty && !item.canceled" class="cancel-item-hint q-mt-sm">
+          <div v-else-if="item.thirdParty && !item.canceled" class="cancel-item-hint mt-sm">
             {{ $t('cancelLink.third_party') }}
           </div>
           <!-- 能取消：点了先弹确认框 -->
-          <div v-if="item.canceled && item.refundAmount != null" class="q-mt-sm">
+          <div v-if="item.canceled && item.refundAmount != null" class="mt-sm">
             {{ $t('booking.prepaid.return_amount', {refund: money(item.refundAmount), fee: money(item.retainedAmount)}) }}
             {{ $t('booking.prepaid.' + item.paymentStatus) }}
           </div>
-          <button v-if="item.cancellable" class="cancel-ghost-btn q-mt-md" :disabled="submitting"
+          <button v-if="item.cancellable" class="cancel-ghost-btn mt-md" :disabled="submitting"
                   @click="askCancel(item)">
             {{ $t('cancelLink.cancel_btn') }}
           </button>
           <!-- 有效但不能在这里取消（兜底，正常走不到）：请顾客打这张单所属门店的电话 -->
-          <div v-else-if="!item.canceled && !item.inProgress && !item.thirdParty" class="cancel-item-hint q-mt-sm">
+          <div v-else-if="!item.canceled && !item.inProgress && !item.thirdParty" class="cancel-item-hint mt-sm">
             {{ $t('cancelLink.call_hint') }}
             <a v-if="item.storePhone" class="cancel-link" :href="'tel:' + item.storePhone">{{ item.storePhone }}</a>
           </div>
@@ -138,32 +137,32 @@
     </div>
 
     <!-- 取消确认框：带上门店名与地址——列表里可能有不止一家门店的单，而几家门店的对外名称可以相同，靠地址区分 -->
-    <q-dialog v-model="confirmVisible" :persistent="submitting">
+    <SpaDialog v-model="confirmVisible" :aria-label="$t('cancelLink.confirm_title')" :persistent="submitting">
       <div class="cancel-dialog column">
         <div class="cancel-h5">{{ $t('cancelLink.confirm_title') }}</div>
-        <div v-if="pending" class="cancel-notes q-px-md q-py-sm q-mt-md">
+        <div v-if="pending" class="cancel-notes px-md py-sm mt-md">
           <div class="cancel-item-time">{{ formatDateTime(pending.bookTimeStr) }}</div>
-          <div v-if="pending.projects" class="q-mt-xs">{{ pending.projects }}</div>
-          <div v-if="pending.storeName" class="cancel-store-name q-mt-xs">{{ pending.storeName }}</div>
+          <div v-if="pending.projects" class="mt-xs">{{ pending.projects }}</div>
+          <div v-if="pending.storeName" class="cancel-store-name mt-xs">{{ pending.storeName }}</div>
           <div v-if="pending.storeAddress">{{ pending.storeAddress }}</div>
         </div>
-        <div v-if="pending && pending.refundAmount != null" class="q-mt-md">
+        <div v-if="pending && pending.refundAmount != null" class="mt-md">
           <div>{{ $t('booking.prepaid.return_amount', {refund: money(pending.refundAmount), fee: money(pending.retainedAmount)}) }}</div>
           <div>{{ $t('booking.prepaid.deadline', {time: pending.freeUntil}) }}</div>
         </div>
-        <div class="cancel-muted q-mt-md">{{ $t('cancelLink.confirm_desc') }}</div>
-        <button class="cancel-submit-btn q-mt-lg" :disabled="submitting" @click="doCancel">
-          <q-spinner v-if="submitting" size="1.1rem" class="q-mr-sm"/>
+        <div class="cancel-muted mt-md">{{ $t('cancelLink.confirm_desc') }}</div>
+        <button class="cancel-submit-btn mt-lg" :disabled="submitting" @click="doCancel">
+          <span v-if="submitting" class="spinner mr-sm" style="font-size: 1.1rem" role="status" :aria-label="$t('loading')"/>
           {{ $t('cancelLink.confirm_btn') }}
         </button>
-        <button class="cancel-ghost-btn q-mt-sm" :disabled="submitting" @click="confirmVisible = false">
+        <button autofocus class="cancel-ghost-btn mt-sm" :disabled="submitting" @click="confirmVisible = false">
           {{ $t('cancelLink.keep_btn') }}
         </button>
       </div>
-    </q-dialog>
+    </SpaDialog>
 
-    <q-space/>
-    <div class="cancel-copy full-width q-py-md text-center">
+    <div class="spacer"/>
+    <div class="cancel-copy full-width py-md text-center">
       © {{ curYear }} {{ $t('main_login_title') }}
     </div>
   </div>
@@ -171,9 +170,11 @@
 
 
 <script setup>
+import SpaIcon from '@/ui/components/SpaIcon.vue'
+import SpaDialog from '@/ui/components/SpaDialog.vue'
+import LanguageMenu from '@/ui/components/LanguageMenu.vue'
 import {computed, onBeforeUnmount, onMounted, ref} from "vue";
 import {useI18n} from "vue-i18n";
-import {switchLanguage} from "@/utils/global-tools.js";
 import {portalBookingCancelByLink, portalBookingCancelLinkInfo} from "@/api/portal-booking.js";
 import {formatDateTime} from "@/utils/time-format.js";
 import {notifyTopPositive} from "@/utils/notification-tools";
@@ -472,7 +473,6 @@ $cancel-red: #cc2e2d;
 }
 
 // 一行「标签 + 值」：标签不换行不收缩，值靠右、放不下就在自己那一侧换行
-// （不用 Quasar 的 col-8：它带 flex: 0 0 auto，长内容（如一串项目名）不会收缩换行，会把整行撑出卡片）
 .cancel-item-row {
   display: flex;
   justify-content: space-between;

@@ -1,11 +1,11 @@
 <template>
   <div class="bottom-footer-base-simple row items-center justify-center">
 
-    <div class="q-mx-md text-center">
+    <div class="mx-md text-center">
       &copy; 2007-{{ curYear }}&nbsp;&nbsp;&nbsp;{{$t('main_company')}}
     </div>
 
-<!--    <div class="q-mx-md">-->
+<!--    <div class="mx-md">-->
 <!--      {{$t('main_footer_dev_mail')}}:&nbsp;&nbsp;&nbsp;astercass@qq.com-->
 <!--    </div>-->
 
@@ -15,18 +15,7 @@
 
 <script setup>
 
-import {onMounted, ref} from "vue";
-import {date} from "quasar";
-
-const curYear = ref("2020")
-
-
-onMounted(() => {
-  const timeStamp = new Date()
-  curYear.value = date.formatDate(timeStamp, 'YYYY')
-})
-
-
+const curYear = new Date().getFullYear()
 </script>
 
 <style scoped lang="scss">

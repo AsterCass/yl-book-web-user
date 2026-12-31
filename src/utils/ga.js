@@ -1,8 +1,7 @@
 import {isAdOptedOut} from "@/utils/pixel.js";
-import {currentStoreParam} from "@/utils/landing-params.js";
 
-// Google Analytics 4（2026-11-11）。gtag.js 由 index.html 的 <head> 加载：只在正式环境（.env.production 的 VITE_GA_ID），
-// 已选择退出（GPC / 「Do Not Sell」开关）的访客整段不加载。这里只负责发事件与当场停用，不负责加载。
+
+// 首次进入门店时由 initAnalytics 加载。未配置 GA 或已通过 GPC / Do Not Sell 退出时不加载。
 const GA_ID = import.meta.env.VITE_GA_ID
 
 // Google Ads「网站预约」转化（2026-11-19）：send_to = 账号 ID/转化标签（.env.production 两项拼起来），任一项没配就是空串 = 不报
@@ -37,12 +36,27 @@ export function adsBookConversion(value, transactionId) {
     window.gtag('event', 'conversion', {send_to: ADS_BOOK_SEND_TO, value, currency: 'USD', transaction_id: transactionId})
 }
 
-/**
- * 当前门店参数：网址里的 ?store=，没有就取 index.html 记在 sessionStorage 的那个（页面内跳转后网址里没了参数）。
- * 口径与 index.html 里 gtag('set', {store}) 的完全一致；没有返回空串
- */
+// 仅在门店链接首次落地时初始化，保留原始门店归因。店内切换不会覆盖它。
+let landingStore = ''
 export function gaStore() {
-    return currentStoreParam()
+    return landingStore
+}
+
+export function initAnalytics(store) {
+    landingStore = store || ''
+    if (!store || !/^G-[A-Z0-9]+$/.test(GA_ID) || isAdOptedOut()) return
+    const tag = document.createElement('script')
+    tag.async = true
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID
+    document.head.appendChild(tag)
+    window.dataLayer = window.dataLayer || []
+    window.gtag = function () { window.dataLayer.push(arguments) }
+    window.gtag('consent', 'default', {ad_personalization: 'denied'})
+    window.gtag('js', new Date())
+    window.gtag('set', {store})
+    window.gtag('config', GA_ID, {cookie_expires: 60 * 60 * 24 * 365})
+    const adsId = import.meta.env.VITE_GADS_ID
+    if (/^AW-[0-9]+$/.test(adsId)) window.gtag('config', adsId)
 }
 
 /** 当场停用 GA（GA 官方开关 window['ga-disable-<ID>']）：「Do Not Sell」打开退出时调用，页面随后刷新就不再加载 */

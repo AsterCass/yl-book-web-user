@@ -13,8 +13,7 @@
           <p>
             {{ $t('error.401.message') }}
           </p>
-          <q-btn class="q-mt-lg error-page-btn"
-                 outline push :label="$t('main_login')" @click="backToLogin(thisRouter)"/>
+          <button class="mt-lg error-page-btn" @click="backToHome(thisRouter)">{{ $t('back_home') }}</button>
         </div>
       </div>
     </div>
@@ -24,7 +23,7 @@
 </template>
 
 <script setup>
-import {backToLogin} from "@/router/index.js"
+import {backToHome} from "@/router/index.js"
 import {useRouter} from "vue-router";
 
 const thisRouter = useRouter()

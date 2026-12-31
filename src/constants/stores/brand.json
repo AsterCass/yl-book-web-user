@@ -1,0 +1,138 @@
+{
+  "id": "brand",
+  "name": {
+    "zh": "郑远元 · 中式养生",
+    "en": "Traditional Chinese wellness",
+    "es": "Bienestar tradicional chino"
+  },
+  "logo": "/favicon.svg",
+  "heroImage": "/img/promo/spa-ritual.webp",
+  "heroTitle": {
+    "zh": "郑远元足浴",
+    "en": "ZYY Foot Spa",
+    "es": "ZYY Foot Spa"
+  },
+  "footerBrand": {
+    "zh": "郑远元足浴",
+    "en": "Zhengyuanyuan Foot Spa",
+    "es": "Zhengyuanyuan Foot Spa"
+  },
+  "headline": {
+    "zh": "从脚下开始，",
+    "en": "Relax from",
+    "es": "Relájate de"
+  },
+  "highlight": {
+    "zh": "放松一整天。",
+    "en": "head to toe.",
+    "es": "pies a cabeza."
+  },
+  "intro": {
+    "zh": "泡一回暖暖的草本足浴，或做一次全身按摩。选家附近的门店，给自己留点放松的时间。",
+    "en": "From a warm herbal foot soak to a full-body massage, find your moment of calm at ZYY.",
+    "es": "Disfruta de un baño de pies con hierbas o de un masaje de cuerpo completo. Regálate una pausa en ZYY."
+  },
+  "membershipNote": {
+    "zh": "VIP 会员计划详情，欢迎咨询门店前台。",
+    "en": "Ask our front desk about our VIP Membership program.",
+    "es": "Pregunta en recepción por nuestro programa de membresía VIP."
+  },
+  "about": {
+    "title": {
+      "zh": "走进郑远元",
+      "en": "The ZYY experience",
+      "es": "La experiencia ZYY"
+    },
+    "subtitle": null,
+    "image": "/img/promo/promo-hero.webp",
+    "paragraphs": [
+      {
+        "zh": "一盆热水，一间安静的屋子，留一段时间给自己。郑远元把中式养生手艺带到纽约和圣何塞。今天哪里特别累，喜欢轻柔还是有力的手法，来店时都可以告诉我们。",
+        "en": "A warm foot soak, a quiet room and time to slow down. Our Zhengyuanyuan spas bring traditional Chinese foot care and massage to New York and San Jose. Tell us where you feel tight or how much pressure you like, and we’ll help you settle in.",
+        "es": "Un baño de pies caliente, una sala tranquila y tiempo para relajarte. En los spas Zhengyuanyuan de Nueva York y San José practicamos el masaje y el cuidado de los pies de la tradición china. Cuéntanos dónde sientes tensión y qué presión prefieres para que podamos adaptar el masaje a ti."
+      },
+      {
+        "zh": "郑远元修脚·足浴（Zhengyuanyuan Foot Spa）荣幸地将中国最受信赖的养生品牌之一带到美国。品牌凭借疗愈手法、地道技艺与现代化的专业服务在中国赢得全国性声誉，我们的各家门店正把这份技艺带到您身边。",
+        "en": "Zhengyuanyuan Foot Spa is proud to bring one of China's most trusted wellness brands to the United States. Our stores carry on the craft of a massage and traditional wellness company that has earned nationwide recognition in China for its healing touch, authentic practices, and modern professionalism.",
+        "es": "Zhengyuanyuan Foot Spa trae a Estados Unidos una de las marcas de bienestar más reconocidas de China. Nuestras sucursales mantienen viva una tradición de masajes y cuidados que combina técnicas auténticas y profesionalismo."
+      },
+      {
+        "zh": "我们专注于传统中式按摩、针灸，以及融合按摩与东方医学精髓的特色中医理疗。无论是焕活身心的足底反射按摩、舒缓放松的草本足浴，还是拔罐、刮痧等调理项目，您都能体验到用于恢复元气、促进循环、调和全身平衡的传统技法。",
+        "en": "We specialize in traditional Chinese massage, acupuncture, and unique TCM-inspired therapies that blend the best of massage with Eastern medicine. Whether you're coming in for a rejuvenating foot reflexology session, a relaxing herbal foot bath, or a therapeutic cupping or scraping treatment, you'll experience time-honored techniques used to restore energy, improve circulation, and support full-body balance.",
+        "es": "Nos especializamos en masajes tradicionales chinos, acupuntura y terapias inspiradas en la medicina tradicional china. Desde la reflexología y los baños de pies con hierbas hasta las ventosas y el gua sha, aplicamos técnicas ancestrales para recuperar energía, estimular la circulación y favorecer el equilibrio corporal."
+      },
+      {
+        "zh": "我们的招牌服务还包括中式药浴修脚：由技艺娴熟的技师使用特制草本泡剂与修脚工具，帮助排毒并呵护足部健康。这些服务基于传统中医（TCM）理念，在中国长久以来备受推崇。",
+        "en": "Our signature offerings also include Chinese medicinal \"pedicures\", where skilled practitioners use specially prepared herbal soaks and tools to promote detoxification and foot health. These services are based on Traditional Chinese Medicine (TCM) principles and have long been cherished in China for their wellness benefits.",
+        "es": "Entre nuestras especialidades está la pedicura tradicional china. Nuestros profesionales utilizan baños de hierbas y herramientas específicas para cuidar tus pies. Estas prácticas se basan en la medicina tradicional china y se valoran desde hace mucho tiempo en China."
+      }
+    ]
+  },
+  "gallery": [],
+  "testimonials": [
+    {
+      "id": "t1",
+      "text": {
+        "zh": "真正出色的按摩店。环境干净、令人放松，他们还会认真处理你的特定不适与痛点。是我在纽约最喜欢的按摩！",
+        "es": "Un lugar excepcional para un masaje. Muy limpio y relajante. Se concentran en las zonas que te molestan. ¡Mi masaje favorito de Nueva York!",
+        "en": "Truly an EXCEPTIONAL massage place. So clean, so relaxing and they do a great job addressing specific concerns/pain points. Favorite massage in NYC!"
+      },
+      "author": "Helena M.",
+      "stars": 5
+    },
+    {
+      "id": "t2",
+      "text": {
+        "zh": "在干净的水疗店里享受超放松的按摩，价格也很棒！他们还提供热敷眼罩，我很快就睡着了。",
+        "es": "Un masaje muy relajante en un spa limpio y a muy buen precio. Me dieron un antifaz caliente y me dormí enseguida.",
+        "en": "Super relaxing massage in a clean massage spa at great prices! They even give you a warm eye mask, I promptly fell asleep."
+      },
+      "author": "Tiffany T.",
+      "stars": 5
+    },
+    {
+      "id": "t3",
+      "text": {
+        "zh": "终于！不用再特意跑远，也能以唐人街的价格享受一流按摩。我父母在中国常去人气很高的郑远元连锁，特意推荐我来体验他们的新门店。",
+        "es": "¡Por fin un masaje excelente a precios de Chinatown! Mis padres suelen ir a Zhengyuanyuan en China y me recomendaron probar esta nueva sucursal.",
+        "en": "Finally! A great massage at Chinatown prices. My parents frequent the popular Zhengyuanyuan chain in China and recommended that I check out their new location."
+      },
+      "author": "Ann Li.",
+      "stars": 5
+    },
+    {
+      "id": "t4",
+      "text": {
+        "zh": "开业约一个月后我把这里推荐给了另一半，此后她每周都来……据她说全身按摩非常放松。很棒的地方，超级满意！",
+        "es": "Le recomendé este lugar a mi pareja un mes después de que abriera y desde entonces va todas las semanas. Dice que el masaje de cuerpo completo es muy relajante. ¡Nos encanta!",
+        "en": "I put my significant other on to this place about a month after they opened and she has been going every week ever since…her massages are full body and relaxing according to her. Great place super satisfied!"
+      },
+      "author": "Patrick P.",
+      "stars": 5
+    },
+    {
+      "id": "t5",
+      "text": {
+        "zh": "Lulu 的手法太棒了！她非常亲切、专业，很清楚该怎么处理我不舒服的部位。做完整个人彻底放松、神清气爽，下次一定还约她！",
+        "es": "¡Lulu hizo un trabajo increíble! Fue muy amable y profesional. Sabía exactamente cómo tratar mis molestias. Salí con una sensación de relajación y energía renovada. ¡Volveré a reservar con ella!",
+        "en": "Lulu did an incredible job! She was very kind, professional, and knew exactly how to work on my problem areas. I left feeling completely relaxed and refreshed. I'll definitely be booking with her again!"
+      },
+      "author": "Sijin W.",
+      "stars": 5
+    },
+    {
+      "id": "t6",
+      "text": {
+        "zh": "今天第一次来，Eva 给我做的按摩力道十足。我约的是颈部 / 头皮 / 上半身按摩，体验非常好。员工很友善，环境干净又温馨。",
+        "es": "Hoy vine por primera vez. Eva me dio un masaje intenso en el cuello, el cuero cabelludo y la parte superior del cuerpo. ¡Me encantó! El personal es amable y el ambiente es limpio y acogedor.",
+        "en": "Came here for the first time today and got a really strong massage from Eva. I signed up for the neck / scalp / upper body massage and loved the experience. Friendly staff and clean and welcoming environment too."
+      },
+      "author": "Maitreyee",
+      "stars": 5
+    }
+  ],
+  "catalogStoreIds": [
+    "manhattan",
+    "brooklyn"
+  ]
+}

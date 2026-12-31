@@ -5,97 +5,97 @@
   <div class="survey-page column items-center">
 
     <!-- 顶部：语言切换（同首页仅语言，页面固定亮色无需主题切换） -->
-    <div class="survey-topbar full-width row items-center q-px-md">
-      <q-btn no-caps unelevated flat class="q-mx-xs" @click="switchLanguage()">
-        <q-icon name="fa-solid fa-language" size="1.6rem"/>
-      </q-btn>
+    <div class="survey-topbar full-width row items-center px-md">
+      <LanguageMenu/>
     </div>
 
     <!-- 品牌头（同首页 Hero 的图标 + 品牌名，白底紧凑版） -->
-    <div class="column items-center q-px-md text-center">
+    <div class="column items-center px-md text-center">
       <img src="/favicon.svg" alt="" class="survey-brand-icon"/>
       <div class="row items-center justify-center no-wrap">
         <h4 class="survey-brand-title">{{ $t('main_login_title') }}</h4>
       </div>
-      <div class="survey-subtitle q-mt-md">{{ $t('survey.title') }}</div>
+      <div class="survey-subtitle mt-md">{{ $t('survey.title') }}</div>
     </div>
 
-    <div class="survey-card column q-my-lg">
+    <div class="survey-card column my-lg">
 
-      <div v-if="pageState === 'loading'" class="row justify-center q-py-xl">
-        <q-spinner-pie size="50px" class="survey-accent"/>
+      <div v-if="pageState === 'loading'" class="row justify-center py-xl">
+        <span class="spinner survey-accent" style="font-size: 50px" role="status" :aria-label="$t('loading')"/>
       </div>
 
       <!-- 链接无效/已过期/已提交 -->
-      <div v-else-if="pageState === 'invalid'" class="column items-center q-py-xl">
-        <q-icon name="fa-regular fa-circle-xmark" size="3rem" class="survey-muted"/>
-        <div class="survey-h5 q-mt-md">{{ $t('survey.invalid') }}</div>
-        <div class="survey-muted q-mt-sm text-center">{{ $t('survey.invalid_desc') }}</div>
+      <div v-else-if="pageState === 'invalid'" class="column items-center py-xl">
+        <SpaIcon name="error" size="3rem" class="survey-muted"/>
+        <div class="survey-h5 mt-md">{{ $t('survey.invalid') }}</div>
+        <div class="survey-muted mt-sm text-center">{{ $t('survey.invalid_desc') }}</div>
       </div>
 
       <!-- 提交成功 -->
-      <div v-else-if="pageState === 'submitted'" class="column items-center q-py-xl">
-        <q-icon name="fa-regular fa-circle-check" size="3rem" class="survey-accent"/>
-        <div class="survey-h5 q-mt-md">{{ $t('survey.submitted') }}</div>
-        <div class="survey-muted q-mt-sm text-center">{{ $t('survey.submitted_desc') }}</div>
+      <div v-else-if="pageState === 'submitted'" class="column items-center py-xl">
+        <SpaIcon name="check_circle" size="3rem" class="survey-accent"/>
+        <div class="survey-h5 mt-md">{{ $t('survey.submitted') }}</div>
+        <div class="survey-muted mt-sm text-center">{{ $t('survey.submitted_desc') }}</div>
       </div>
 
       <!-- 评价表单 -->
       <div v-else class="column">
-        <div class="survey-muted q-mb-md text-center">{{ $t('survey.intro') }}</div>
+        <div class="survey-muted mb-md text-center">{{ $t('survey.intro') }}</div>
 
         <!-- 本次到店信息（仅对外名称，未设置的字段整行隐藏）：首页 notes 卡片同款浅红底。
              勾选匿名后整卡隐去（门店/时间/项目一并收起）——匿名的直观反馈：页面上不再显示你这一单是哪一单 -->
-          <div v-if="showBookingInfo" class="survey-notes q-px-md q-py-sm q-mb-md">
-            <div v-if="info.storeName" class="row items-start q-my-xs">
-              <q-icon name="fa-solid fa-location-dot" size=".9rem" class="q-mr-sm q-mt-xs survey-accent"/>
+          <div v-if="showBookingInfo" class="survey-notes px-md py-sm mb-md">
+            <div v-if="info.storeName" class="row items-start my-xs">
+              <SpaIcon name="location_on" size=".9rem" class="mr-sm mt-xs survey-accent"/>
               <div class="col">{{ info.storeName }}</div>
             </div>
-            <div v-if="info.bookingTime" class="row items-start q-my-xs">
-              <q-icon name="fa-regular fa-clock" size=".9rem" class="q-mr-sm q-mt-xs survey-accent"/>
+            <div v-if="info.bookingTime" class="row items-start my-xs">
+              <SpaIcon name="schedule" size=".9rem" class="mr-sm mt-xs survey-accent"/>
               <div class="col">{{ formatDateTime(info.bookingTime) }}</div>
             </div>
-            <div v-if="info.skillNames && info.skillNames.length" class="row items-start q-my-xs">
-              <q-icon name="fa-solid fa-spa" size=".9rem" class="q-mr-sm q-mt-xs survey-accent"/>
+            <div v-if="info.skillNames && info.skillNames.length" class="row items-start my-xs">
+              <SpaIcon name="spa" size=".9rem" class="mr-sm mt-xs survey-accent"/>
               <div class="col">{{ info.skillNames.join(', ') }}</div>
             </div>
           </div>
 
         <!-- 评星（主色红星） -->
-        <div class="row items-center justify-center q-mb-md survey-rating">
-          <q-rating v-model="score" :max="5" size="2.6rem" color="red-8"
-                    icon="star_border" icon-selected="star"/>
+        <div class="row items-center justify-center mb-md survey-rating">
+          <div class="survey-stars" role="radiogroup" :aria-label="$t('survey.rating')">
+            <label v-for="n in 5" :key="n">
+              <input v-model="score" type="radio" name="rating" :value="n" :aria-label="n + ' / 5'"/>
+              <SpaIcon name="star" size="2.4rem" :class="{'survey-accent': score >= n}"/>
+            </label>
+          </div>
         </div>
 
         <div class="component-long-text-input-simple-sur">
-          <q-input ref="caskLongTextInputRef" :maxlength="CONTENT_MAX" counter
-                   v-model="content" type="textarea"
-                   :placeholder="$t('survey.content_placeholder')" borderless/>
+          <textarea v-model="content" rows="4" :maxlength="CONTENT_MAX" :aria-label="$t('survey.content_placeholder')"
+                    :placeholder="$t('survey.content_placeholder')"/>
+          <div class="text-right survey-muted">{{ content.length }} / {{ CONTENT_MAX }}</div>
         </div>
 
 
         <!-- 匿名选择与对应说明：实名=运营可立即看到并可能联系；匿名=1-3 天随机延迟展示、不可被追踪 -->
-        <div class="row items-center q-mt-md" style="font-size: .95rem;">
-          <q-checkbox v-model="anonymous" :val="true" class="component-ratio-base q-mr-sm" dense
-                      checked-icon="task_alt" unchecked-icon="panorama_fish_eye"/>
-          <div style="cursor: pointer" @click="anonymous = !anonymous">{{ $t('survey.anonymous') }}</div>
+        <div class="row items-center mt-md" style="font-size: .95rem;">
+          <label class="choice"><input type="checkbox" v-model="anonymous"/>{{ $t('survey.anonymous') }}</label>
         </div>
-        <div class="survey-muted q-mt-xs" style="font-size: .85rem; line-height: 1.6">
+        <div class="survey-muted mt-xs" style="font-size: .85rem; line-height: 1.6">
           {{ anonymous ? $t('survey.anonymous_on_note') : $t('survey.anonymous_off_note') }}
         </div>
 
         <!-- 提交按钮：首页预约按钮同款（红底白字白描边） -->
-        <button class="survey-submit-btn q-mt-lg" :disabled="submitting" @click="doSubmit">
-          <q-spinner v-if="submitting" size="1.1rem" class="q-mr-sm"/>
+        <button class="survey-submit-btn mt-lg" :disabled="submitting" @click="doSubmit">
+          <span v-if="submitting" class="spinner mr-sm" style="font-size: 1.1rem" role="status" :aria-label="$t('loading')"/>
           {{ $t('survey.submit') }}
         </button>
       </div>
 
     </div>
 
-    <q-space/>
+    <div class="spacer"/>
 
-    <div class="survey-copy full-width q-py-md text-center">
+    <div class="survey-copy full-width py-md text-center">
       © {{ curYear }} {{ $t('main_login_title') }}
     </div>
 
@@ -105,9 +105,10 @@
 
 
 <script setup>
+import SpaIcon from '@/ui/components/SpaIcon.vue'
+import LanguageMenu from '@/ui/components/LanguageMenu.vue'
 
 import {computed, onMounted, ref} from "vue";
-import {switchLanguage} from "@/utils/global-tools.js";
 import {notifyTopWarning} from "@/utils/notification-tools.js";
 import {i18n} from "@/i18n/index.js";
 import {portalSurveyInfo, portalSurveySubmit} from "@/api/portal-survey.js";
@@ -205,7 +206,8 @@ function doSubmit() {
   }
 
   textarea {
-    resize: none !important;
+    width: 100%;
+    resize: vertical;
     font-size: .85rem;
     color: rgb(var(--text-color));
     letter-spacing: 0.023rem;
@@ -294,9 +296,13 @@ $survey-red: #cc2e2d;
   color: $survey-red;
 }
 
-// 输入框仅微调圆角，配色用 Quasar 默认（页面固定亮色）
-.survey-input :deep(.q-field__control) {
-  border-radius: .6rem;
+.survey-stars {
+  display: flex;
+  color: #ded4d3;
+  gap: 4px;
+  label { position: relative; padding: 3px; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  label:focus-within { outline: 2px solid #cc2e2d; border-radius: 8px; }
 }
 
 // 提交按钮：首页预约按钮同款（红底白字白描边、悬停上浮）

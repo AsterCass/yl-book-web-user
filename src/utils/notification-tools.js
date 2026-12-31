@@ -1,116 +1,23 @@
-import {Notify} from "quasar";
-import lottie from 'lottie-web';
-import {delay} from "@/utils/base-tools";
-import {useGlobalStateStore} from "@/utils/global-state";
-import {i18n} from "@/i18n";
+import {ref} from 'vue'
+import {useGlobalStateStore} from '@/utils/global-state'
+import {i18n} from '@/i18n'
 
 const t = i18n.global.t
-let notificationAnimationMap = new Map();
+export const notifications = ref([])
+let nextId = 0
 
-function loadLottieAnimation(elementId, path) {
-    delay(300).then(() => {
-        const thisAnimation = notificationAnimationMap.get(elementId);
-        if (thisAnimation) {
-            thisAnimation.stop();
-            thisAnimation.play()
-        } else {
-            let newAnimation = lottie.loadAnimation({
-                name: elementId,
-                container: document.getElementById(elementId),
-                renderer: 'svg',
-                loop: false,
-                autoplay: true,
-                path: path,
-            });
-            newAnimation.setSpeed(0.8)
-            notificationAnimationMap.set(elementId, newAnimation);
-        }
-    })
+function showMessage(type, message, time = 3000) {
+    const id = ++nextId
+    notifications.value.push({id, type, message})
+    setTimeout(() => {
+        notifications.value = notifications.value.filter(item => item.id !== id)
+    }, time)
 }
 
-function removeAnimation(elementId) {
-    delay(500).then(() => {
-        notificationAnimationMap.delete(elementId)
-        lottie.destroy(elementId)
-    })
-}
-
-
-export function notifyTopNegative(msg, time = 3000) {
-    const notificationId = "notification-pre-animation" + Math.floor(Math.random() * 10000)
-    Notify.create({
-        message: `<div class="row justify-center items-center">
-                    <div id="${notificationId}" class="col" style="width: 30px; height: 30px;"></div> 
-                    <div class="q-ml-sm q-mr-xs"> ${msg} </div>
-                  </div>`,
-        position: 'top',
-        type: 'negative',
-        icon: "",
-        timeout: time,
-        html: true,
-        onDismiss: () => {
-            removeAnimation(notificationId)
-        },
-    })
-    loadLottieAnimation(notificationId, "/animation/error.json")
-}
-
-export function notifyTopInfo(msg, time = 3000) {
-    const notificationId = "notification-pre-animation" + Math.floor(Math.random() * 10000)
-    Notify.create({
-        message: `<div class="row justify-center items-center">
-                    <div id="${notificationId}" class="col" style="width: 30px; height: 30px;"></div> 
-                    <div class="q-ml-sm q-mr-xs"> ${msg} </div>
-                  </div>`,
-        position: 'top',
-        type: 'info',
-        icon: "",
-        timeout: time,
-        html: true,
-        onDismiss: () => {
-            removeAnimation(notificationId)
-        },
-    })
-    loadLottieAnimation(notificationId, "/animation/info.json")
-}
-
-export function notifyTopPositive(msg, time = 3000) {
-    const notificationId = "notification-pre-animation" + Math.floor(Math.random() * 10000)
-    Notify.create({
-        message: `<div class="row justify-center items-center">
-                    <div id="${notificationId}" class="col" style="width: 30px; height: 30px;"></div> 
-                    <div class="q-ml-sm q-mr-xs"> ${msg} </div>
-                  </div>`,
-        position: 'top',
-        type: 'positive',
-        icon: "",
-        timeout: time,
-        html: true,
-        onDismiss: () => {
-            removeAnimation(notificationId)
-        },
-    })
-    loadLottieAnimation(notificationId, "/animation/right.json")
-}
-
-export function notifyTopWarning(msg, time = 3000) {
-    const notificationId = "notification-pre-animation" + Math.floor(Math.random() * 10000)
-    Notify.create({
-        message: `<div class="row justify-center items-center">
-                    <div id="${notificationId}" class="col" style="width: 30px; height: 30px;"></div> 
-                    <div class="q-ml-sm q-mr-xs"> ${msg} </div>
-                  </div>`,
-        position: 'top',
-        type: 'warning',
-        icon: "",
-        timeout: time,
-        html: true,
-        onDismiss: () => {
-            removeAnimation(notificationId)
-        },
-    })
-    loadLottieAnimation(notificationId, "/animation/warning.json")
-}
+export const notifyTopNegative = (msg, time) => showMessage('negative', msg, time)
+export const notifyTopInfo = (msg, time) => showMessage('info', msg, time)
+export const notifyTopPositive = (msg, time) => showMessage('positive', msg, time)
+export const notifyTopWarning = (msg, time) => showMessage('warning', msg, time)
 
 export function browserNotificationCheck() {
     const globalState = useGlobalStateStore();

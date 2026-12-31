@@ -1,7 +1,6 @@
 {
   "cask_time_hour": "Hour",
   "cask_time_minute": "Minute",
-
   "in_develop": "This feature is under development. Stay tuned",
   "in_develop_simple": "Coming Soon",
   "error_request": "The system is busy. Please try again later",
@@ -9,18 +8,21 @@
   "no_login": "Unauthenticated users cannot perform this action. Please log in first",
   "file_no_limit": "The upload limit has been reached. Please come back tomorrow😭",
   "back_home": "Back to Home",
-
   "error": {
-    "401": {"title": "Error 401", "subtitle": "User not logged in", "message": "You are not logged in. Please sign in."},
-    "403": {"title": "Error 403", "subtitle": "User authentication failed", "message": "You are not authorized to view this page. Please return to the homepage."},
-    "404": {"title": "Error 404", "subtitle": "Page not found", "message": "The page address is incorrect. Please return to the homepage."}
+    "401": {
+      "title": "Error 401",
+      "subtitle": "User not logged in",
+      "message": "You are not logged in. Please sign in."
+    },
+    "403": {
+      "title": "Error 403",
+      "subtitle": "User authentication failed",
+      "message": "You are not authorized to view this page. Please return to the homepage."
+    }
   },
-
   "main_company": "BOH TECHNOLOGY CONSULTING & TRADING INC",
   "main_footer_dev_mail": "Developer Email",
-
   "main_header_back_pre": "Up One Level",
-
   "main_login": "Sign in",
   "main_logout": "Sign out",
   "main_login_title": "Zhengyuanyuan Foot Spa",
@@ -37,7 +39,6 @@
   "main_register_show_passwd": "Show Password",
   "main_register_hide_passwd": "Hide Password",
   "main_setting_save_login_data": "Save login-related information",
-
   "login": {
     "welcome": "Sign in to book your appointment",
     "register_title": "Create account",
@@ -64,7 +65,6 @@
     "reset_success": "Password reset successfully",
     "back_to_login": "Back to sign in"
   },
-
   "policy": {
     "agree_pre": "I have read and agree to the ",
     "terms": "Terms of Service",
@@ -76,54 +76,37 @@
     "storage_note_pre": "This site uses browser storage to keep you signed in. See our ",
     "storage_note_post": "."
   },
-
   "home": {
-    "hero_tagline": "Online Booking Platform",
-    "what": "This is the official online booking platform of Zhengyuanyuan Foot Spa — one of China's most trusted wellness brands. Find each store's address and contact below; more locations are on the way.",
-    "who": "Built for customers who want to enjoy traditional Chinese foot care, full-body massage and acupuncture in store.",
-    "cta_book": "Book Now",
-    "feature": {
-      "f1_title": "Browse stores & services",
-      "f1_desc": "See bookable stores, service items, durations and prices at a glance.",
-      "f2_title": "Book online",
-      "f2_desc": "Pick a store, services, preferred therapist and visit time — done in a few steps.",
-      "f3_title": "Manage your bookings",
-      "f3_desc": "Check your booking history and status anytime, and cancel online when plans change."
-    },
-    "services_title": "Services",
-    "services_note": "Services vary by location. Check prices and durations for your chosen location when booking.",
-    "info_title": "Our Stores",
-    "info": {
-      "address_label": "Address: ",
-      "phone_label": "Phone: ",
-      "hours_label": "Hours: ",
-      "insurance_label": "Insurance accepted: "
-    }
+    "services_note": "Services vary by location. Check prices and durations for your chosen location when booking."
   },
-
   "promo": {
-    "hero_title": "ZYY Foot Spa",
+    "nav": {
+      "services": "Treatments",
+      "locations": "Locations",
+      "reviews": "Reviews",
+      "about": "About us",
+      "menu": "Menu"
+    },
+    "location": "Choose a location",
+    "quick_book": "Book now",
+    "browse": "No account needed to browse",
+    "pay_here": "Pay in store",
+    "explore": "Explore our treatments",
+    "all": "View all",
+    "reviews": "Words from our guests",
+    "close": "Close",
+    "more": "Read more",
+    "less": "Show less",
+    "back": "Back to top",
     "tagline": "Traditional Chinese Massage · Acupuncture · Foot Care",
     "about_title": "About Us",
     "gallery_title": "Inside Our Store",
-    "about": {
-      "p1": "Zhengyuanyuan Foot Spa is proud to bring one of China's most trusted wellness brands to the United States. Our stores carry on the craft of a massage and traditional wellness company that has earned nationwide recognition in China for its healing touch, authentic practices, and modern professionalism.",
-      "p2": "We specialize in traditional Chinese massage, acupuncture, and unique TCM-inspired therapies that blend the best of massage with Eastern medicine. Whether you're coming in for a rejuvenating foot reflexology session, a relaxing herbal foot bath, or a therapeutic cupping or scraping treatment, you'll experience time-honored techniques used to restore energy, improve circulation, and support full-body balance.",
-      "p3": "Our signature offerings also include Chinese medicinal \"pedicures\", where skilled practitioners use specially prepared herbal soaks and tools to promote detoxification and foot health. These services are based on Traditional Chinese Medicine (TCM) principles and have long been cherished in China for their wellness benefits."
-    },
-    "locations_title": "Our Locations",
+    "locations_title": "Our locations",
     "services_title": "Services",
-    "notes": {
-      "n3": "Ask our front desk about our VIP Membership program."
-    },
     "cta_title": "Book your moment of relaxation",
-    "booking_title": "Book Your Appointment",
+    "booking_title": "Book your appointment",
     "booking_sub": "Pick a store, a service and a time. Browsing needs no account.",
     "book_btn": "Book Appointment",
-    "vip_offer_pre": "Book Now & Save",
-    "vip_offer_off": "50%!",
-    "in_store_offer_note": "Get 50% off one service on your first booking through this site. Choose a Monday, Tuesday or Thursday appointment and pay in store.",
-    "vip_offer_note": "First website booking on Mon, Tue or Thu via this offer link. Prepay one service for one person. The lower eligible offer applies.",
     "testimonials_title": "Testimonials",
     "testimonials_sub": "What our customers say about us:",
     "footer": {
@@ -131,13 +114,11 @@
       "rights": "All rights reserved."
     }
   },
-
   "timezone": {
     "shanghai": "Shanghai Time",
     "new_york": "New York Time (ET)",
     "california": "Los Angeles Time (PT)"
   },
-
   "survey": {
     "title": "Service Feedback",
     "invalid": "This link is no longer available",
@@ -154,9 +135,9 @@
     "submit": "Submit Feedback",
     "score_required": "Please select a rating of 1-5 stars",
     "submitted": "Thank you for your feedback!",
-    "submitted_desc": "Your feedback has been submitted. This link is no longer available."
+    "submitted_desc": "Your feedback has been submitted. This link is no longer available.",
+    "rating": "Service rating"
   },
-
   "cancelLink": {
     "title": "Your appointments",
     "for_number": "Phone number ending in {tail}",
@@ -193,57 +174,23 @@
     "invalid_desc": "It may have expired, or it has been opened too many times in a short while. Please try again later or contact the store."
   },
   "doNotSell": {
-      "link": "Do Not Sell or Share My Personal Information",
-      "title": "Do Not Sell or Share My Personal Information",
-      "intro": "We do not sell your personal information, and we never send your name, phone number, or email address to any advertising company.",
-      "scope": "We do use the Meta Pixel, Google Analytics and Google Ads conversion tracking to measure whether our ads and other traffic sources lead to bookings. They report page views and booking steps to Meta and Google, together with your IP address and browser details. Some state privacy laws treat that as \"sharing\" for cross-context behavioral advertising, so you can turn it off here; once off, none of them runs on this device.",
-      "toggle_label": "Do not share my information for advertising measurement",
-      "state_in": "Currently on: advertising measurement is active on this device.",
-      "state_out": "Currently off: no advertising code runs on this device.",
-      "device_note": "This choice is saved in this browser on this device. If you use another browser or device, or clear your browsing data, please set it again there.",
-      "gpc_on": "Your browser is sending a Global Privacy Control (GPC) signal, so we have already opted you out on this device. No advertising code is running here, and there is nothing further for you to do.",
-      "email_note": "You may also email legal{'@'}zyyboh.com with the subject line \"Opt Out of Sharing.\" Opting out never affects your ability to book.",
-      "saved_out": "Saved — you are opted out on this device.",
-      "saved_in": "Saved — advertising measurement is on again.",
-      "save_failed": "Could not save your choice in this browser. Please allow site data, or email us instead.",
-      "back_home": "Back to home"
-  },
-  "smsProgram": {
-      "link": "Text Message Program",
-      "title": "Text Message Program",
-      "intro": "This page describes the text messages sent by Zhengyuanyuan, operated by BOH TECHNOLOGY CONSULTING & TRADING INC, and the exact wording customers see when they give consent on our booking form.",
-      "types_title": "What we send",
-      "type_otp": "A one-time passcode, sent only when the customer taps \"Send code\" to verify their number.",
-      "type_booking": "Appointment messages — confirmations, reminders, reschedule and cancellation notices, and one feedback request after each visit (it may link to our review page on Google) — only to customers who opted in as described below; the feedback request only to those who checked the appointment-texts box on our website.",
-      "type_marketing": "Occasional promotional offers and coupons — only to customers who separately opted in.",
-      "optin_title": "How customers opt in",
-      "reviewer_note": "The opt-in form is on this page, below: enter a phone number and you will see the two text-message consent checkboxes, both unchecked by default. No account or login is needed.",
-    "optin_phone": "Customers who book by phone with our AI assistant give a mobile number for the booking. By providing that number they agree to receive text messages about that appointment (confirmation, reminder, reschedule and cancellation notices, each with a link to view the appointment). No promotional texts or feedback requests are sent on that basis, and they can reply STOP at any time.",
-    "optin_kiosk": "Customers who book on the touchscreen kiosk in our stores enter their mobile number on the screen. Right above the on-screen number pad the kiosk shows: \"By entering your number, you agree to receive texts about this booking (confirmation, reminder, reschedule and cancellation notices). Msg & data rates may apply. Reply STOP to opt out.\" The same text is shown again at the bottom of the booking confirmation box, also when the customer entered their number earlier in the visit to look up their bookings; the booking is made, and texts about it are sent, only after the customer taps Confirm there. By providing that number they agree to receive text messages about that appointment (the same notices as above, each with a link to view the appointment). Unless number verification has been switched off for that kiosk, it first texts a one-time code to the number, sent only when the customer taps OK on the number pad; that single message is not a subscription. No promotional texts or feedback requests are sent on that basis, and they can reply STOP at any time.",
-    "optin_steps": "No account, password or login is required at any point. The opt-in form is published on this page (below) and is also part of the booking flow on our homepage. Consent to receive text messages is given through two separate checkboxes, both unchecked by default and both entirely optional — a customer can complete a booking without checking either one. If the appointment-texts box is left unchecked, tapping \"Book now\" shows one short prompt that repeats the same wording and offers two options, \"Agree & book\" or \"Book without texts\"; the booking goes through either way. The exact wording is reproduced below:",
-      "quote_intro": "Shown above the checkboxes:",
-    "quote_terms": "Shown below the checkboxes:",
-    "quote_transactional": "Checkbox 1 — appointment texts, unchecked by default:",
-      "quote_marketing": "Checkbox 2 — promotional texts, unchecked by default:",
-      "optin_note": "A one-time verification code is sent only when the customer taps \"Send code\" on the form; that single message is triggered by the customer's own action and is not a subscription. We do not support opt-in by texting a keyword, and we never buy, rent or import phone number lists.",
-      "terms_title": "Program terms",
-      "freq_label": "Message frequency: ",
-      "freq": "Varies with your booking activity — typically 1-4 messages per appointment, plus occasional offers if you opted in to marketing.",
-      "rates_label": "Cost: ",
-      "rates": "We do not charge for messages. Message and data rates may apply from your carrier.",
-      "stop_label": "To stop: ",
-      "stop": "Reply STOP to any message from us. You may also email legal{'@'}zyyboh.com. Opting out is free.",
-      "help_label": "For help: ",
-      "help": "Reply HELP to any message, email legal{'@'}zyyboh.com, or call the store.",
-      "carrier_label": "Carriers: ",
-      "carrier": "Carriers are not liable for delayed or undelivered messages.",
-      "more_title": "Related policies",
-      "contact": "Questions about this program: legal{'@'}zyyboh.com.",
-      "see_form": "Go to the opt-in form"
+    "link": "Do Not Sell or Share My Personal Information",
+    "title": "Do Not Sell or Share My Personal Information",
+    "intro": "We do not sell your personal information, and we never send your name, phone number, or email address to any advertising company.",
+    "scope": "We do use the Meta Pixel, Google Analytics and Google Ads conversion tracking to measure whether our ads and other traffic sources lead to bookings. They report page views and booking steps to Meta and Google, together with your IP address and browser details. Some state privacy laws treat that as \"sharing\" for cross-context behavioral advertising, so you can turn it off here; once off, none of them runs on this device.",
+    "toggle_label": "Do not share my information for advertising measurement",
+    "state_in": "Currently on: advertising measurement is active on this device.",
+    "state_out": "Currently off: no advertising code runs on this device.",
+    "device_note": "This choice is saved in this browser on this device. If you use another browser or device, or clear your browsing data, please set it again there.",
+    "gpc_on": "Your browser is sending a Global Privacy Control (GPC) signal, so we have already opted you out on this device. No advertising code is running here, and there is nothing further for you to do.",
+    "email_note": "You may also email legal{'@'}zyyboh.com with the subject line \"Opt Out of Sharing.\" Opting out never affects your ability to book.",
+    "saved_out": "Saved — you are opted out on this device.",
+    "saved_in": "Saved — advertising measurement is on again.",
+    "save_failed": "Could not save your choice in this browser. Please allow site data, or email us instead.",
+    "back_home": "Back to home"
   },
   "booking": {
     "create": "Create a new booking",
-    "auto_store_hint": "Nearest to you: {name} ({distance}) — tap another store to change.",
     "no_store": "No bookable store available",
     "no_project": "No service available for this store",
     "no_slot": "Fully booked on this date. Please try another day.",
@@ -257,6 +204,34 @@
     "no_data": "No bookings yet",
     "pick_date_first": "Please pick a date first",
     "minutes": "min",
+    "search": "Search services",
+    "duration": "All durations",
+    "price_sort": {
+      "label": "Sort by price",
+      "price": "Price",
+      "default": "Default order",
+      "asc": "Price: low to high",
+      "desc": "Price: high to low"
+    },
+    "clear": "Clear filters",
+    "no_results": "No services match these filters.",
+    "remove": "Remove {name}",
+    "multiple": "Select one or more",
+    "change_store": "Change",
+    "same_duration": "No extra time",
+    "store_time": "Times shown in {zone}.",
+    "see_times": "See available times",
+    "period": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
+    "first_day": "First available",
+    "full": "Unavailable",
+    "rules": "Booking and cancellation policy",
+    "details": "Appointment",
+    "review_details": "Review & confirm",
+    "slot_error": "We couldn’t load times. Please try selecting your service again.",
     "total_minutes": "Estimated duration: {minutes} min",
     "total_amount": "Estimated total: {amount}",
     "price_note": "Pay the regular price in store or review an eligible prepaid offer at checkout.",
@@ -304,12 +279,6 @@
       "cancel": "Cancel"
     },
     "phone_otp_note": "The verification code is sent only when you tap \"Send code\", and is a single message — no subscription.",
-    "sms_consent_intro": "Text messages are optional. You can complete your booking without checking either box below.",
-    "sms_notify_consent": "Text me about my appointments (confirmations, reminders, reschedule and cancellation notices, and a feedback request after my visit) from Zhengyuanyuan. Consent is not required to book.",
-    "sms_consent_terms": "Messages are sent by Zhengyuanyuan, operated by BOH TECHNOLOGY CONSULTING & TRADING INC. Message frequency varies. Msg & data rates may apply. Reply STOP to unsubscribe, HELP for help. See our ",
-    "sms_disclosure": "By providing your phone number and completing this booking, you agree to receive a one-time verification code and appointment-related text messages (confirmations, reminders, reschedule and cancellation notices) from Zhengyuanyuan, operated by BOH TECHNOLOGY CONSULTING & TRADING INC. Message frequency varies. Msg & data rates may apply. Reply STOP to unsubscribe, HELP for help. See our ",
-    "sms_disclosure_suffix": ".",
-    "marketing_consent": "Text me occasional promotional offers and coupons from Zhengyuanyuan. Consent is not a condition of booking or purchase.",
     "sms_prompt": {
       "title": "Get appointment texts?",
       "content": "If you don't accept appointment texts, you won't receive a text confirming this booking, or the text link to view your booking live.",
@@ -359,15 +328,6 @@
       "unavailable": "No prepaid offer is available for this selection. You can book at the regular price.",
       "return_amount": "Refund to your original payment method: ${refund}. Fee: ${fee}."
     },
-    "offer": {
-      "title": "Half-price offer terms",
-      "days": "Valid only for appointments on Mondays, Tuesdays and Thursdays.",
-      "first": "Only your first booking through this site qualifies.",
-      "in_store_single": "Only one service is 50% off, even if you book multiple services or bring a group.",
-      "in_store_amount": "Estimates show regular prices. Staff will check eligibility and apply the discount when you pay in store.",
-      "single": "Book one service for one person and pay online to use the offer.",
-      "amount": "If Happy Time also applies, you pay the lower price."
-    },
     "need_store_first": "Select a store first",
     "need_people_first": "Select the number of people first",
     "need_project_first": "Select at least one service first",
@@ -397,11 +357,10 @@
     "step": {
       "select": "Choose your appointment",
       "store": "Select a store",
-      "party": "Number of people", "project": "Select Services",
+      "party": "Number of people",
+      "project": "Select Services",
       "time": "Select a time",
-      "confirm": "Confirm your booking",
-      "note": "All times shown on this site are available to book in real time. Your booking syncs to the store's system right away; if anything comes up, the store will give you a call.",
-      "policy": "Please cancel at least 1 hour ahead if you can't make it. If you're 15+ minutes late without calling, your booking will be cancelled. Past no-shows may be asked to prepay next time, deducted from your bill."
+      "confirm": "Confirm your booking"
     },
     "field": {
       "store": "Store",
@@ -421,31 +380,40 @@
       "done": "Completed",
       "expired": "Expired",
       "cancel": "Cancelled"
-    }
+    },
+    "available_day": "Available",
+    "unavailable_day": "Unavailable",
+    "close": "Close",
+    "find_nearby": "Find a location near me",
+    "looking_nearby": "Finding nearby locations…",
+    "nearby_hint": "About {distance} away. Select this location to confirm.",
+    "nearby_none": "No nearby location found. Please choose a location below.",
+    "unmatched_store": "This location is unavailable. Please choose another.",
+    "offer_ended": "The offer is unavailable at this location. Regular booking applies.",
+    "retry_stores": "Reload locations"
   },
-
   "main_chat_new_message_browser_error": "This browser does not support new message notifications. Please switch to a modern browser",
   "main_chat_new_message_auto_error": "Browser notification permissions are not enabled. Please enable them for the best experience",
   "main_chat_new_message_auto_error_2": "A new message has been received, but browser notification permissions are not enabled. If this feature is not needed, please disable new message notifications in settings",
   "main_chat_message_file_expire": "This file has expired",
   "main_chat_emoji_recently": "Recently Used:",
   "main_chat_emoji_all": "All:",
-
   "main_long_text_input_send": "Send",
   "main_long_text_input_image_empty": "Image data cannot be empty",
   "main_long_text_input_file_empty": "File data cannot be empty",
   "main_long_text_input_placeholder": "Press Enter to send, Ctrl+Enter to insert a line break.",
   "main_long_text_upload_emoji": "Upload EP",
   "main_long_text_input_emoji_upload_success": "Upload successful",
-
   "yl_system_dashboard": "Dashboard",
   "yl_system_login": "Login",
-
   "yl_subsystem_appointment": "Appointment Management",
   "yl_subsystem_staff": "Staff Management",
   "yl_subsystem_agent": "Agent System",
   "yl_subsystem_bill": "Bill Management",
   "yl_subsystem_order": "Order Management",
   "yl_subsystem_page": "Page Management",
-  "yl_subsystem_user": "User Management"
+  "yl_subsystem_user": "User Management",
+  "language": "Language",
+  "theme": "Change theme",
+  "loading": "Loading"
 }

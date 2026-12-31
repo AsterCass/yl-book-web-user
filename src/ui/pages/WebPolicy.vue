@@ -5,13 +5,11 @@
        style="min-height: 100vh; background-color: rgba(var(--background-color)); background-image: url('/img/bg.png');">
 
     <!-- 顶部：语言 / 主题切换（与登录页一致） -->
-    <div class="login-topbar full-width row items-center q-px-md">
-      <q-btn no-caps unelevated class="component-none-btn-grow q-mx-xs" @click="switchLanguage()">
-        <q-icon name="fa-solid fa-language" size="1.6rem"/>
-      </q-btn>
-      <q-btn no-caps unelevated class="component-none-btn-grow q-mx-xs" @click="switchTheme()">
-        <q-icon name="fa-solid fa-circle-half-stroke" size="1.25rem"/>
-      </q-btn>
+    <div class="login-topbar full-width row items-center px-md">
+      <LanguageMenu/>
+      <button class="plain-btn mx-xs" :aria-label="$t('theme')" @click="switchTheme()">
+        <SpaIcon name="theme" size="1.25rem"/>
+      </button>
     </div>
 
     <div class="policy-page-body row justify-center">
@@ -21,13 +19,13 @@
           <h4>{{ docType === 'terms' ? $t('policy.terms_title') : $t('policy.privacy_title') }}</h4>
         </div>
 
-        <q-separator class="component-separator-base q-my-sm" inset size="1px"/>
+        <hr class="component-separator-base my-sm"/>
 
-        <div v-if="loading" class="row justify-center q-py-xl">
-          <q-spinner-pie size="50px"/>
+        <div v-if="loading" class="row justify-center py-xl">
+          <span class="spinner" style="font-size: 50px" role="status" :aria-label="$t('loading')"/>
         </div>
 
-        <div v-else class="component-marked-view q-px-sm q-pb-sm" v-html="contentHtml"/>
+        <div v-else class="component-marked-view px-sm pb-sm" v-html="contentHtml"/>
 
       </div>
     </div>
@@ -40,10 +38,12 @@
 
 
 <script setup>
+import SpaIcon from '@/ui/components/SpaIcon.vue'
+import LanguageMenu from '@/ui/components/LanguageMenu.vue'
 
 import {onMounted, ref} from "vue";
 import ZyyFooter from "@/ui/views/ZyyFooter.vue";
-import {switchLanguage, switchTheme} from "@/utils/global-tools.js";
+import {switchTheme} from "@/utils/global-tools.js";
 import {notifyTopWarning} from "@/utils/notification-tools.js";
 import {i18n} from "@/i18n/index.js";
 import {loadPolicyDoc} from "@/utils/policy-doc.js";

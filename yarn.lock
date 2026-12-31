@@ -286,16 +286,6 @@
     "@parcel/watcher-win32-ia32" "2.5.6"
     "@parcel/watcher-win32-x64" "2.5.6"
 
-"@quasar/extras@^1.18.0":
-  version "1.18.0"
-  resolved "https://mirrors.cloud.tencent.com/npm/@quasar/extras/-/extras-1.18.0.tgz#ff62889de6b48e30e5c2f44f8da167e1589b1ff9"
-  integrity sha512-hIqqw56sKGujWA3sTIT1ItlVglD+eA3hAWDVxY4qjA4/BSgYJDHk6ymJCbsDPIJFT7DJsG/F3A67vELXbBAIvA==
-
-"@quasar/vite-plugin@^1.11.0":
-  version "1.11.0"
-  resolved "https://mirrors.cloud.tencent.com/npm/@quasar/vite-plugin/-/vite-plugin-1.11.0.tgz#d81eab48a7f1abb10460f898e3265dcfae06f927"
-  integrity sha512-54wCsvuxyMvzrG9t0HauMRL+luA5LEf8yXFPnMkA6q9Hne7k6stw2p8pgFOIPbVFJCuGoYw5VInO5pbpcsI7Ew==
-
 "@rolldown/binding-android-arm64@1.0.2":
   version "1.0.2"
   resolved "https://mirrors.cloud.tencent.com/npm/@rolldown/binding-android-arm64/-/binding-android-arm64-1.0.2.tgz#ebe1264e43ba5bb224c58c85e0ac238f87e5ad14"
@@ -939,11 +929,6 @@ local-pkg@^1.1.2:
     pkg-types "^2.3.0"
     quansync "^0.2.11"
 
-lottie-web@^5.13.0:
-  version "5.13.0"
-  resolved "https://mirrors.cloud.tencent.com/npm/lottie-web/-/lottie-web-5.13.0.tgz#441d3df217cc8ba302338c3f168e1a3af0f221d3"
-  integrity sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==
-
 magic-string-ast@^1.0.2:
   version "1.0.3"
   resolved "https://mirrors.cloud.tencent.com/npm/magic-string-ast/-/magic-string-ast-1.0.3.tgz#51ef7832fd5c70a0188fb94627caa3b8c74ff9bf"
@@ -1095,11 +1080,6 @@ quansync@^0.2.11:
   version "0.2.11"
   resolved "https://mirrors.cloud.tencent.com/npm/quansync/-/quansync-0.2.11.tgz#f9c3adda2e1272e4f8cf3f1457b04cbdb4ee692a"
   integrity sha512-AifT7QEbW9Nri4tAwR5M/uzpBuqfZf+zwaEM/QkzEjj7NBuFD2rBuy0K3dE+8wltbezDV7JMA0WfnCPYRSYbXA==
-
-quasar@^2.19.3:
-  version "2.19.3"
-  resolved "https://mirrors.cloud.tencent.com/npm/quasar/-/quasar-2.19.3.tgz#b32fe557a79f4f8ae5b303f5847f992776d8a321"
-  integrity sha512-z9uEiZfpkkwUGedgVfARRoF7h30qWSZwUfUTLOo/jXCiGL5KYQt5N39XpKVOW0Y7lGF9kSAZuFHvYoPZoMUpfg==
 
 readdirp@^5.0.0:
   version "5.0.0"

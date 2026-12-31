@@ -1,30 +1,20 @@
-import {i18n, setLocale} from '@/i18n';
-import {Quasar} from 'quasar'
-import zh from 'quasar/lang/zh-CN'
-import en from 'quasar/lang/en-US'
-import {useGlobalStateStore} from '@/utils/global-state';
-import router from "@/router/index.js";
+import {setLocale} from '@/i18n'
+import {preferredLanguage, supportedLanguage} from '@/i18n/language'
+import {useGlobalStateStore} from '@/utils/global-state'
 
 export function initGlobalState() {
-    const globalState = useGlobalStateStore();
-    //theme
-    document.documentElement.setAttribute('data-theme', globalState.curThemeName);
-    //show scroller bar
-    document.documentElement.setAttribute('hide-scrollbar', String(globalState.hideScroller));
-    //language
-    const lang = globalState.language ? globalState.language : 'en';
-    setLocale(lang)
-    if (lang === 'zh') {
-        Quasar.lang.set(zh)
-        globalState.updateLanguage('zh');
-    } else {
-        Quasar.lang.set(en)
-        globalState.updateLanguage('en');
-    }
-    //login data check token expire
-    //more
+    const globalState = useGlobalStateStore()
+    document.documentElement.setAttribute('data-theme', globalState.curThemeName)
+    document.documentElement.setAttribute('hide-scrollbar', String(globalState.hideScroller))
+    // 浏览器语言只决定本次显示，只有顾客手动选过的语言才写入偏好。
+    setLocale(preferredLanguage(globalState.language, navigator.language || navigator.languages?.[0]))
 }
 
+export function updateLanguage(code) {
+    if (!supportedLanguage(code)) return
+    setLocale(code)
+    useGlobalStateStore().updateLanguage(code)
+}
 
 export function updateTheme(code) {
     if (code === 'dark' || code === 'light' || code === 'green') {
@@ -47,31 +37,3 @@ export function switchTheme() {
     document.documentElement.setAttribute('data-theme', themeName);
     globalState.updateTheme(themeName);
 }
-
-export function updateLanguage(code) {
-    const globalState = useGlobalStateStore();
-    if (code === 'en') {
-        i18n.global.locale.value = 'en'
-        Quasar.lang.set(en)
-        globalState.updateLanguage(code);
-    } else if (code === 'zh') {
-        setLocale('zh')
-        Quasar.lang.set(zh)
-        globalState.updateLanguage(code);
-    }
-}
-
-export function switchLanguage() {
-    const globalState = useGlobalStateStore();
-    if (i18n.global.locale.value === 'en') {
-        setLocale('zh')
-        Quasar.lang.set(zh)
-        globalState.updateLanguage('zh');
-    } else {
-        setLocale('en')
-        Quasar.lang.set(en)
-        globalState.updateLanguage('en');
-    }
-    document.title = i18n.global.t(router.currentRoute.value.meta.title)
-}
-

@@ -1,168 +1,233 @@
 <template>
-  <!-- 门店实景（推广页 ?store= 专用）：图片等高、按原始比例一行排开。放得下就居中静止；放不下就匀速向左循环滚动，
-       无任何点击 / 放大交互。系统开了「减少动态效果」时不滚动，改为可手动左右滑动 -->
-  <div ref="viewportRef" class="promo-gallery"
-       :class="{ 'promo-gallery-running': running, 'promo-gallery-static': !running }">
-    <div class="promo-gallery-track" :style="running ? { animationDuration: `${cycleSeconds}s` } : null">
-      <!-- 每张图加载完都重量一次：宽度要等图片到了才知道（ResizeObserver 也会量，这里是兜底） -->
-      <div ref="listRef" class="promo-gallery-list">
-        <img v-for="(src, i) in images" :key="i" :src="src" alt="" class="promo-gallery-img" decoding="async"
-             @load="measure"/>
-      </div>
-      <!-- 滚动时再接一份：位移 -50% 正好走完一份（含末尾间隔），首尾无缝相接 -->
-      <div v-if="running" class="promo-gallery-list" aria-hidden="true">
-        <img v-for="(src, i) in images" :key="i" :src="src" alt="" class="promo-gallery-img" decoding="async"/>
+  <div class="store-photos" :aria-label="$t('promo.gallery_title')" role="group">
+    <div ref="strip" class="photo-strip" :class="{single: images.length === 1}"
+         @pointerdown="startDrag" @pointermove="drag" @pointerup="endDrag" @pointercancel="endDrag">
+      <div ref="track" class="photo-track">
+        <template v-for="copy in (images.length > 1 ? 2 : 1)" :key="copy">
+          <button v-for="(src, index) in images" :key="index" type="button"
+                  :aria-hidden="copy === 2 || undefined" :tabindex="copy === 2 ? -1 : 0"
+                  :aria-label="photoLabel(index)" aria-haspopup="dialog"
+                  @focus="revealFocus($event, index)" @click="openPhoto(index, $event)">
+            <img :src="src" alt="" fetchpriority="low" decoding="async" draggable="false"/>
+            <span class="expand-photo"><SpaIcon name="expand" size="17px"/></span>
+          </button>
+        </template>
       </div>
     </div>
   </div>
+
+  <SpaDialog v-model="open" :aria-label="$t('promo.gallery_title')" class="photo-dialog"
+             @keydown.left.prevent="move(-1)" @keydown.right.prevent="move(1)">
+    <div class="photo-viewer">
+      <img :src="images[current]" :alt="photoLabel(current)" @touchstart.passive="startSwipe" @touchend.passive="endSwipe"/>
+      <div class="photo-toolbar">
+        <button type="button" autofocus :aria-label="$t('promo.close')" @click="open = false">
+          <SpaIcon name="close" size="21px"/>
+        </button>
+        <span aria-live="polite">{{ current + 1 }} / {{ images.length }}</span>
+        <button type="button" :aria-label="$t('booking.prev')" @click="move(-1)">
+          <SpaIcon name="arrow_back" size="20px"/>
+        </button>
+        <button type="button" :aria-label="$t('booking.next')" @click="move(1)">
+          <SpaIcon name="arrow_forward" size="20px"/>
+        </button>
+      </div>
+    </div>
+  </SpaDialog>
 </template>
 
 <script setup>
-import {computed, onBeforeUnmount, onMounted, ref, watch} from "vue";
+import {onBeforeUnmount, onMounted, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
+import SpaDialog from './SpaDialog.vue'
+import SpaIcon from './SpaIcon.vue'
 
 const props = defineProps({
-  /** 图片地址列表（public 下的绝对路径） */
-  images: {type: Array, default: () => []},
-  /** 滚动速度（像素/秒） */
-  speed: {type: Number, default: 40},
+  images: {type: Array, required: true},
+  speed: {type: Number, default: 36},
 })
+const {t} = useI18n()
+const open = ref(false)
+const current = ref(0)
+let touch
 
-// 两张图之间、以及两份列表之间的间隔（px），须与样式里的 gap / padding-right 一致
-const GAP_PX = 16
+// 浏览器合成层负责匀速平移。只在尺寸或图片组变化时测量一轮的宽度。
+const strip = ref(null)
+const track = ref(null)
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+let observer
+let animation
+let duration = 0
+let pointer = null
+let dragged = false
 
-const viewportRef = ref(null)
-const listRef = ref(null)
-// 一份列表的内容宽度（不含末尾间隔）与可视宽度：前者大于后者才滚动
-const listWidth = ref(0)
-const viewportWidth = ref(0)
-const reducedMotion = ref(false)
+function startLoop() {
+  const count = props.images.length
+  const progress = animation?.effect.getComputedTiming().progress || 0
+  animation?.cancel()
+  animation = null
+  if (motion.matches || count < 2) return
 
-const running = computed(() => !reducedMotion.value && listWidth.value > viewportWidth.value + 1)
-// 一轮走完一份列表加一个间隔，按速度换算时长（匀速，不取整）
-const cycleSeconds = computed(() => Math.max(1, (listWidth.value + GAP_PX) / Math.max(props.speed, 1)))
-
-let observer = null
-let motionQuery = null
-
-function measure() {
-  if (!viewportRef.value || !listRef.value) {
-    return
-  }
-  viewportWidth.value = viewportRef.value.clientWidth
-  // 列表在滚动态会带末尾间隔（padding-right），量的时候扣掉，两种状态量出来一致，不会来回切换
-  const padding = parseFloat(getComputedStyle(listRef.value).paddingRight) || 0
-  listWidth.value = listRef.value.scrollWidth - padding
-}
-
-function onMotionChange() {
-  reducedMotion.value = !!(motionQuery && motionQuery.matches)
+  const cells = track.value.children
+  const width = cells[count].getBoundingClientRect().left - cells[0].getBoundingClientRect().left
+  if (!width) return
+  duration = width * 1000 / props.speed
+  animation = track.value.animate([
+    {transform: 'translate3d(0, 0, 0)'},
+    {transform: `translate3d(-${width}px, 0, 0)`},
+  ], {duration, iterations: Infinity, easing: 'linear'})
+  animation.currentTime = progress * duration
 }
 
 onMounted(() => {
-  if (window.matchMedia) {
-    motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    onMotionChange()
-    motionQuery.addEventListener && motionQuery.addEventListener('change', onMotionChange)
-  }
-  measure()
-  // 图片陆续加载完会撑宽列表，窗口缩放会改变可视宽度：两者都重新量
-  if (typeof ResizeObserver !== 'undefined') {
-    observer = new ResizeObserver(measure)
-    observer.observe(viewportRef.value)
-    observer.observe(listRef.value)
-  }
+  observer = new ResizeObserver(startLoop)
+  observer.observe(strip.value)
+  motion.addEventListener('change', startLoop)
 })
-
+watch(() => props.images, startLoop, {flush: 'post'})
 onBeforeUnmount(() => {
-  if (observer) {
-    observer.disconnect()
-    observer = null
-  }
-  if (motionQuery && motionQuery.removeEventListener) {
-    motionQuery.removeEventListener('change', onMotionChange)
-  }
+  observer?.disconnect()
+  animation?.cancel()
+  motion.removeEventListener('change', startLoop)
 })
 
-watch(() => props.images, () => requestAnimationFrame(measure))
+function startDrag(event) {
+  dragged = false
+  if (!animation || !event.isPrimary || event.button !== 0) return
+  pointer = {id: event.pointerId, x: event.clientX}
+  const target = event.target.closest('button') || strip.value
+  target.setPointerCapture(event.pointerId)
+}
+
+function drag(event) {
+  if (!animation || pointer?.id !== event.pointerId) return
+  const dx = event.clientX - pointer.x
+  if (!dragged && Math.abs(dx) < 6) return
+  dragged = true
+  pointer.x = event.clientX
+  // 拖动时调整播放位置，自动滚动始终继续。
+  const time = animation.currentTime - dx * 1000 / props.speed
+  animation.currentTime = ((time % duration) + duration) % duration
+}
+
+function endDrag(event) {
+  if (pointer?.id === event.pointerId) pointer = null
+}
+
+function revealFocus(event, index) {
+  if (animation && event.target.matches(':focus-visible')) {
+    animation.currentTime = duration * index / props.images.length
+  }
+}
+
+function photoLabel(index) {
+  return t('promo.gallery_title') + ' ' + (index + 1) + ' / ' + props.images.length
+}
+function openPhoto(index, event) {
+  if (dragged && event.detail) return
+  current.value = index
+  open.value = true
+}
+function move(direction) {
+  const count = props.images.length
+  current.value = (current.value + direction + count) % count
+}
+function startSwipe(event) {
+  touch = event.touches.length === 1 ? event.touches[0] : null
+}
+function endSwipe(event) {
+  if (!touch) return
+  const end = event.changedTouches[0]
+  const dx = end.clientX - touch.clientX
+  if (Math.abs(dx) > Math.max(45, Math.abs(end.clientY - touch.clientY))) move(dx < 0 ? 1 : -1)
+  touch = null
+}
 </script>
 
 <style scoped lang="scss">
-// 宽度只随外层、不随内容：图片条再长也不把自己撑宽（否则量不出「放不下」）
-.promo-gallery {
-  width: 100%;
-  max-width: 100%;
+.store-photos {
+  position: relative;
   min-width: 0;
-  overflow: hidden;
-  contain: inline-size;
 }
-
-.promo-gallery-track {
-  display: flex;
-  width: max-content;
+.photo-strip {
+  width: 100%;
+  aspect-ratio: 1.95;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  border-radius: clamp(12px, 1.3vw, 18px);
+  &.single .photo-track { grid-auto-columns: 100%; }
 }
-
-.promo-gallery-list {
-  display: flex;
-  gap: 16px;
-}
-
-.promo-gallery-img {
-  display: block;
-  flex: none;
-  height: 260px;
-  width: auto;
-  border-radius: .75rem;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+.photo-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 64%;
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(8px, 1vw, 14px);
+  height: 100%;
+  border-radius: inherit;
   user-select: none;
-  -webkit-user-drag: none;
-}
-
-// 阴影会被 overflow 裁掉：上下留点空
-.promo-gallery-track {
-  padding: 4px 0 14px;
-}
-
-// 放得下：整排居中
-.promo-gallery-static .promo-gallery-track {
-  margin: 0 auto;
-}
-
-// 滚动：每份列表末尾带一个间隔，两份接起来间距一致；-50% 恰好是一份。
-// 两端各淡出一小段：图片条限在内容区宽度里滚动，边缘不是一刀切
-.promo-gallery-running {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
-
-  .promo-gallery-list {
-    padding-right: 16px;
+  button {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: inherit;
+    background: #f8efeb;
+    padding: 0;
+    cursor: zoom-in;
+    &:focus-visible { outline-offset: -4px; }
   }
-
-  .promo-gallery-track {
-    animation-name: promo-gallery-scroll;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-  }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
 }
-
-@keyframes promo-gallery-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.expand-photo {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  color: white;
+  background: #25131291;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  pointer-events: none;
 }
-
-// 减少动态效果：不滚动（running 已为 false），放不下的部分允许手动横向滑动
+@media (hover: hover) {
+  .expand-photo { opacity: 0; }
+  button:hover .expand-photo, button:focus-visible .expand-photo { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .promo-gallery {
-    overflow-x: auto;
+  .photo-strip { overflow-x: auto; touch-action: auto; }
+  .photo-track button[aria-hidden] { display: none; }
+}
+.photo-dialog { max-width: 94vw; }
+.photo-viewer {
+  background: #fff;
+  color: #352828;
+  width: min(94vw, 880px);
+  img {
+    width: 100%;
+    display: block;
+    height: min(76vw, 68dvh);
+    object-fit: contain;
+    background: #211b1a;
   }
 }
-
-@media (max-width: 599px) {
-  .promo-gallery-img {
-    height: 180px;
+.photo-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-variant-numeric: tabular-nums;
+  span { margin-right: auto; }
+  button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ecdfdd;
+    border-radius: 50%;
+    background: #fff;
+    &:hover { color: #cc2e2d; background: #fff7f6; }
   }
 }
 </style>

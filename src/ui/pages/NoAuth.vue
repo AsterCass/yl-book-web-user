@@ -13,8 +13,7 @@
           <p>
             {{ $t('error.403.message') }}
           </p>
-          <q-btn class="q-mt-lg error-page-btn"
-                 outline push :label="$t('back_home')" @click="backToHome(thisRouter)"/>
+          <button class="mt-lg error-page-btn" @click="backToHome(thisRouter)">{{ $t('back_home') }}</button>
         </div>
       </div>
     </div>

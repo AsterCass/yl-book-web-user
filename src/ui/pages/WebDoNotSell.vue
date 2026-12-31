@@ -7,51 +7,50 @@
        样式跟随首页推广风格（WebPromo）：固定亮色、#cc2e2d 主色、白底卡片 -->
   <div class="dns-page column items-center">
 
-    <div class="dns-topbar full-width row items-center q-px-md">
-      <q-btn no-caps unelevated flat class="q-mx-xs" @click="switchLanguage()">
-        <q-icon name="fa-solid fa-language" size="1.6rem"/>
-      </q-btn>
+    <div class="dns-topbar full-width row items-center px-md">
+      <LanguageMenu/>
     </div>
 
-    <div class="column items-center q-px-md text-center">
+    <div class="column items-center px-md text-center">
       <img src="/favicon.svg" alt="" class="dns-brand-icon"/>
       <h4 class="dns-brand-title">{{ $t('main_login_title') }}</h4>
-      <div class="dns-subtitle q-mt-md">{{ $t('doNotSell.title') }}</div>
+      <div class="dns-subtitle mt-md">{{ $t('doNotSell.title') }}</div>
     </div>
 
-    <div class="dns-card column q-my-lg">
+    <div class="dns-card column my-lg">
 
       <div class="dns-muted">{{ $t('doNotSell.intro') }}</div>
-      <div class="dns-muted q-mt-sm">{{ $t('doNotSell.scope') }}</div>
+      <div class="dns-muted mt-sm">{{ $t('doNotSell.scope') }}</div>
 
       <!-- 浏览器已发 GPC：已经自动退出，开关不再有意义，只如实说明 -->
-      <div v-if="gpc" class="dns-notes q-px-md q-py-sm q-mt-lg row items-start no-wrap">
-        <q-icon name="fa-solid fa-shield-halved" size="1rem" class="q-mr-sm q-mt-xs dns-accent"/>
+      <div v-if="gpc" class="dns-notes px-md py-sm mt-lg row items-start no-wrap">
+        <SpaIcon name="shield" size="1rem" class="mr-sm mt-xs dns-accent"/>
         <div>{{ $t('doNotSell.gpc_on') }}</div>
       </div>
 
       <template v-else>
-        <div class="dns-toggle q-mt-lg row items-center no-wrap">
-          <q-toggle v-model="optOut" color="red-8" @update:model-value="onToggle"/>
-          <div class="col q-ml-sm">{{ $t('doNotSell.toggle_label') }}</div>
+        <div class="dns-toggle mt-lg row items-center no-wrap">
+          <input v-model="optOut" class="toggle" type="checkbox" role="switch"
+                 :aria-label="$t('doNotSell.toggle_label')" @change="onToggle($event.target.checked)"/>
+          <div class="col ml-sm">{{ $t('doNotSell.toggle_label') }}</div>
         </div>
-        <div class="dns-muted q-mt-sm" style="font-size: .9rem">
+        <div class="dns-muted mt-sm" style="font-size: .9rem">
           {{ optOut ? $t('doNotSell.state_out') : $t('doNotSell.state_in') }}
         </div>
-        <div class="dns-muted q-mt-sm" style="font-size: .85rem">{{ $t('doNotSell.device_note') }}</div>
+        <div class="dns-muted mt-sm" style="font-size: .85rem">{{ $t('doNotSell.device_note') }}</div>
       </template>
 
-      <div class="dns-muted q-mt-lg" style="font-size: .85rem">
+      <div class="dns-muted mt-lg" style="font-size: .85rem">
         {{ $t('doNotSell.email_note') }}
       </div>
 
-      <button class="dns-ghost-btn q-mt-lg" @click="goHome">{{ $t('doNotSell.back_home') }}</button>
+      <button class="dns-ghost-btn mt-lg" @click="goHome">{{ $t('doNotSell.back_home') }}</button>
 
     </div>
 
-    <q-space/>
+    <div class="spacer"/>
 
-    <div class="dns-copy full-width q-py-md text-center">
+    <div class="dns-copy full-width py-md text-center">
       © {{ curYear }} {{ $t('main_login_title') }}
     </div>
 
@@ -61,10 +60,11 @@
 
 
 <script setup>
+import SpaIcon from '@/ui/components/SpaIcon.vue'
+import LanguageMenu from '@/ui/components/LanguageMenu.vue'
 
 import {ref} from "vue";
 import {useRouter} from "vue-router";
-import {switchLanguage} from "@/utils/global-tools.js";
 import {notifyTopPositive, notifyTopWarning} from "@/utils/notification-tools.js";
 import {i18n} from "@/i18n/index.js";
 import {isAdOptedOut, isGpcEnabled, setAdOptOut} from "@/utils/pixel.js";
